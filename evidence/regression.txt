@@ -272,3 +272,29 @@ PASS shared recovery evidence refuses missing profile
 PASS shared recovery evidence refuses wrong fixture pin
 PASS shared recovery evidence refuses false application pass
 PASS shared recovery wrong platform refused
+PASS platform normalization Linux/aarch64
+PASS matching binary header linux-arm64
+PASS wrong architecture or format refused linux-arm64
+PASS wrong architecture or format refused linux-arm64
+PASS wrong architecture or format refused linux-arm64
+PASS platform normalization Linux/arm64
+PASS matching binary header linux-arm64
+PASS wrong architecture or format refused linux-arm64
+PASS wrong architecture or format refused linux-arm64
+PASS wrong architecture or format refused linux-arm64
+PASS platform normalization Linux/x86_64
+PASS matching binary header linux-x86_64
+PASS wrong architecture or format refused linux-x86_64
+PASS wrong architecture or format refused linux-x86_64
+PASS wrong architecture or format refused linux-x86_64
+PASS platform normalization Darwin/arm64
+PASS matching binary header macos-arm64
+PASS wrong architecture or format refused macos-arm64
+PASS wrong architecture or format refused macos-arm64
+PASS wrong architecture or format refused macos-arm64
+PASS installer preflight accepts matching native headers
+PASS installer preflight refuses wrong platform
+PASS installer preflight refuses mixed native architecture
+PASS unsupported operating system and CPU refused
+PASS unsupported operating system and CPU refused
+PASS unsupported operating system and CPU refused

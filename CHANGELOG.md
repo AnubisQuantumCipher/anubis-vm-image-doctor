@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.8-preview
+
+- Qualify native Linux ARM64 inspection and per-user installation on a Debian
+  ARM64 VM using a hardware-assisted Apple Silicon host.
+- Derive a fresh platform compiler identity and preserve exact locked Anubis
+  formulas across all three platforms.
+- Add architecture-selection and ELF/Mach-O negative controls; Linux ARM64
+  guest recovery execution remains outside the qualified scope.
+
+
 ## 0.3.7-preview
 
 - Consolidated BIOS, UEFI, Secure Boot and SQLite host orchestration into one

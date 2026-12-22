@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.7 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.8 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -26,7 +26,7 @@ Five original **Anubis** modules enforce selected arithmetic and policy invarian
 
 ## Quick start
 
-Use the platform-specific reference package or compile the same source with the pinned toolchain below. Python 3.9+ is required. Linux x86-64 and macOS ARM64 use the same source and CLI; packages contain the correct native cores for their host. ARM64 Linux and Intel macOS are not yet qualified. For the packaged application, extract the ZIP to a trusted local directory, keep all files together, and run the launcher from Terminal. Do not bypass macOS security warnings for an untrusted download. Optional e2fsck is separate. No server, account, network or API key is required for ordinary inspection.
+Use the platform-specific reference package or compile the same source with the pinned toolchain below. Python 3.9+ is required. Linux x86-64, Linux ARM64 and macOS ARM64 use the same source and inspection CLI; packages contain the correct native cores for their host. Intel macOS is not qualified. Guest recovery commands retain their explicitly qualified host/guest scope. For the packaged application, extract the ZIP to a trusted local directory, keep all files together, and run the launcher from Terminal. Do not bypass macOS security warnings for an untrusted download. Optional e2fsck is separate. No server, account, network or API key is required for ordinary inspection.
 
 ```sh
 ./'VM Image Doctor.command' IMAGE --json
@@ -45,7 +45,7 @@ because a hash, filesystem inspection, or structural check passed.
 
 ## First Light installation
 
-Run `python3 install.py --archive PACKAGE.zip --sha256 EXPECTED_DIGEST` to preview the detected platform and install destination. Add `--apply` to perform a per-user installation after validating the exact archive digest and package inventory. The installer refuses existing destinations and runs a live known-answer image inspection before reporting `ready`; it does not install privileged software or edit shell configuration. For network installation omit `--archive` and specify the same release asset digest. Choose the verified platform asset from the release page; the installer selects the filename using the detected host. A missing optional filesystem checker is reported explicitly. Linux uses `dosfstools` (`fsck.fat -n`) and `e2fsprogs` (`e2fsck -f -n`) against bounded scratch copies; macOS uses its native FAT checker and optional e2fsck. No checker runs directly on the source image.
+Run `python3 install.py --archive PACKAGE.zip --sha256 EXPECTED_DIGEST` to preview the detected platform and install destination. Add `--apply` to perform a per-user installation after validating the exact archive digest and package inventory. The installer rejects wrong-platform or mixed-architecture native binaries before executing package code, refuses existing destinations, and runs a live known-answer image inspection before reporting `ready`; it does not install privileged software or edit shell configuration. For network installation omit `--archive` and specify the same release asset digest. Choose the verified platform asset from the release page; the installer selects the filename using the detected host. A missing optional filesystem checker is reported explicitly. Linux uses `dosfstools` (`fsck.fat -n`) and `e2fsprogs` (`e2fsck -f -n`) against bounded scratch copies; macOS uses its native FAT checker and optional e2fsck. No checker runs directly on the source image.
 
 ## Real-world image checks
 
@@ -128,7 +128,7 @@ so full recovery stays incomplete. The generic state-transition component is
 tested but is not yet a complete restore workflow.
 
 Qualification now requires all advertised sources, cores, tools, documentation,
-proof records, tests, and a platform-specific recovery status receipt before it will seal. On macOS ARM64, the pinned historical PureDarwin boot receipt is checked; Linux x86-64 requires actual clean/damaged ext tests and explicitly records guest recovery as not tested.
+proof records, tests, and a platform-specific recovery status receipt before it will seal. On macOS ARM64, the pinned historical PureDarwin boot receipt is checked; Both Linux architectures require actual clean/damaged ext tests and explicitly records guest recovery as not tested.
 It validates their presence, modes and evidence links; it cannot independently
 attest that a third party actually ran the tests or generated a receipt.
 
@@ -471,3 +471,18 @@ and independently executed profile results. Only Linux x86-64 is qualified
 for these Linux guest runners; the macOS suite exercises portable protocol
 and refusal tests. Neither refactoring nor regression tests establish
 whole-system formal correctness.
+
+
+### Linux ARM64 platform qualification
+
+The ARM64 Linux package is built and tested on a real Debian ARM64 guest
+running on Apple Silicon hardware through hardware-assisted virtualization.
+It uses ELF64 AArch64 native Anubis cores, the pinned compiler source revision
+and native verifier without Z3; it is not the macOS Mach-O package.
+The complete portable regression suite and real Linux filesystem controls
+run on that guest. Linux ARM64 qualification covers inspection, identity,
+container and bundle checks, and installation readiness, not Linux guest
+recovery execution (the latter remains restricted to Linux x86-64). The
+evidence records the tested Debian version and the public disk fixture.
+Other ARM64 distributions, including Omarchy, require their own install
+validation; generic platform selection does not establish distribution support.

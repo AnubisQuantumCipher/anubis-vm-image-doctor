@@ -24,7 +24,7 @@ def main():
     except ValueError: pass
     else: raise AssertionError("accepted invalid executable format")
     print("PASS exact host and native executable identity")
-    if current!="linux-x86_64":
+    if not current.startswith("linux-"):
         print("NOT TESTED: real Linux ext fixtures on this platform")
         return
     e2fsck=Path(os.environ.get("IMAGE_DOCTOR_TEST_E2FSCK","/usr/sbin/e2fsck"))

@@ -1,0 +1,183 @@
+{
+  "compiler": {
+    "compiler_features": "--no-default-features",
+    "compiler_sha256": "338b6bb0ba6b968764c857cb5304452b28609366cade647b40f1aeda1a9daf6d",
+    "rust_version": "rustc 1.97.0-nightly (82bee9650 2026-05-09)",
+    "source_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+  },
+  "compiler_source_archive_sha256": "fa3a70ad378a91072dcca495aec72c7fac8c2e37b4364ae98ec7abc7b734fd42",
+  "copy_match": {
+    "allocated_bytes": 983228416,
+    "build_id": "f4aa91f2a0a90cec62232a2e30e62eb1a9f0f1ee9bf80a3fb806c34c3f66d553",
+    "checks": {
+      "application_contents": "not_tested",
+      "boot": "not_tested",
+      "copy_identity": "matched",
+      "distinct_efi_ext_markers": "found",
+      "efi_fat_check": "not_requested",
+      "ext_check": "not_requested",
+      "filesystem_health": "not_tested",
+      "gpt": "consistent",
+      "identity_check_requested": "byte_for_byte",
+      "restore": "not_tested"
+    },
+    "comparison": {
+      "first_different_byte": null,
+      "method": "byte_for_byte",
+      "original_bytes": 3221225472,
+      "original_name": "disk.raw",
+      "reason": "match"
+    },
+    "container": null,
+    "ext_partition_checks": null,
+    "image_name": "copy.raw",
+    "logical_bytes": 3221225472,
+    "notes": [
+      "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+      "Partition 15: LBA 2048\u2013262143 [EFI-system FAT]",
+      "Partition 1: LBA 262144\u20136289407 [ext-family]",
+      "Copy matches original byte for byte."
+    ],
+    "original_disposal_authorized": false,
+    "profile": "gpt",
+    "profile_decision": "passed",
+    "schema_version": 1,
+    "sha256": null,
+    "verdict": "STRUCTURAL PASS",
+    "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+  },
+  "copy_mismatch": {
+    "allocated_bytes": 983228416,
+    "build_id": "f4aa91f2a0a90cec62232a2e30e62eb1a9f0f1ee9bf80a3fb806c34c3f66d553",
+    "checks": {
+      "application_contents": "not_tested",
+      "boot": "not_tested",
+      "copy_identity": "mismatch",
+      "distinct_efi_ext_markers": "found",
+      "efi_fat_check": "not_requested",
+      "ext_check": "not_requested",
+      "filesystem_health": "not_tested",
+      "gpt": "consistent",
+      "identity_check_requested": "byte_for_byte",
+      "restore": "not_tested"
+    },
+    "comparison": {
+      "first_different_byte": 0,
+      "method": "byte_for_byte",
+      "original_bytes": 3221225472,
+      "original_name": "disk.raw",
+      "reason": "different_byte"
+    },
+    "container": null,
+    "ext_partition_checks": null,
+    "image_name": "copy.raw",
+    "logical_bytes": 3221225472,
+    "notes": [
+      "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+      "Partition 15: LBA 2048\u2013262143 [EFI-system FAT]",
+      "Partition 1: LBA 262144\u20136289407 [ext-family]",
+      "Copy differs at byte offset 0 (zero-based)."
+    ],
+    "original_disposal_authorized": false,
+    "profile": "gpt",
+    "profile_decision": "failed",
+    "schema_version": 1,
+    "sha256": null,
+    "verdict": "REJECT",
+    "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+  },
+  "distribution": "Debian GNU/Linux 13 (trixie)",
+  "exit_codes": {
+    "copy_match": 0,
+    "copy_mismatch": 3,
+    "inspection": 0
+  },
+  "guest_recovery": "not_tested",
+  "image_sha256": "9a712e9b7dd21f8346583fa1fbf45ddfaecd9d97524b3b1c26db3e9bd876d138",
+  "inspection": {
+    "allocated_bytes": 1037434880,
+    "build_id": "f4aa91f2a0a90cec62232a2e30e62eb1a9f0f1ee9bf80a3fb806c34c3f66d553",
+    "checks": {
+      "application_contents": "not_tested",
+      "boot": "not_tested",
+      "copy_identity": "matched",
+      "distinct_efi_ext_markers": "found",
+      "efi_fat_check": "checked_clean",
+      "ext_check": "checked_clean",
+      "filesystem_health": "both_requested_checks_clean",
+      "gpt": "consistent",
+      "identity_check_requested": "expected_sha256",
+      "restore": "not_tested"
+    },
+    "comparison": null,
+    "container": null,
+    "ext_partition_checks": {
+      "budget": {
+        "per_volume_bytes": 4294967296,
+        "per_volume_timeout_seconds": 180,
+        "total_copy_bytes": 4294967296
+      },
+      "candidates": 1,
+      "checks_truncated": false,
+      "volumes": [
+        {
+          "length_bytes": 3085959168,
+          "offset_bytes": 134217728,
+          "status": "checked_clean"
+        }
+      ]
+    },
+    "image_name": "disk.raw",
+    "logical_bytes": 3221225472,
+    "notes": [
+      "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+      "Partition 15: LBA 2048\u2013262143 [EFI-system FAT]",
+      "Partition 1: LBA 262144\u20136289407 [ext-family]",
+      "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+      "Ext volume at 134,217,728: checked_clean.",
+      "Independent ext check: checked_clean (does not verify application contents).",
+      "SHA-256: 9a712e9b7dd21f8346583fa1fbf45ddfaecd9d97524b3b1c26db3e9bd876d138",
+      "Expected digest matched."
+    ],
+    "original_disposal_authorized": false,
+    "profile": "gpt",
+    "profile_decision": "passed",
+    "schema_version": 1,
+    "sha256": "9a712e9b7dd21f8346583fa1fbf45ddfaecd9d97524b3b1c26db3e9bd876d138",
+    "verdict": "STRUCTURAL PASS",
+    "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+  },
+  "kernel": "6.12.122+deb13-cloud-arm64",
+  "machine": "aarch64",
+  "native_execution": true,
+  "native_identity": {
+    "build_id": "f4aa91f2a0a90cec62232a2e30e62eb1a9f0f1ee9bf80a3fb806c34c3f66d553",
+    "native_sha256": {
+      "assurance-policy-core": "e706fa33d68a5e091bca7fb589ef25872ac8dc9f0008c8263cfa3e67e08648ab",
+      "gpt-header-core": "9abf76fd8519abe7e3561e28ea1c724409247b65b6eb1a2d9c5d08818ac05b82",
+      "gpt-partitions-core": "3e64fa3ee8a407334d07415b13d5b1b782811ccd2c933ea766901604e61b7e52",
+      "image-verdict-core": "e1c820f57be47f73c34979a58f904d31a6f856d361b0754eeda9f94dee45fa41",
+      "protective-mbr-core": "43afaec267e3bb1cfcd893b0a9bb8d63ef8d5f59155db372c9be4f8119c168a1"
+    },
+    "platform": "linux-arm64"
+  },
+  "native_obligations": 135,
+  "platform": "linux-arm64",
+  "publisher_sha512": "01c43b2d68fdf077706b2bb8fff92a47937314d2f862cecfd1d7eab9cba7fe40d58c2bcc80cbe04bb77c2d0876b6448cc5ba23384ea2749af40c1b632c1ef094",
+  "regression_passes": 300,
+  "source_unchanged": true,
+  "sources": {
+    "compiler-pins.json": "be0d389bf85f18db24aad844a2f2bd71595969cdefd84acf32ee3141190bd15a",
+    "doctor.py": "316fddf2138361a99d500a1eafc8fd44edc43d6e03a64d9534de876bc7a6cd03",
+    "install.py": "a1f470912578955cd6ea9ea60eb7b2ccbd39187ce27982e15e03735874d3dbd4",
+    "native_runtime.py": "d3b2254b42724761fc5d878ce6d51153f93f9c9dcf8643b9b0322114f2a5158f",
+    "platform_profile.py": "feb5637215a043a93a4f03943a731b4b7032b8feba7573d821703ebd0d4dc000",
+    "proof_gate.py": "bb609c21be97398231650d9b7c505cbb34a6a5595c352674f7ea5f7ac8379f12",
+    "release_identity.py": "ac361265fc3a56a4d01f19d6a68fb7b22329c9cb3fad72129a70826cbb7c8837",
+    "test_doctor.py": "51b6000f0751ff138d94eaaa47e60b0b1bb20814874052e6c1a09c0cba29472e",
+    "test_platform.py": "102d246a6440072530963267cf244377ed0e0282690b026cfded3d059c7cd75f",
+    "test_platform_selection.py": "eb926c5eea35f2407419474ad9fa5e814f3dadf31f3a5a62a79c2971b137b0ec"
+  },
+  "wrong_platform_refused_before_payload": true,
+  "z3": "unavailable"
+}

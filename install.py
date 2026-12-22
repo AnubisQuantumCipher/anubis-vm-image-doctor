@@ -13,7 +13,7 @@ import sys
 import tempfile
 import urllib.request
 import zipfile
-from platform_profile import host
+from platform_profile import host, check_binary
 
 MAX_ARCHIVE = 28 << 20
 MAX_FILE = 4 << 20
@@ -57,6 +57,22 @@ def extract_checked(archive, destination):
                 sink.write(data)
             output.chmod(stat.S_IMODE(mode))
 
+def validate_target(root, target):
+    """Refuse a mismatched native package before running any payload code."""
+    identity = json.loads((root/"release-identity.json").read_text())
+    if identity.get("platform") != target or target != host():
+        raise ValueError("archive native platform does not match this host")
+    names = {"image-verdict-core","gpt-header-core","gpt-partitions-core",
+             "protective-mbr-core","assurance-policy-core"}
+    if set(identity["native_sha256"]) != names:
+        raise ValueError("archive native component set differs")
+    for name in sorted(names):
+        candidate = root/name
+        if not candidate.is_file() or not 0 < candidate.stat().st_size <= 2<<20:
+            raise ValueError("archive native component missing or oversized")
+        check_binary(candidate.read_bytes())
+
+
 def readiness(root):
     fixture = "from test_doctor import synthetic; import pathlib,sys; pathlib.Path(sys.argv[1]).write_bytes(synthetic())"
     env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1"}
@@ -73,7 +89,7 @@ def readiness(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,help="local qualified package; otherwise download exact platform asset")
-    p.add_argument("--version",default="v0.3.7-preview")
+    p.add_argument("--version",default="v0.3.8-preview")
     p.add_argument("--sha256",required=True,help="trusted exact archive fingerprint from release")
     p.add_argument("--prefix",type=Path,default=Path.home()/".local/share/anubis-vm-image-doctor")
     p.add_argument("--apply",action="store_true",help="install; default previews without changing files")
@@ -108,6 +124,7 @@ def main():
                     output.write(data)
             verified_hash(archive,a.sha256)
             extract_checked(archive,payload)
+            validate_target(payload,target)
             subprocess.run([sys.executable,"-B",str(payload/"qualification.py"),"verify",str(payload),str(archive),"--expected-sha256",a.sha256],check=True,timeout=60)
             build_id=readiness(payload)
             os.rename(payload,dest)

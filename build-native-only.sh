@@ -30,9 +30,15 @@ mkdir -- "$out"
 cd -- "$out"
 mkdir evidence
 export ANUBIS_Z3_ONLY_LOG="$out/evidence/z3-only.jsonl"
-for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md platform_profile.py compiler-pins.json install.py qcow2_header.py bundle.py utm_preflight.py test_bundle.py linux_recovery.py test_linux_recovery.py qcow_check.py test_qcow_check.py test_utm_boot.py normal_recovery.py test_normal_recovery.py uefi_recovery.py test_uefi_recovery.py secureboot_recovery.py test_secureboot_recovery.py secure_boot_control.c app_recovery.py sqlite_guest.py recovery_engine.py test_recovery_engine.py test_app_recovery.py bundle_diff.py test_review_fixes.py test_reporting.py test_platform.py build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
+for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md platform_profile.py compiler-pins.json install.py qcow2_header.py bundle.py utm_preflight.py test_bundle.py linux_recovery.py test_linux_recovery.py qcow_check.py test_qcow_check.py test_utm_boot.py normal_recovery.py test_normal_recovery.py uefi_recovery.py test_uefi_recovery.py secureboot_recovery.py test_secureboot_recovery.py secure_boot_control.c app_recovery.py sqlite_guest.py recovery_engine.py test_recovery_engine.py test_platform_selection.py test_app_recovery.py bundle_diff.py test_review_fixes.py test_reporting.py test_platform.py build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
   cp -- "$src/$f" .
   case "$f" in *.command|build-native-only.sh) chmod 755 "$f" ;; *) chmod 644 "$f" ;; esac
+done
+# Carry only the shared historical inputs needed by the regression suite.
+# New platform evidence is collected by actual execution, never copied as a fresh run.
+for f in real-image-validation.json real-image-build-reference.json normal-boot-smoke.json uefi-boot-smoke.json secure-boot-smoke.json sqlite-recovery-smoke.json; do
+  cp -- "$src/evidence/$f" evidence/
+  chmod 644 "evidence/$f"
 done
 python3 - "$expected_compiler" <<'EOF'
 import json,sys
@@ -68,5 +74,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -O test_secureboot_recovery.py >> evidence/reg
 PYTHONDONTWRITEBYTECODE=1 python3 -O test_app_recovery.py >> evidence/regression.txt 2>&1 || { cat evidence/regression.txt >&2; exit 1; }
 PYTHONDONTWRITEBYTECODE=1 python3 -O test_review_fixes.py >> evidence/regression.txt 2>&1 || { cat evidence/regression.txt >&2; exit 1; }
 PYTHONDONTWRITEBYTECODE=1 python3 -O test_recovery_engine.py >> evidence/regression.txt 2>&1 || { cat evidence/regression.txt >&2; exit 1; }
+PYTHONDONTWRITEBYTECODE=1 python3 -O test_platform_selection.py >> evidence/regression.txt 2>&1 || { cat evidence/regression.txt >&2; exit 1; }
 cat evidence/native-proof-summary.txt
 printf 'Native build and regression suite passed. Output: %s\n' "$out"

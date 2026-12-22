@@ -12,7 +12,7 @@ MANDATORY = EXECUTABLE | {
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
     "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "secureboot_recovery.py", "test_secureboot_recovery.py", "app_recovery.py", "sqlite_guest.py", "test_app_recovery.py", "bundle_diff.py", "test_review_fixes.py", "secure_boot_control.c", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
-    "recovery_engine.py", "test_recovery_engine.py", "evidence/recovery-engine-validation.json",
+    "recovery_engine.py", "test_recovery_engine.py", "test_platform_selection.py", "evidence/recovery-engine-validation.json", "evidence/linux-arm64-qualification.json",
     "evidence/normal_recovery-v036.txt", "evidence/uefi_recovery-v036.txt",
     "evidence/secureboot_recovery-v036.txt", "evidence/app_recovery-v036.txt",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
@@ -58,8 +58,8 @@ def build_evidence(root, by_path):
 
 def recovery_evidence(root, by_path):
     data = json.loads((root/"evidence/recovery-platform.json").read_text())
-    if host()=="linux-x86_64":
-        if data != {"status":"not_tested", "platform":"linux-x86_64", "reason":"guest recovery not qualified on this platform"}:
+    if host().startswith("linux-"):
+        if data != {"status":"not_tested", "platform":host(), "reason":"guest recovery not qualified on this platform"}:
             raise ValueError("Linux recovery must be explicitly not tested until separately qualified")
         platform_log=(root/"evidence/regression-platform.txt").read_text()
         for expected in ("PASS exact host and native executable identity", "PASS actual Debian ext checker FILESYSTEM PASS checked_clean", "PASS actual Debian ext checker REJECT checker_failed"):
@@ -147,6 +147,52 @@ def validate_shared_recovery(root, by_path):
     if (runs["sqlite-positive"]["source_sha256"] != runs["sqlite-negative"]["source_sha256"]
             or runs["sqlite-positive"]["sqlite_manifest_sha256"] == runs["sqlite-negative"]["sqlite_manifest_sha256"]):
         raise ValueError("shared recovery SQLite positive/negative controls not distinct")
+
+
+def validate_arm64_qualification(root, by_path):
+    data = json.loads((root/"evidence/linux-arm64-qualification.json").read_text())
+    pins_all = json.loads((root/"compiler-pins.json").read_text())
+    identity = data["native_identity"]
+    sources = ("platform_profile.py", "install.py", "test_platform.py", "test_platform_selection.py",
+               "doctor.py", "native_runtime.py", "release_identity.py", "compiler-pins.json",
+               "proof_gate.py", "test_doctor.py")
+    expected_compiler = pins_all["linux-arm64"]
+    if (data.get("platform") != "linux-arm64" or data.get("machine") != "aarch64"
+            or data.get("distribution") != "Debian GNU/Linux 13 (trixie)"
+            or data.get("compiler") != expected_compiler
+            or data.get("sources") != {n:by_path[n]["sha256"] for n in sources}
+            or identity.get("platform") != "linux-arm64"
+            or set(identity["native_sha256"]) != BINARIES
+            or any(not re.fullmatch(r"[0-9a-f]{64}",v) for v in identity["native_sha256"].values())
+            or identity["build_id"] != digest(json.dumps(identity["native_sha256"],sort_keys=True).encode())
+            or data.get("native_obligations") != 135 or data.get("z3") != "unavailable"
+            or data.get("native_execution") is not True
+            or data.get("wrong_platform_refused_before_payload") is not True
+            or data.get("regression_passes") != 300
+            or data.get("guest_recovery") != "not_tested"
+            or data.get("publisher_sha512") != "01c43b2d68fdf077706b2bb8fff92a47937314d2f862cecfd1d7eab9cba7fe40d58c2bcc80cbe04bb77c2d0876b6448cc5ba23384ea2749af40c1b632c1ef094"
+            or data.get("image_sha256") != "9a712e9b7dd21f8346583fa1fbf45ddfaecd9d97524b3b1c26db3e9bd876d138"
+            or data.get("source_unchanged") is not True):
+        raise ValueError("missing or inconsistent native ARM64 qualification")
+    if host()=="linux-arm64" and identity!=json.loads((root/"release-identity.json").read_text()):
+        raise ValueError("ARM64 qualification identity does not match package")
+    for name in ("inspection", "copy_match", "copy_mismatch"):
+        r = data[name]
+        if r.get("build_id") != identity["build_id"] or r.get("original_disposal_authorized") is not False:
+            raise ValueError("ARM64 receipt build identity mismatch: "+name)
+    good = data["inspection"]
+    match = data["copy_match"]
+    bad = data["copy_mismatch"]
+    if (good["verdict"] != "STRUCTURAL PASS" or good["checks"]["copy_identity"] != "matched"
+            or good["sha256"] != data["image_sha256"]
+            or good["checks"]["filesystem_health"] != "both_requested_checks_clean"
+            or good["checks"]["gpt"] != "consistent"
+            or match["verdict"] != "STRUCTURAL PASS" or match["checks"]["copy_identity"] != "matched"
+            or bad["verdict"] != "REJECT" or bad["checks"]["copy_identity"] != "mismatch"
+            or bad["comparison"]["first_different_byte"] != 0
+            or any(x["checks"]["boot"] != "not_tested" or x["checks"]["restore"] != "not_tested" for x in (good,match,bad))
+            or data["exit_codes"] != {"inspection":0,"copy_match":0,"copy_mismatch":3}):
+        raise ValueError("missing or inconsistent ARM64 public-image inspection controls")
 
 
 def validate_release(root, rows):
@@ -239,6 +285,7 @@ def validate_release(root, rows):
             or (host()=="linux-x86_64" and app.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])):
         raise ValueError("missing or inconsistent SQLite application recovery evidence")
     validate_shared_recovery(root, by_path)
+    validate_arm64_qualification(root, by_path)
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -265,5 +312,7 @@ def validate_release(root, rows):
             or "PASS review independent PureDarwin pin required" not in regression
             or "PASS review receipt build substitution rejected" not in regression
             or "PASS shared recovery verifies all originals on error" not in regression
-            or "PASS shared recovery wrong platform refused" not in regression):
+            or "PASS shared recovery wrong platform refused" not in regression
+            or "PASS unsupported operating system and CPU refused" not in regression
+            or "PASS installer preflight refuses mixed native architecture" not in regression):
         raise ValueError("assurance regression evidence missing")
