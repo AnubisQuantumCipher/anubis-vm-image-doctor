@@ -199,6 +199,7 @@ def execute_guest(a, profile, manifest, application_profile, seed_builder, repor
         try:
             info = stage(a.image,a.expected_sha256,work/"disk.raw",MAX_IMAGE)
             staged.append((a.image,a.expected_sha256,info))
+            report["disposable_copy_verified"]="passed"
             if profile.firmware != "bios":
                 prepare_firmware(a,work,staged)
             nonce = secrets.token_hex(24)
@@ -208,6 +209,7 @@ def execute_guest(a, profile, manifest, application_profile, seed_builder, repor
                 seed_builder(work,nonce,manifest,str(a.seed_tool))
             need(pinned_tool(a.seed_tool,a.seed_tool_sha256) == seed_sig,"seed tool changed")
             need(pinned_tool(a.qemu,a.qemu_sha256) == q_sig,"QEMU tool changed before launch")
+            report["guest_launch_attempted"]=True
             console, code = run_guest(command_line(a,profile),work,a.timeout_seconds)
         finally:
             verify_originals(staged,report,profile)

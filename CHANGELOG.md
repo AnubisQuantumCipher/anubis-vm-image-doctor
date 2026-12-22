@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0-preview
+
+- Add a unified selected-profile recovery qualification command, combining
+  independent source fingerprint, GPT and filesystem checks, staged copy
+  validation, Secure Boot, live service data and final original recheck.
+- Use existing Anubis native decision and ordered stage gates for the
+  consolidated receipt. Bad identity and unavailable filesystem checker
+  must prevent guest launch; a failed service cannot advance recovery.
+- Preserve exact historical service runner sources alongside older evidence.
+  All original-disposal and arbitrary-recovery claims remain out of scope.
+
+
 ## 0.3.9-preview
 
 - Add declarative Secure Boot systemd/loopback HTTP service recovery. Require

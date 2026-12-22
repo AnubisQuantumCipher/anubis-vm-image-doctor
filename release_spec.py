@@ -13,6 +13,8 @@ MANDATORY = EXECUTABLE | {
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
     "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "secureboot_recovery.py", "test_secureboot_recovery.py", "app_recovery.py", "sqlite_guest.py", "test_app_recovery.py", "bundle_diff.py", "test_review_fixes.py", "secure_boot_control.c", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "recovery_engine.py", "test_recovery_engine.py", "test_platform_selection.py", "evidence/recovery-engine-validation.json", "evidence/linux-arm64-qualification.json",
+    "qualify_recovery.py", "test_qualification.py", "evidence/unified-recovery-qualification.json",
+    "evidence/doctor-v039.txt", "evidence/recovery_engine-v039.txt",
     "service_guest.py", "service_recovery.py", "service_fixture.py", "service_fixture.service", "test_service_recovery.py",
     "evidence/service-recovery-smoke.json", "evidence/doctor-v038.txt", "evidence/recovery_engine-v038.txt", "evidence/install-v038.txt",
     "evidence/normal_recovery-v036.txt", "evidence/uefi_recovery-v036.txt",
@@ -206,7 +208,8 @@ def validate_service_recovery(root,by_path):
              "uefi_recovery.py","secureboot_recovery.py","linux_recovery.py",
              "assurance.py","native_runtime.py","bundle.py","qcow_check.py")
     linux=json.loads((root/"evidence/real-image-build-reference.json").read_text())["linux_native_identity"]
-    if (record.get("sources")!={n:by_path[n]["sha256"] for n in sources}
+    archived={"doctor.py":"evidence/doctor-v039.txt","recovery_engine.py":"evidence/recovery_engine-v039.txt"}
+    if (record.get("sources")!={n:by_path[archived.get(n,n)]["sha256"] for n in sources}
             or record.get("native_policy_sha256")!=linux["native_sha256"]["assurance-policy-core"]
             or record.get("tested_platform")!="Debian 13 x86-64"
             or record.get("source_unchanged") is not True
@@ -252,6 +255,59 @@ def validate_service_recovery(root,by_path):
             or files.get("/etc/systemd/system/image-doctor-demo.service")!=by_path["service_fixture.service"]["sha256"]
             or files.get("/var/lib/image-doctor-demo.sqlite")!=record.get("database_sha256")):
         raise ValueError("service fixture pins missing or substituted")
+
+
+def validate_unified_qualification(root,by_path):
+    r=json.loads((root/"evidence/unified-recovery-qualification.json").read_text())
+    service=json.loads((root/"evidence/service-recovery-smoke.json").read_text())
+    linux=json.loads((root/"evidence/real-image-build-reference.json").read_text())["linux_native_identity"]
+    sources=("qualify_recovery.py","doctor.py","recovery_engine.py","service_recovery.py",
+             "service_guest.py","assurance.py","native_runtime.py","ext_health.py","fat_health.py",
+             "platform_profile.py","linux_recovery.py","bundle.py","qcow_check.py","release_identity.py")
+    if (r.get("sources")!={n:by_path[n]["sha256"] for n in sources}
+            or r.get("native_policy_sha256")!=linux["native_sha256"]["assurance-policy-core"]
+            or r.get("tested_platform")!="Debian 13 x86-64"
+            or r.get("source_unchanged") is not True
+            or r.get("exit_codes")!={"positive":0,"negative":3,"wrong-source":3,"blocked-checker":2}):
+        raise ValueError("unified qualification provenance or exit codes mismatch")
+    runs=r["runs"]
+    expected={"positive":("passed","recovery_verified",True),
+              "negative":("failed","guest_booted",True),
+              "wrong-source":("failed","identified",False),
+              "blocked-checker":("incomplete","identity_verified",False)}
+    if set(runs)!=set(expected):
+        raise ValueError("unified qualification controls missing")
+    for name,(status,stage,launched) in expected.items():
+        receipt=runs[name]
+        if (receipt.get("scope")!="selected_linux_x86_64_service_recovery_qualification"
+                or receipt.get("selected_recovery_policy")!=status or receipt.get("last_verified_stage")!=stage
+                or receipt.get("guest_launch_attempted") is not launched
+                or receipt.get("original_disposal_authorized") is not False
+                or receipt.get("full_recovery_policy")!="incomplete" or receipt.get("network")!="disabled"
+                or receipt.get("source_unchanged")!="passed" or receipt.get("build_id")!=linux["build_id"]
+                or receipt.get("observed_sha256")!=service["source_sha256"]):
+            raise ValueError("unified qualification outcome mismatch: "+name)
+    pos,neg,wrong,blocked=(runs[k] for k in ("positive","negative","wrong-source","blocked-checker"))
+    keys=("identified","structure_checked","identity_verified","filesystem_checked","restore_prepared",
+          "guest_booted","applications_verified","original_unchanged")
+    if pos["observations"]!=dict.fromkeys(keys,"passed"):
+        raise ValueError("unified qualification stage chain not complete")
+    for key,receipt in (("positive",pos),("negative",neg)):
+        inspection=receipt["inspection"]
+        guest=receipt["guest"]
+        if (inspection["verdict"]!="STRUCTURAL PASS" or inspection["sha256"]!=service["source_sha256"]
+                or inspection["checks"]["filesystem_health"]!="both_requested_checks_clean"
+                or receipt["inspection_exit_code"]!=0
+                or guest.get("disposable_copy_verified")!="passed" or guest.get("guest_exit_code")!=0
+                or guest.get("service_application_recovery")!=("passed" if key=="positive" else "failed")
+                or guest.get("service_manifest_sha256")!=service[key]["service_manifest_sha256"]
+                or guest.get("guest_manifest_sha256")!=service[key]["guest_manifest_sha256"]
+                or guest.get("source_sha256")!=service["source_sha256"]):
+            raise ValueError("unified qualification nested stage evidence mismatch")
+    if (wrong["expected_sha256"]==wrong["observed_sha256"] or wrong["inspection"] is not None
+            or wrong["guest"] is not None or wrong["observations"]["identity_verified"]!="failed"
+            or blocked["guest"] is not None or blocked["inspection"]["checks"]["ext_check"]!="not_checked_tool"):
+        raise ValueError("unified fail-before-boot controls mismatch")
 
 
 def validate_release(root, rows):
@@ -346,6 +402,7 @@ def validate_release(root, rows):
     validate_shared_recovery(root, by_path)
     validate_arm64_qualification(root, by_path)
     validate_service_recovery(root,by_path)
+    validate_unified_qualification(root,by_path)
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -376,5 +433,8 @@ def validate_release(root, rows):
             or "PASS unsupported operating system and CPU refused" not in regression
             or "PASS installer preflight refuses mixed native architecture" not in regression
             or "PASS service probe refuses unrelated listener" not in regression
-            or "PASS service distinct negative reply" not in regression):
+            or "PASS service distinct negative reply" not in regression
+            or "PASS qualification native complete selected stage chain" not in regression
+            or "PASS qualification wrong source pin prevents inspection and boot" not in regression
+            or "PASS qualification source mutation fails closed" not in regression):
         raise ValueError("assurance regression evidence missing")

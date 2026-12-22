@@ -1,11 +1,11 @@
 {
   "files": [
     {
-      "bytes": 6436,
+      "bytes": 7042,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "CHANGELOG.md",
-      "sha256": "4a5bc1fce10a3abb544caefb9d0987003166faf0ad2c427f821ad918891021a6"
+      "sha256": "3f0772b52bcbb4c8f910a64e4b5474540ae0ac729ef48213c670c98beb04754d"
     },
     {
       "bytes": 537,
@@ -22,11 +22,11 @@
       "sha256": "080285dc8fc1106a7d9b32e773fa26ebbff7e4f18fbf1759283fc41cb9678494"
     },
     {
-      "bytes": 37185,
+      "bytes": 38890,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "README.md",
-      "sha256": "81f9b47fedbf11d4d0d9b6c7c1a85d5000a0c54189c84f69f17296971c2296f1"
+      "sha256": "c24486367f243bfa307f77aeaecadbe23c19052a13bf988514d8e7c684d963d1"
     },
     {
       "bytes": 896,
@@ -85,11 +85,11 @@
       "sha256": "e0f1405ef21b7d5482b7415a81f97d860cd4559871a8b86966cf7df69011134f"
     },
     {
-      "bytes": 6275,
+      "bytes": 6456,
       "mode": 493,
       "origin": "reviewed_source_or_docs",
       "path": "build-native-only.sh",
-      "sha256": "b112533b242d656d4cc7e9b0b7ce743a2390ed481bcabad1e5a9a46a8cccb700"
+      "sha256": "064806c95519a5352f67add9d760f2c4bfcf8763f06ae7adb4e14418b30db9b9"
     },
     {
       "bytes": 11882,
@@ -113,11 +113,11 @@
       "sha256": "be0d389bf85f18db24aad844a2f2bd71595969cdefd84acf32ee3141190bd15a"
     },
     {
-      "bytes": 25866,
+      "bytes": 26104,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "doctor.py",
-      "sha256": "c0a6fcc910f5875bb99ac95096c762b7ca2a71eff5b86dc48bac22ca821236dd"
+      "sha256": "8a7a98062866fd65a74b82213ab40a3a30f0bba085201672a353e5a26f01c2c3"
     },
     {
       "bytes": 11460,
@@ -167,6 +167,13 @@
       "origin": "qualification_evidence",
       "path": "evidence/doctor-v038.txt",
       "sha256": "316fddf2138361a99d500a1eafc8fd44edc43d6e03a64d9534de876bc7a6cd03"
+    },
+    {
+      "bytes": 25866,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/doctor-v039.txt",
+      "sha256": "c0a6fcc910f5875bb99ac95096c762b7ca2a71eff5b86dc48bac22ca821236dd"
     },
     {
       "bytes": 975,
@@ -365,6 +372,13 @@
       "sha256": "606a77c611f6661a1c6336d96d4844de61608ed1fe2701e63b713acfadfb5118"
     },
     {
+      "bytes": 12694,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/recovery_engine-v039.txt",
+      "sha256": "82e961d7df4cc5c409222adf7e40803b9cc25b75c23bfa8de96f7ee848b9bef9"
+    },
+    {
       "bytes": 100,
       "mode": 420,
       "origin": "qualification_evidence",
@@ -372,11 +386,11 @@
       "sha256": "97f7669891cf1cd3bb306713e0c07521e3eb15957bb8660343534aa72c8c4c8f"
     },
     {
-      "bytes": 17616,
+      "bytes": 18303,
       "mode": 420,
       "origin": "qualification_evidence",
       "path": "evidence/regression.txt",
-      "sha256": "3d7226633a34cc5654733a5a7a31b72f86a277035cf45aa93f22962a9c385ca0"
+      "sha256": "9bccff4a5d2412ab730e9ef3b350e51a670636938e739a692bd2041aaf118408"
     },
     {
       "bytes": 2574,
@@ -419,6 +433,13 @@
       "origin": "qualification_evidence",
       "path": "evidence/uefi_recovery-v036.txt",
       "sha256": "8620c81ebf59cfd6c9f4241779f54e28a4012222a769a41a96cf9ed7fbbe5452"
+    },
+    {
+      "bytes": 16986,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/unified-recovery-qualification.json",
+      "sha256": "76c3790acc0405c58ce819ec001fa333adab23654ab764d5230e2c5f6b2c819d"
     },
     {
       "bytes": 4401,
@@ -481,7 +502,7 @@
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "install.py",
-      "sha256": "84b20218a65f1e4e2aa9f68149a255db5bfe2db6025a9ced58f39c5a1d07a396"
+      "sha256": "c03a00deb010e041f144a36056efd9260fe103289c1fda15da945a99b298d87e"
     },
     {
       "bytes": 8884,
@@ -561,11 +582,18 @@
       "sha256": "b4445a3601ad2f6eb21b3fd50e99f14bac9a71b7f43133e683e9c6dc74d56aec"
     },
     {
-      "bytes": 12694,
+      "bytes": 8337,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "qualify_recovery.py",
+      "sha256": "7e7a9b6c16cb3f5a02b7fd8b4c93cf068b168bd0d00d3fb42ea4f5960b6492f2"
+    },
+    {
+      "bytes": 12800,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "recovery_engine.py",
-      "sha256": "82e961d7df4cc5c409222adf7e40803b9cc25b75c23bfa8de96f7ee848b9bef9"
+      "sha256": "21805a5e6cae6c5252d1e27b16b1746591a93143ff1cc3793df5108e120b491c"
     },
     {
       "bytes": 9008,
@@ -589,11 +617,11 @@
       "sha256": "ac361265fc3a56a4d01f19d6a68fb7b22329c9cb3fad72129a70826cbb7c8837"
     },
     {
-      "bytes": 29638,
+      "bytes": 34245,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "release_spec.py",
-      "sha256": "309496c60d8e33cecf9aab83bc18d4efab697ae2c25b87d4f67701bc268bad4a"
+      "sha256": "bffffe87cf17acf277e7342f7bf416a61122af4ada374d3990e55dcd347bed28"
     },
     {
       "bytes": 812,
@@ -706,6 +734,13 @@
       "origin": "reviewed_source_or_docs",
       "path": "test_qcow_check.py",
       "sha256": "c837e24548466d58bf0cfba99680e432007b6e3b1f9625c0844bc10228784e3b"
+    },
+    {
+      "bytes": 5696,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "test_qualification.py",
+      "sha256": "54f4add4d4d7f250bfea5a481ee942514decf632d3d1af8f53cf6b52c9c21d08"
     },
     {
       "bytes": 7779,

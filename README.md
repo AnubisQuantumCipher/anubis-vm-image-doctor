@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.9 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.4.0 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -527,3 +527,33 @@ and the restored disk matches. This is evidence of those specified service
 operations, not a general proof that any application, all its data, or an
 entire recovery environment is healthy. Linux ARM64 and macOS inspect disks
 and run portable protocol tests but do not execute this guest profile.
+
+
+### Unified selected recovery qualification
+
+Use `python3 doctor.py linux-recovery-qualify --help` on Linux x86-64.
+This command takes every argument of `linux-service-recovery-smoke` plus
+explicit `--fsck-fat`, `--e2fsck`, and optional
+`--ext-copy-budget-gib` (1–16 GiB, default 4) and
+`--ext-timeout-seconds` (1–900, default 180). The selected raw guest
+image must be stable and its SHA-256 independently pinned.
+
+It checks that pin before inspection, verifies the GPT layout and selected
+EFI FAT/ext filesystems, validates the original identity, stages an
+independently hashed disposable copy, boots it with pinned Secure Boot
+firmware and no NIC, verifies selected guest files and the specified live
+systemd service/response data, and finally rechecks the original fingerprint
+and file identity. **No guest launch occurs if a required preflight check
+fails or remains incomplete.** Anubis's native assurance decision and
+ordered transition kernel govern the final selected-profile decision.
+
+One JSON receipt contains the nested inspection and guest evidence, the
+status of each required stage, last verified stage, source identity and
+whether a guest launch was attempted. Exit 0 means the selected profile
+passed; 3 means a required check failed; 2 means evidence was incomplete
+or the necessary environment was unavailable. A passed selected
+qualification deliberately leaves `full_recovery_policy` incomplete and
+`original_disposal_authorized` false. It does not establish arbitrary
+application recovery or authorize removal of an original. This unified
+guest command is qualified on Linux x86-64 only; the portable protocol
+and native policy tests run on the other supported architectures.

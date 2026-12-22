@@ -282,12 +282,13 @@ class InputError(Exception):
 
 class ReceiptParser(argparse.ArgumentParser):
     def error(self,message):
-        if "--json" in sys.argv[1:]:
+        if "--json" in getattr(self,"receipt_argv",sys.argv[1:]):
             raise InputError(message)
         super().error(message)
 
-def main():
+def main(argv=None):
     ap = ReceiptParser(description=__doc__)
+    ap.receipt_argv = sys.argv[1:] if argv is None else argv
     ap.add_argument("image", type=Path)
     ap.add_argument("--profile", choices=("gpt","gpt-geometry","standalone-ext"), default="gpt",
                     help="gpt = EFI/ext layout; gpt-geometry = partition layout only; standalone-ext = raw ext filesystem")
@@ -304,11 +305,11 @@ def main():
     g.add_argument("--compare-to", action="append", type=Path, metavar="ORIGINAL", help="compare with the original directly, without hashing")
     g.add_argument("--fingerprint", action="count", default=0, help="read the entire image and print SHA-256")
     try:
-        args = ap.parse_args()
+        args = ap.parse_args(argv)
     except InputError as exc:
         print(json.dumps(receipt(Path(""),status="INVALID INPUT",notes=[str(exc)],
-            efi_fat="requested_blocked" if "--check-efi-fat" in sys.argv[1:] else "not_requested",
-            ext_health="requested_blocked" if "--check-ext" in sys.argv[1:] else "not_requested")))
+            efi_fat="requested_blocked" if "--check-efi-fat" in ap.receipt_argv else "not_requested",
+            ext_health="requested_blocked" if "--check-ext" in ap.receipt_argv else "not_requested")))
         return 2
     args.check_ext = args.check_ext or args.profile == "standalone-ext"
     efi_fat = "requested_blocked" if args.check_efi_fat else "not_requested"
@@ -463,6 +464,9 @@ if __name__ == "__main__":
         sys.exit(cli(sys.argv[2:]))
     if sys.argv[1:2] == ["linux-service-recovery-smoke"]:
         from service_recovery import cli
+        sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["linux-recovery-qualify"]:
+        from qualify_recovery import cli
         sys.exit(cli(sys.argv[2:]))
     if sys.argv[1:2] == ["bundle-diff"]:
         from bundle_diff import cli

@@ -354,3 +354,15 @@ PASS service stale duplicate premature or insecure reply refused
 PASS service stale duplicate premature or insecure reply refused
 PASS service template inserts literal paths once
 PASS service generated guest code parses
+PASS qualification native complete selected stage chain
+PASS qualification does not claim arbitrary recovery or disposal
+PASS qualification failed live data cannot advance
+PASS qualification wrong source pin prevents inspection and boot
+PASS qualification unavailable filesystem checker prevents boot
+PASS qualification damaged geometry prevents boot
+PASS qualification inconsistent build identity prevents boot
+PASS qualification contradictory inspection exit prevents boot
+PASS qualification nonzero guest exit prevents acceptance
+PASS qualification source mutation fails closed
+PASS qualification refuses native transition rejection
+PASS qualification inspection receipt size bounded
