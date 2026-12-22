@@ -17,7 +17,7 @@ from platform_profile import host
 
 MAX_ARCHIVE = 28 << 20
 MAX_FILE = 4 << 20
-MAX_FILES = 96
+MAX_FILES = 128
 MAX_TOTAL = 24 << 20
 REPO = "https://github.com/AnubisQuantumCipher/anubis-vm-image-doctor"
 
@@ -73,7 +73,7 @@ def readiness(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,help="local qualified package; otherwise download exact platform asset")
-    p.add_argument("--version",default="v0.3.6-preview")
+    p.add_argument("--version",default="v0.3.7-preview")
     p.add_argument("--sha256",required=True,help="trusted exact archive fingerprint from release")
     p.add_argument("--prefix",type=Path,default=Path.home()/".local/share/anubis-vm-image-doctor")
     p.add_argument("--apply",action="store_true",help="install; default previews without changing files")

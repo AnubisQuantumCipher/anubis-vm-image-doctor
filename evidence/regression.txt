@@ -235,3 +235,40 @@ PASS review profile failure cautions on observed length
 PASS review exact bundle reports extra metadata
 PASS review generated identity mode normalized under umask 002
 PASS review receipt build substitution rejected
+PASS shared recovery isolation bios
+PASS shared recovery secure enforcement linux-normal-recovery-smoke
+PASS shared recovery profile only linux-normal-recovery-smoke
+PASS shared recovery nonzero exit refused linux-normal-recovery-smoke
+PASS shared recovery missing guest response refused linux-normal-recovery-smoke
+PASS shared recovery isolation uefi
+PASS shared recovery secure enforcement linux-uefi-recovery-smoke
+PASS shared recovery profile only linux-uefi-recovery-smoke
+PASS shared recovery nonzero exit refused linux-uefi-recovery-smoke
+PASS shared recovery missing guest response refused linux-uefi-recovery-smoke
+PASS shared recovery isolation secure
+PASS shared recovery secure enforcement linux-secure-boot-recovery-smoke
+PASS shared recovery profile only linux-secure-boot-recovery-smoke
+PASS shared recovery nonzero exit refused linux-secure-boot-recovery-smoke
+PASS shared recovery missing guest response refused linux-secure-boot-recovery-smoke
+PASS shared recovery isolation secure sqlite
+PASS shared recovery secure enforcement linux-sqlite-recovery-smoke
+PASS shared recovery profile only linux-sqlite-recovery-smoke
+PASS shared recovery nonzero exit refused linux-sqlite-recovery-smoke
+PASS shared recovery missing guest response refused linux-sqlite-recovery-smoke
+PASS shared recovery literal path preserved
+PASS shared recovery literal path preserved
+PASS shared recovery literal path preserved
+PASS shared recovery literal path preserved
+PASS shared recovery literal path preserved
+PASS shared recovery literal path preserved
+PASS shared recovery changed source fails closed
+PASS shared recovery verifies all originals on error
+PASS shared recovery seed failure blocked
+PASS shared recovery rechecks source even on seed failure
+PASS shared recovery removes failed scratch copy
+PASS shared recovery evidence gate complete fixture
+PASS shared recovery evidence refuses source substitution
+PASS shared recovery evidence refuses missing profile
+PASS shared recovery evidence refuses wrong fixture pin
+PASS shared recovery evidence refuses false application pass
+PASS shared recovery wrong platform refused

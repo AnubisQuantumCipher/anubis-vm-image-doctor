@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.6 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.7 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -454,3 +454,20 @@ independent digest; earlier boot evidence does not by itself test the changed
 input adapter. The regression suite tests the new independent pin.
 
 Real application evidence: a public Debian disk copy was prepared offline with a synthetic SQLite ledger. Both selected EFI/ext checks passed. The Secure Boot guest matched the pre-existing database bytes, integrity and query digest; the identical source and deliberately incorrect expected query digest caused a second recovery to fail despite a successful guest boot and matching selected files. Both original fixture and base source hashes were preserved. See evidence/sqlite-recovery-smoke.json.
+
+
+### Shared Linux normal-boot recovery engine
+
+BIOS, UEFI, Secure Boot and SQLite recovery use the same host execution
+engine: one bounded staging, seed-generation, tool pinning, guest launch,
+source recheck and native assurance decision path. Profile-specific guest
+observations remain distinct; no profile grants arbitrary recovery or
+original-disposal authority. The legacy direct-kernel runner remains a
+separate CLI (it shares the low-level staging and bounded guest process
+helpers). Source and firmware checks run even on seed or guest failure.
+Prior v0.3.6 runner sources are archived alongside their historical receipts;
+the new shared execution receipt binds the actual current source hashes
+and independently executed profile results. Only Linux x86-64 is qualified
+for these Linux guest runners; the macOS suite exercises portable protocol
+and refusal tests. Neither refactoring nor regression tests establish
+whole-system formal correctness.

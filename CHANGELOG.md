@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.7-preview
+
+- Consolidated BIOS, UEFI, Secure Boot and SQLite host orchestration into one
+  shared engine while preserving CLI options and profile-specific receipts.
+- Centralized seed creation and literal-safe guest template substitution;
+  verify every successfully staged original even when setup or boot fails.
+- Added cross-profile failure and isolation regressions; preserved historical
+  evidence with exact archived runner sources and require fresh shared-engine
+  guest evidence. Increased the bounded release inventory limit to 128 files.
+- Native Anubis sources and locked proof obligations are unchanged.
+
+
 ## 0.3.6-preview — application SQLite recovery
 
 - Trusted Secure Boot guest profile checks an already-existing pinned SQLite database, integrity and bounded deterministic query result digests.

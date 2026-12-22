@@ -12,6 +12,9 @@ MANDATORY = EXECUTABLE | {
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
     "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "secureboot_recovery.py", "test_secureboot_recovery.py", "app_recovery.py", "sqlite_guest.py", "test_app_recovery.py", "bundle_diff.py", "test_review_fixes.py", "secure_boot_control.c", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
+    "recovery_engine.py", "test_recovery_engine.py", "evidence/recovery-engine-validation.json",
+    "evidence/normal_recovery-v036.txt", "evidence/uefi_recovery-v036.txt",
+    "evidence/secureboot_recovery-v036.txt", "evidence/app_recovery-v036.txt",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
     "evidence/regression.txt", "evidence/bundle-validation.json", "evidence/linux-recovery-smoke.json", "evidence/qcow-check-validation.json", "evidence/normal-boot-smoke.json", "evidence/uefi-boot-smoke.json", "evidence/secure-boot-smoke.json", "evidence/sqlite-recovery-smoke.json", "evidence/recovery-platform.json", "evidence/real-image-validation.json", "evidence/real-image-build-reference.json", "evidence/puredarwin-historical-runner.txt",
 } | {f"{part}.anb" for part in COMPONENTS} | {
@@ -92,6 +95,60 @@ def validate_real_image_build(root,by_path,real):
         if any(r.get("build_id")!=linux["build_id"] for r in real[collection].values()):
             raise ValueError("historical real-image receipt build ID mismatch")
 
+def validate_shared_recovery(root, by_path):
+    record = json.loads((root/"evidence/recovery-engine-validation.json").read_text())
+    source_names = ("recovery_engine.py", "linux_recovery.py", "normal_recovery.py",
+                    "uefi_recovery.py", "secureboot_recovery.py", "app_recovery.py",
+                    "sqlite_guest.py", "assurance.py", "qcow_check.py", "bundle.py",
+                    "native_runtime.py", "release_identity.py", "doctor.py")
+    linux = json.loads((root/"evidence/real-image-build-reference.json").read_text())["linux_native_identity"]
+    if (record.get("sources") != {n:by_path[n]["sha256"] for n in source_names}
+            or record.get("native_policy_sha256") != linux["native_sha256"]["assurance-policy-core"]
+            or record.get("tested_platform") != "Debian 13 x86-64"):
+        raise ValueError("shared recovery execution provenance mismatch")
+    runs = record["runs"]
+    expected = {"bios":("normal_boot_smoke_policy", "passed", 0),
+                "uefi":("uefi_boot_smoke_policy", "passed", 0),
+                "secure":("secure_boot_smoke_policy", "passed", 0),
+                "sqlite-positive":("sqlite_recovery_smoke_policy", "passed", 0),
+                "sqlite-negative":("sqlite_recovery_smoke_policy", "failed", 3)}
+    if set(runs) != set(expected) or set(record["exit_codes"]) != set(expected):
+        raise ValueError("shared recovery profile evidence missing")
+    for name, (policy, status, exit_code) in expected.items():
+        r = runs[name]
+        if (record["exit_codes"][name] != exit_code or r.get(policy) != status
+                or r.get("network") != "disabled" or r.get("guest_exit_code") != 0
+                or r.get("full_recovery_policy") != "incomplete"
+                or any(r.get(k) != "passed" for k in ("guest_boot", "python_known_answer",
+                       "selected_guest_files", "original_unchanged"))):
+            raise ValueError("shared recovery guest evidence mismatch: "+name)
+        if name != "bios" and any(r.get(k) != "passed" for k in ("guest_firmware", "firmware_inputs_unchanged")):
+            raise ValueError("shared recovery firmware evidence mismatch: "+name)
+        if name not in ("bios", "uefi") and r.get("guest_secure_boot") != "passed":
+            raise ValueError("shared recovery Secure Boot evidence mismatch: "+name)
+        if name.startswith("sqlite") and r.get("sqlite_application_recovery") != status:
+            raise ValueError("shared recovery SQLite result mismatch: "+name)
+    historical = {
+        "bios": json.loads((root/"evidence/normal-boot-smoke.json").read_text()),
+        "uefi": json.loads((root/"evidence/uefi-boot-smoke.json").read_text()),
+        "secure": json.loads((root/"evidence/secure-boot-smoke.json").read_text()),
+    }
+    sqlite_history = json.loads((root/"evidence/sqlite-recovery-smoke.json").read_text())
+    historical.update({"sqlite-positive":sqlite_history["positive"],
+                       "sqlite-negative":sqlite_history["negative"]})
+    for name, r in runs.items():
+        previous = historical[name]
+        for key in ("scope", "source_sha256", "guest_manifest_sha256",
+                    "ovmf_code_sha256", "ovmf_vars_sha256", "sqlite_manifest_sha256"):
+            if r.get(key) != previous.get(key):
+                raise ValueError("shared recovery fixture pin mismatch: "+name)
+        if not re.fullmatch(r"[0-9a-f]{64}",r.get("console_sha256","")):
+            raise ValueError("shared recovery console fingerprint missing: "+name)
+    if (runs["sqlite-positive"]["source_sha256"] != runs["sqlite-negative"]["source_sha256"]
+            or runs["sqlite-positive"]["sqlite_manifest_sha256"] == runs["sqlite-negative"]["sqlite_manifest_sha256"]):
+        raise ValueError("shared recovery SQLite positive/negative controls not distinct")
+
+
 def validate_release(root, rows):
     required_layout(rows)
     by_path = {row["path"]:row for row in rows}
@@ -130,7 +187,7 @@ def validate_release(root, rows):
             or any(qcow[k]["full_recovery_policy"]!="incomplete" for k in ("clean","corrupt","missing"))):
         raise ValueError("missing or inconsistent QCOW2 real validation evidence")
     normal=json.loads((root/"evidence/normal-boot-smoke.json").read_text())
-    if (normal.get("runner_sha256")!=by_path["normal_recovery.py"]["sha256"]
+    if (normal.get("runner_sha256")!=by_path["evidence/normal_recovery-v036.txt"]["sha256"]
             or normal.get("normal_boot_smoke_policy")!="passed"
             or normal.get("guest_boot")!="passed" or normal.get("python_known_answer")!="passed"
             or normal.get("selected_guest_files")!="passed" or normal.get("selected_guest_file_count")!=2
@@ -141,7 +198,7 @@ def validate_release(root, rows):
             or (host()=="linux-x86_64" and normal.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])):
         raise ValueError("missing or inconsistent normal boot recovery evidence")
     uefi=json.loads((root/"evidence/uefi-boot-smoke.json").read_text())
-    if (uefi.get("runner_sha256")!=by_path["uefi_recovery.py"]["sha256"]
+    if (uefi.get("runner_sha256")!=by_path["evidence/uefi_recovery-v036.txt"]["sha256"]
             or uefi.get("uefi_boot_smoke_policy")!="passed" or uefi.get("guest_firmware")!="passed"
             or uefi.get("guest_boot")!="passed" or uefi.get("python_known_answer")!="passed"
             or uefi.get("selected_guest_files")!="passed" or uefi.get("selected_guest_file_count")!=2
@@ -152,7 +209,7 @@ def validate_release(root, rows):
         raise ValueError("missing or inconsistent UEFI boot recovery evidence")
     secure=json.loads((root/"evidence/secure-boot-smoke.json").read_text())
     control=secure.get("unsigned_control",{})
-    if (secure.get("runner_sha256")!=by_path["secureboot_recovery.py"]["sha256"]
+    if (secure.get("runner_sha256")!=by_path["evidence/secureboot_recovery-v036.txt"]["sha256"]
             or secure.get("secure_boot_smoke_policy")!="passed" or secure.get("guest_secure_boot")!="passed"
             or secure.get("guest_firmware")!="passed" or secure.get("guest_boot")!="passed"
             or secure.get("python_known_answer")!="passed" or secure.get("selected_guest_files")!="passed"
@@ -168,7 +225,7 @@ def validate_release(root, rows):
         raise ValueError("missing or inconsistent Secure Boot recovery/control evidence")
     app=json.loads((root/"evidence/sqlite-recovery-smoke.json").read_text())
     pos=app["positive"];neg=app["negative"]
-    if (app.get("runner_sha256")!=by_path["app_recovery.py"]["sha256"]
+    if (app.get("runner_sha256")!=by_path["evidence/app_recovery-v036.txt"]["sha256"]
             or app.get("sqlite_guest_sha256")!=by_path["sqlite_guest.py"]["sha256"]
             or pos.get("sqlite_recovery_smoke_policy")!="passed" or pos.get("sqlite_application_recovery")!="passed"
             or neg.get("sqlite_recovery_smoke_policy")!="failed" or neg.get("sqlite_application_recovery")!="failed"
@@ -181,6 +238,7 @@ def validate_release(root, rows):
             or app.get("public_base_image_unchanged") is not True
             or (host()=="linux-x86_64" and app.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])):
         raise ValueError("missing or inconsistent SQLite application recovery evidence")
+    validate_shared_recovery(root, by_path)
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -205,5 +263,7 @@ def validate_release(root, rows):
             or "PASS SQLite recovery wrong expected query digest rejected" not in regression
             or "PASS SQLite guest template inserts literal paths once" not in regression
             or "PASS review independent PureDarwin pin required" not in regression
-            or "PASS review receipt build substitution rejected" not in regression):
+            or "PASS review receipt build substitution rejected" not in regression
+            or "PASS shared recovery verifies all originals on error" not in regression
+            or "PASS shared recovery wrong platform refused" not in regression):
         raise ValueError("assurance regression evidence missing")
