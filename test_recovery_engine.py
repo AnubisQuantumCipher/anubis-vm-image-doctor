@@ -85,13 +85,15 @@ def main():
     service=f"IMAGE-DOCTOR-SERVICE {nonce} PASSED\n"
     for profile in engine.PROFILES:
         cmd=engine.command_line(a,profile)
+        disk_arg="file=disk.raw,format=raw,if=none,id=root" if profile.architecture=="aarch64" else "file=disk.raw,format=raw,if=virtio"
+        seed_arg="file=seed.iso,format=raw,if=none,readonly=on,id=seed" if profile.architecture=="aarch64" else "file=seed.iso,format=raw,media=cdrom,readonly=on"
         check(cmd[cmd.index("-nic")+1]=="none" and cmd[cmd.index("-monitor")+1]=="none" and
-              "file=disk.raw,format=raw,if=virtio" in cmd and
-              "file=seed.iso,format=raw,media=cdrom,readonly=on" in cmd,
+              disk_arg in cmd and seed_arg in cmd,
               "shared recovery isolation "+profile.firmware+(" sqlite" if profile.sqlite else " service" if profile.service else ""))
-        check(("driver=cfi.pflash01,property=secure,value=on" in cmd)==(profile.firmware=="secure"),
+        check(("driver=cfi.pflash01,property=secure,value=on" in cmd)==(profile.firmware=="secure" and profile.architecture=="x86_64"),
               "shared recovery secure enforcement "+profile.command)
-        console=(boot+(fw if profile.firmware!="bios" else "")+
+        expected_boot=boot.replace("x86_64","aarch64") if profile.architecture=="aarch64" else boot
+        console=(expected_boot+(fw if profile.firmware!="bios" else "")+
                  (secure if profile.firmware=="secure" else "")+app+files+
                  (sqlite if profile.sqlite else "")+(service if profile.service else "")).encode()
         report=engine.initial_report(profile)

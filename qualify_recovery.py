@@ -11,7 +11,7 @@ from bundle import FILE,need,signature
 from linux_recovery import checked_file,fingerprint,unchanged,MAX_IMAGE
 from native_runtime import identity
 from normal_recovery import load_manifest
-from recovery_engine import SERVICE,parser,validate_resources,initial_report,execute_guest,observe
+from recovery_engine import SERVICE,ARM_SERVICE,parser,validate_resources,initial_report,execute_guest,observe
 from service_recovery import load_service_manifest,make_seed
 
 STAGE_KEYS=STAGES[1:-1]
@@ -38,8 +38,9 @@ def inspect_backup(a):
     return rc,data
 
 
-def new_report(a):
-    return {"schema_version":1,"scope":"selected_linux_x86_64_service_recovery_qualification",
+def new_report(a,profile=SERVICE):
+    scope="selected_linux_arm64_service_recovery_qualification" if profile.architecture=="aarch64" else "selected_linux_x86_64_service_recovery_qualification"
+    return {"schema_version":1,"scope":scope,
             "source_name":a.image.name,"expected_sha256":a.expected_sha256,
             "network":"disabled","original_disposal_authorized":False,
             "full_recovery_policy":"incomplete","arbitrary_application_recovery":"not_tested",
@@ -73,7 +74,7 @@ def observe_guest(guest,observations):
     observations["applications_verified"]=outcome(app)
 
 
-def inspect_and_boot(a,report,observations,info,manifest,service,build_id):
+def inspect_and_boot(a,report,observations,info,manifest,service,build_id,profile):
     rc,inspection=inspect_backup(a)
     report["inspection"]=inspection
     report["inspection_exit_code"]=rc
@@ -85,10 +86,14 @@ def inspect_and_boot(a,report,observations,info,manifest,service,build_id):
         if decide(*prefix)=="passed":
             observations["filesystem_checked"]=BLOCKED
         return
-    guest=initial_report(SERVICE)
+    guest=initial_report(profile)
     report["guest"]=guest
-    console,code,nonce=execute_guest(a,SERVICE,manifest,service,make_seed,guest)
-    observe(a,SERVICE,manifest,service,console,code,nonce,guest)
+    seed=make_seed
+    if profile.architecture=="aarch64":
+        from arm_recovery import make_seed as arm_seed
+        seed=arm_seed
+    console,code,nonce=execute_guest(a,profile,manifest,service,seed,guest)
+    observe(a,profile,manifest,service,console,code,nonce,guest)
     observe_guest(guest,observations)
 
 
@@ -109,13 +114,13 @@ def final_decision(report,observations):
     return EXIT[result]
 
 
-def qualify(a):
-    report=new_report(a)
+def qualify(a,profile=SERVICE):
+    report=new_report(a,profile)
     observations=dict.fromkeys(STAGE_KEYS,NOT_TESTED)
     info=None
     digest=None
     try:
-        validate_resources(a,SERVICE)
+        validate_resources(a,profile)
         need(1<=a.ext_copy_budget_gib<=16 and 1<=a.ext_timeout_seconds<=900,"invalid qualification filesystem budget")
         build_id=identity()["build_id"]
         report["build_id"]=build_id
@@ -134,7 +139,7 @@ def qualify(a):
             observations["identity_verified"]=FAILED
             report["errors"].append("backup fingerprint differs from trusted reference")
         else:
-            inspect_and_boot(a,report,observations,info,manifest,service,build_id)
+            inspect_and_boot(a,report,observations,info,manifest,service,build_id,profile)
     except (OSError,ValueError,RuntimeError,KeyError,TypeError,RecursionError,subprocess.SubprocessError) as exc:
         report["errors"].append(str(exc))
     finally:
@@ -164,14 +169,18 @@ def qualify(a):
     return rc,report
 
 
-def cli(argv):
-    p=parser(SERVICE)
-    p.prog="doctor.py linux-recovery-qualify"
+def cli(argv,profile=SERVICE):
+    p=parser(profile)
+    p.prog="doctor.py linux-arm64-recovery-qualify" if profile.architecture=="aarch64" else "doctor.py linux-recovery-qualify"
     p.description=__doc__
     p.add_argument("--fsck-fat",type=Path,required=True)
     p.add_argument("--e2fsck",type=Path,required=True)
     p.add_argument("--ext-copy-budget-gib",type=int,default=4)
     p.add_argument("--ext-timeout-seconds",type=int,default=180)
-    status,report=qualify(p.parse_args(argv))
+    status,report=qualify(p.parse_args(argv),profile)
     print(json.dumps(report,sort_keys=True))
     return status
+
+
+def arm_cli(argv):
+    return cli(argv,ARM_SERVICE)

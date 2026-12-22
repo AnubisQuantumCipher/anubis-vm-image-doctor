@@ -34,6 +34,7 @@ class Profile:
     firmware: str
     sqlite: bool = False
     service: bool = False
+    architecture: str = "x86_64"
 
 
 BIOS = Profile("linux-normal-recovery-smoke", "linux_x86_64_normal_bios_smoke",
@@ -48,7 +49,14 @@ SQLITE = Profile("linux-sqlite-recovery-smoke", "linux_x86_64_sqlite_recovery_sm
 SERVICE = Profile("linux-service-recovery-smoke", "linux_x86_64_service_recovery_smoke",
                   "service_recovery_smoke_policy", "Secure Boot and bounded systemd HTTP service recovery",
                   "secure", service=True)
-PROFILES = (BIOS, UEFI, SECURE, SQLITE, SERVICE)
+ARM_SERVICE = Profile("linux-arm64-service-recovery-smoke", "linux_arm64_service_recovery_smoke",
+                      "service_recovery_smoke_policy", "ARM64 AAVMF Secure Boot and bounded systemd HTTP service recovery",
+                      "secure", service=True, architecture="aarch64")
+PROFILES = (BIOS, UEFI, SECURE, SQLITE, SERVICE, ARM_SERVICE)
+
+
+def firmware_sizes(profile):
+    return (64<<20,64<<20) if profile.architecture=="aarch64" else (CODE_BYTES,VARS_BYTES)
 
 
 def render_guest(template, nonce, manifest):
@@ -87,7 +95,7 @@ power_state:
 def parser(profile):
     need(profile in PROFILES, "unknown recovery profile")
     p = argparse.ArgumentParser(prog="doctor.py "+profile.command,
-        description="Trusted pinned Linux x86-64 raw cloud-init image; "+profile.description+
+        description="Trusted pinned Linux "+profile.architecture+" raw cloud-init image; "+profile.description+
                     "; selected evidence only.")
     p.add_argument("image", type=Path)
     p.add_argument("--expected-sha256", required=True)
@@ -101,9 +109,10 @@ def parser(profile):
     if profile.firmware == "bios":
         p.add_argument("--bios", type=Path, required=True)
     else:
-        for name in ("ovmf-code","ovmf-vars"):
-            p.add_argument("--"+name, type=Path, required=True)
-            p.add_argument("--"+name+"-sha256", required=True)
+        prefix="aavmf" if profile.architecture=="aarch64" else "ovmf"
+        for name in ("code","vars"):
+            p.add_argument("--"+prefix+"-"+name,dest="ovmf_"+name,type=Path,required=True)
+            p.add_argument("--"+prefix+"-"+name+"-sha256",dest="ovmf_"+name+"_sha256",required=True)
     if profile.sqlite:
         p.add_argument("--sqlite-manifest", type=Path, required=True)
         p.add_argument("--sqlite-manifest-sha256", required=True)
@@ -131,7 +140,7 @@ def initial_report(profile):
 
 
 def validate_resources(a, profile):
-    need(sys.platform == "linux" and os.uname().machine == "x86_64", "unsupported host")
+    need(sys.platform == "linux" and os.uname().machine == profile.architecture, "unsupported host")
     need(MIN_TIMEOUT <= a.timeout_seconds <= MAX_TIMEOUT, "invalid guest deadline")
     resources = (a.firmware_dir, a.scratch_dir)
     extra = 0
@@ -139,9 +148,10 @@ def validate_resources(a, profile):
         resources += (a.bios,)
     else:
         resources += (a.ovmf_code, a.ovmf_vars)
-        need(a.ovmf_code.stat().st_size == CODE_BYTES and a.ovmf_vars.stat().st_size == VARS_BYTES,
-             "unsupported OVMF firmware layout")
-        extra = CODE_BYTES + VARS_BYTES
+        code_bytes,vars_bytes=firmware_sizes(profile)
+        need(a.ovmf_code.stat().st_size == code_bytes and a.ovmf_vars.stat().st_size == vars_bytes,
+             "unsupported firmware layout")
+        extra = code_bytes + vars_bytes
     for path in resources:
         need(path.is_absolute() and path.exists(), "explicit absolute tool/resource path required")
     need(a.scratch_dir.is_dir() and a.firmware_dir.is_dir(), "invalid scratch or firmware directory")
@@ -151,6 +161,15 @@ def validate_resources(a, profile):
 
 def command_line(a, profile):
     command = [str(a.qemu), "-L", str(a.firmware_dir)]
+    if profile.architecture=="aarch64":
+        return command+["-machine","virt,accel=tcg,gic-version=3","-cpu","max","-m","1536","-smp","2",
+            "-display","none","-serial","stdio","-monitor","none","-nic","none","-no-reboot",
+            "-drive","if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd",
+            "-drive","if=pflash,format=raw,unit=1,file=ovmf-vars.fd",
+            "-drive","file=disk.raw,format=raw,if=none,id=root",
+            "-device","virtio-blk-pci,drive=root,bootindex=1",
+            "-drive","file=seed.iso,format=raw,if=none,readonly=on,id=seed",
+            "-device","virtio-blk-pci,drive=seed"]
     if profile.firmware == "bios":
         command += ["-bios",str(a.bios),"-machine","pc,accel=tcg"]
     else:
@@ -168,10 +187,11 @@ def command_line(a, profile):
         "-drive","file=seed.iso,format=raw,media=cdrom,readonly=on","-boot","c"]
 
 
-def prepare_firmware(a, work, staged):
-    code = stage(a.ovmf_code,a.ovmf_code_sha256,work/"ovmf-code.fd",CODE_BYTES)
+def prepare_firmware(a, work, staged, profile):
+    code_bytes,vars_bytes=firmware_sizes(profile)
+    code = stage(a.ovmf_code,a.ovmf_code_sha256,work/"ovmf-code.fd",code_bytes)
     staged.append((a.ovmf_code,a.ovmf_code_sha256,code))
-    variables = stage(a.ovmf_vars,a.ovmf_vars_sha256,work/"ovmf-vars.fd",VARS_BYTES)
+    variables = stage(a.ovmf_vars,a.ovmf_vars_sha256,work/"ovmf-vars.fd",vars_bytes)
     staged.append((a.ovmf_vars,a.ovmf_vars_sha256,variables))
     (work/"ovmf-code.fd").chmod(0o400)
 
@@ -201,7 +221,7 @@ def execute_guest(a, profile, manifest, application_profile, seed_builder, repor
             staged.append((a.image,a.expected_sha256,info))
             report["disposable_copy_verified"]="passed"
             if profile.firmware != "bios":
-                prepare_firmware(a,work,staged)
+                prepare_firmware(a,work,staged,profile)
             nonce = secrets.token_hex(24)
             if profile.sqlite or profile.service:
                 seed_builder(work,nonce,manifest,application_profile,str(a.seed_tool))
@@ -228,16 +248,25 @@ def observe(a, profile, manifest, application_profile, console, code, nonce, rep
     from app_recovery import sqlite_response
     from service_recovery import service_response
 
-    boot, app = responses(console,nonce)
-    files = file_response(console,nonce)
+    arm=None
+    if profile.architecture=="aarch64":
+        from arm_recovery import arm_responses
+        arm=arm_responses(console,nonce)
+        boot,app=arm["boot"]=="passed",arm["app"]=="passed"
+        files=arm["files"]
+    else:
+        boot, app = responses(console,nonce)
+        files = file_response(console,nonce)
     states = [PASSED if boot else NOT_TESTED,PASSED if app else NOT_TESTED]
     if profile.firmware != "bios":
-        firmware = firmware_response(console,nonce)
+        firmware = arm["firmware"] if arm is not None else firmware_response(console,nonce)
         states.append(status(firmware))
-        report.update(guest_firmware=firmware,ovmf_code_sha256=a.ovmf_code_sha256,
-                      ovmf_vars_sha256=a.ovmf_vars_sha256)
+        report["guest_firmware"]=firmware
+        prefix="aavmf" if arm is not None else "ovmf"
+        report[prefix+"_code_sha256"]=a.ovmf_code_sha256
+        report[prefix+"_vars_sha256"]=a.ovmf_vars_sha256
     if profile.firmware == "secure":
-        secure = secure_response(console,nonce)
+        secure = arm["secure"] if arm is not None else secure_response(console,nonce)
         states.append(status(secure))
         report["guest_secure_boot"] = secure
     if profile.sqlite:
@@ -246,7 +275,7 @@ def observe(a, profile, manifest, application_profile, console, code, nonce, rep
         report.update(sqlite_application_recovery=sqlite,sqlite_manifest_sha256=a.sqlite_manifest_sha256,
                       sqlite_check_count=len(application_profile["checks"]))
     if profile.service:
-        service=service_response(console,nonce)
+        service=arm["service"] if arm is not None else service_response(console,nonce)
         states.append(status(service))
         report.update(service_application_recovery=service,service_manifest_sha256=a.service_manifest_sha256,
                       service_endpoint_count=len(application_profile["checks"]))

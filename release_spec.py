@@ -13,6 +13,8 @@ MANDATORY = EXECUTABLE | {
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
     "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "secureboot_recovery.py", "test_secureboot_recovery.py", "app_recovery.py", "sqlite_guest.py", "test_app_recovery.py", "bundle_diff.py", "test_review_fixes.py", "secure_boot_control.c", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "recovery_engine.py", "test_recovery_engine.py", "test_platform_selection.py", "evidence/recovery-engine-validation.json", "evidence/linux-arm64-qualification.json",
+    "arm_recovery.py", "test_arm_recovery.py", "evidence/arm64-guest-recovery.json",
+    "evidence/doctor-v040.txt", "evidence/recovery_engine-v040.txt", "evidence/qualify_recovery-v040.txt",
     "qualify_recovery.py", "test_qualification.py", "evidence/unified-recovery-qualification.json",
     "evidence/doctor-v039.txt", "evidence/recovery_engine-v039.txt",
     "service_guest.py", "service_recovery.py", "service_fixture.py", "service_fixture.service", "test_service_recovery.py",
@@ -63,7 +65,8 @@ def build_evidence(root, by_path):
 def recovery_evidence(root, by_path):
     data = json.loads((root/"evidence/recovery-platform.json").read_text())
     if host().startswith("linux-"):
-        if data != {"status":"not_tested", "platform":host(), "reason":"guest recovery not qualified on this platform"}:
+        reason="PureDarwin guest recovery not qualified on this platform" if host()=="linux-arm64" else "guest recovery not qualified on this platform"
+        if data != {"status":"not_tested", "platform":host(), "reason":reason}:
             raise ValueError("Linux recovery must be explicitly not tested until separately qualified")
         platform_log=(root/"evidence/regression-platform.txt").read_text()
         for expected in ("PASS exact host and native executable identity", "PASS actual Debian ext checker FILESYSTEM PASS checked_clean", "PASS actual Debian ext checker REJECT checker_failed"):
@@ -264,7 +267,8 @@ def validate_unified_qualification(root,by_path):
     sources=("qualify_recovery.py","doctor.py","recovery_engine.py","service_recovery.py",
              "service_guest.py","assurance.py","native_runtime.py","ext_health.py","fat_health.py",
              "platform_profile.py","linux_recovery.py","bundle.py","qcow_check.py","release_identity.py")
-    if (r.get("sources")!={n:by_path[n]["sha256"] for n in sources}
+    archived={"doctor.py":"evidence/doctor-v040.txt","recovery_engine.py":"evidence/recovery_engine-v040.txt","qualify_recovery.py":"evidence/qualify_recovery-v040.txt"}
+    if (r.get("sources")!={n:by_path[archived.get(n,n)]["sha256"] for n in sources}
             or r.get("native_policy_sha256")!=linux["native_sha256"]["assurance-policy-core"]
             or r.get("tested_platform")!="Debian 13 x86-64"
             or r.get("source_unchanged") is not True
@@ -308,6 +312,83 @@ def validate_unified_qualification(root,by_path):
             or wrong["guest"] is not None or wrong["observations"]["identity_verified"]!="failed"
             or blocked["guest"] is not None or blocked["inspection"]["checks"]["ext_check"]!="not_checked_tool"):
         raise ValueError("unified fail-before-boot controls mismatch")
+
+
+def validate_arm64_guest_recovery(root,by_path):
+    r=json.loads((root/"evidence/arm64-guest-recovery.json").read_text())
+    arm=json.loads((root/"evidence/linux-arm64-qualification.json").read_text())
+    sources=("arm_recovery.py","qualify_recovery.py","doctor.py","recovery_engine.py","service_recovery.py",
+             "service_guest.py","service_fixture.py","service_fixture.service","assurance.py","native_runtime.py",
+             "ext_health.py","fat_health.py","platform_profile.py","linux_recovery.py","bundle.py","qcow_check.py")
+    if (r.get("sources")!={n:by_path[n]["sha256"] for n in sources}
+            or r.get("native_policy_sha256")!=arm["native_identity"]["native_sha256"]["assurance-policy-core"]
+            or r.get("native_build_id")!=arm["native_identity"]["build_id"]
+            or r.get("tested_platform")!="Debian 13 ARM64 Linux"
+            or r.get("public_base_sha256")!=arm["image_sha256"]
+            or r.get("source_unchanged") is not True
+            or r.get("exit_codes")!={"positive":0,"negative":3,"wrong-source":3}):
+        raise ValueError("ARM64 guest recovery provenance mismatch")
+    replay=r["x86_regression_replay"]
+    x86=json.loads((root/"evidence/real-image-build-reference.json").read_text())["linux_native_identity"]
+    prior=json.loads((root/"evidence/unified-recovery-qualification.json").read_text())["runs"]["positive"]
+    if (replay.get("build_id")!=x86["build_id"] or replay.get("selected_recovery_policy")!="passed"
+            or replay.get("last_verified_stage")!="recovery_verified" or replay.get("source_unchanged")!="passed"
+            or replay.get("observed_sha256")!=prior["observed_sha256"]
+            or replay.get("guest_manifest_sha256")!=prior["guest_manifest_sha256"]
+            or replay.get("service_manifest_sha256")!=prior["service_manifest_sha256"]
+            or replay.get("original_disposal_authorized") is not False
+            or replay.get("guest",{}).get("guest_secure_boot")!="passed"
+            or replay.get("guest",{}).get("service_application_recovery")!="passed"):
+        raise ValueError("current shared engine x86 recovery replay missing or invalid")
+    runs=r["runs"]
+    expected={"positive":("passed","recovery_verified",True),"negative":("failed","guest_booted",True),
+              "wrong-source":("failed","identified",False)}
+    if set(runs)!=set(expected):
+        raise ValueError("ARM64 guest recovery control missing")
+    for name,(status,stage,launched) in expected.items():
+        run=runs[name]
+        if (run.get("scope")!="selected_linux_arm64_service_recovery_qualification"
+                or run.get("selected_recovery_policy")!=status or run.get("last_verified_stage")!=stage
+                or run.get("guest_launch_attempted") is not launched or run.get("source_unchanged")!="passed"
+                or run.get("observed_sha256")!=r["source_sha256"] or run.get("build_id")!=r["native_build_id"]
+                or run.get("full_recovery_policy")!="incomplete" or run.get("original_disposal_authorized") is not False):
+            raise ValueError("ARM64 unified recovery result mismatch: "+name)
+    keys=("identified","structure_checked","identity_verified","filesystem_checked","restore_prepared",
+          "guest_booted","applications_verified","original_unchanged")
+    if runs["positive"]["observations"]!=dict.fromkeys(keys,"passed") or runs["negative"]["observations"]["applications_verified"]!="failed":
+        raise ValueError("ARM64 unified native stage chain mismatch")
+    expected_negative=json.loads(json.dumps(r["manifests"]["positive"]))
+    expected_negative["checks"][1]["sha256"]="0"*64
+    if r["manifests"]["negative"]!=expected_negative:
+        raise ValueError("ARM64 negative service expectation differs beyond the ledger digest")
+    for name in ("positive","negative"):
+        run=runs[name]; guest=run["guest"]; inspection=run["inspection"]
+        if (inspection["checks"]["filesystem_health"]!="both_requested_checks_clean"
+                or inspection["sha256"]!=r["source_sha256"] or inspection["verdict"]!="STRUCTURAL PASS"
+                or guest.get("scope")!="linux_arm64_service_recovery_smoke"
+                or guest.get("network")!="disabled" or guest.get("guest_exit_code")!=0
+                or guest.get("aavmf_code_sha256")!=r["aavmf_code_sha256"]
+                or guest.get("aavmf_vars_sha256")!=r["aavmf_vars_sha256"]
+                or any(guest.get(k)!="passed" for k in ("guest_boot","guest_firmware","guest_secure_boot",
+                     "python_known_answer","selected_guest_files","disposable_copy_verified","original_unchanged",
+                     "firmware_inputs_unchanged"))
+                or guest.get("service_application_recovery")!=("passed" if name=="positive" else "failed")):
+            raise ValueError("ARM64 guest or filesystem observations mismatch: "+name)
+        if guest.get("service_manifest_sha256")!=digest((json.dumps(r["manifests"][name],sort_keys=True)+"\n").encode()):
+            raise ValueError("ARM64 service manifest hash mismatch")
+    if (runs["wrong-source"]["guest"] is not None or runs["wrong-source"]["inspection"] is not None
+            or runs["wrong-source"]["expected_sha256"]==runs["wrong-source"]["observed_sha256"]
+            or runs["wrong-source"]["observations"]["identity_verified"]!="failed"):
+        raise ValueError("ARM64 wrong-source control launched")
+    gm=r["guest_manifest"]
+    gm_hash=digest((json.dumps(gm,sort_keys=True)+"\n").encode())
+    if any(runs[n]["guest"]["guest_manifest_sha256"]!=gm_hash for n in ("positive","negative")):
+        raise ValueError("ARM64 guest manifest mismatch")
+    files={m["path"]:m["sha256"] for m in gm["files"]}
+    if (files.get("/usr/local/lib/image-doctor-service-fixture.py")!=by_path["service_fixture.py"]["sha256"]
+            or files.get("/etc/systemd/system/image-doctor-demo.service")!=by_path["service_fixture.service"]["sha256"]
+            or files.get("/var/lib/image-doctor-demo.sqlite")!=r["database_sha256"]):
+        raise ValueError("ARM64 service fixture files mismatch")
 
 
 def validate_release(root, rows):
@@ -403,6 +484,7 @@ def validate_release(root, rows):
     validate_arm64_qualification(root, by_path)
     validate_service_recovery(root,by_path)
     validate_unified_qualification(root,by_path)
+    validate_arm64_guest_recovery(root,by_path)
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -436,5 +518,7 @@ def validate_release(root, rows):
             or "PASS service distinct negative reply" not in regression
             or "PASS qualification native complete selected stage chain" not in regression
             or "PASS qualification wrong source pin prevents inspection and boot" not in regression
-            or "PASS qualification source mutation fails closed" not in regression):
+            or "PASS qualification source mutation fails closed" not in regression
+            or "PASS ARM64 fresh ordered secure service response" not in regression
+            or "PASS ARM64 refuses x86 architecture response" not in regression):
         raise ValueError("assurance regression evidence missing")

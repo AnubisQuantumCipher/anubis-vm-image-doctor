@@ -468,6 +468,12 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["linux-recovery-qualify"]:
         from qualify_recovery import cli
         sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["linux-arm64-service-recovery-smoke"]:
+        from arm_recovery import cli
+        sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["linux-arm64-recovery-qualify"]:
+        from qualify_recovery import arm_cli
+        sys.exit(arm_cli(sys.argv[2:]))
     if sys.argv[1:2] == ["bundle-diff"]:
         from bundle_diff import cli
         sys.exit(cli(sys.argv[2:]))

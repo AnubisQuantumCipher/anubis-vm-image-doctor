@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1-preview
+
+- Qualify the ARM64 Linux selected service recovery and unified qualification
+  profiles using explicit AAVMF Secure Boot flash geometry and ARM guest
+  response ordering. Keep the x86 Q35/SMM path separate.
+- Reuse the bounded systemd/loopback and Anubis ordered assurance engine.
+  Qualify a public-derived ARM64 guest and negative controls, preserving
+  the original and firmware inputs.
+- Retain exact historical runner sources and the native Anubis proof lock.
+
+
 ## 0.4.0-preview
 
 - Add a unified selected-profile recovery qualification command, combining

@@ -260,6 +260,11 @@ PASS shared recovery secure enforcement linux-service-recovery-smoke
 PASS shared recovery profile only linux-service-recovery-smoke
 PASS shared recovery nonzero exit refused linux-service-recovery-smoke
 PASS shared recovery missing guest response refused linux-service-recovery-smoke
+PASS shared recovery isolation secure service
+PASS shared recovery secure enforcement linux-arm64-service-recovery-smoke
+PASS shared recovery profile only linux-arm64-service-recovery-smoke
+PASS shared recovery nonzero exit refused linux-arm64-service-recovery-smoke
+PASS shared recovery missing guest response refused linux-arm64-service-recovery-smoke
 PASS shared recovery literal path preserved
 PASS shared recovery literal path preserved
 PASS shared recovery literal path preserved
@@ -366,3 +371,19 @@ PASS qualification nonzero guest exit prevents acceptance
 PASS qualification source mutation fails closed
 PASS qualification refuses native transition rejection
 PASS qualification inspection receipt size bounded
+PASS ARM64 fresh ordered secure service response
+PASS ARM64 refuses x86 architecture response
+PASS ARM64 incorrect service data rejected
+PASS ARM64 disabled Secure Boot rejected
+PASS ARM64 stale duplicate premature or missing stage refused
+PASS ARM64 stale duplicate premature or missing stage refused
+PASS ARM64 stale duplicate premature or missing stage refused
+PASS ARM64 stale duplicate premature or missing stage refused
+PASS ARM64 guest uses actual ARM serial console
+PASS ARM64 guest literal data preserved
+PASS ARM64 generated guest verifier parses
+PASS ARM64 independent AAVMF flash geometry
+PASS ARM64 virt machine does not assume x86 SMM
+PASS ARM64 isolated boot and read-only seed devices
+PASS ARM64 explicit firmware arguments
+PASS ARM64 wrong host refused

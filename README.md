@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.4.0 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.4.1 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -481,8 +481,8 @@ It uses ELF64 AArch64 native Anubis cores, the pinned compiler source revision
 and native verifier without Z3; it is not the macOS Mach-O package.
 The complete portable regression suite and real Linux filesystem controls
 run on that guest. Linux ARM64 qualification covers inspection, identity,
-container and bundle checks, and installation readiness, not Linux guest
-recovery execution (the latter remains restricted to Linux x86-64). The
+container and bundle checks, installation readiness, and the selected
+ARM64 Secure Boot service recovery profile described below. The
 evidence records the tested Debian version and the public disk fixture.
 Other ARM64 distributions, including Omarchy, require their own install
 validation; generic platform selection does not establish distribution support.
@@ -525,8 +525,7 @@ and selected guest files. The positive test checks health and exact ledger
 data; the wrong expected ledger hash must fail even if the service starts
 and the restored disk matches. This is evidence of those specified service
 operations, not a general proof that any application, all its data, or an
-entire recovery environment is healthy. Linux ARM64 and macOS inspect disks
-and run portable protocol tests but do not execute this guest profile.
+entire recovery environment is healthy. Linux ARM64 uses the separately qualified ARM64 guest profile below; macOS runs portable protocol checks but does not execute this Linux guest profile.
 
 
 ### Unified selected recovery qualification
@@ -554,6 +553,28 @@ passed; 3 means a required check failed; 2 means evidence was incomplete
 or the necessary environment was unavailable. A passed selected
 qualification deliberately leaves `full_recovery_policy` incomplete and
 `original_disposal_authorized` false. It does not establish arbitrary
-application recovery or authorize removal of an original. This unified
-guest command is qualified on Linux x86-64 only; the portable protocol
-and native policy tests run on the other supported architectures.
+application recovery or authorize removal of an original. This specific unified command is qualified on Linux x86-64. The separate
+ARM64 command below uses the same native policy with ARM-specific firmware
+and guest response validation.
+
+
+### ARM64 Linux unified guest recovery
+
+On a qualified ARM64 Linux host use
+`python3 doctor.py linux-arm64-recovery-qualify --help`. The command uses
+the same independent source and manifest pins, filesystem budgets, verified
+disposable-copy rules, service checks and Anubis state transitions as the x86
+profile, with explicit `--aavmf-code`, `--aavmf-code-sha256`,
+`--aavmf-vars`, and `--aavmf-vars-sha256` in place of the x86 OVMF flags.
+The qualified layout is a pair of 64 MiB AAVMF flash images with enrolled
+Secure Boot keys, a QEMU ARM virt machine with a read-only NoCloud seed,
+no network device, and the ARM ttyAMA0 serial console. The guest must
+return a fresh, ordered `Linux aarch64` response; the x86 response cannot
+qualify it. The narrower `linux-arm64-service-recovery-smoke` uses the same
+ARM-specific boot adapter without the unified filesystem preflight.
+The new evidence distinguishes the ARM guest from the existing x86 and
+PureDarwin records. Hardware-assisted virtualization of the outer
+Debian ARM64 lab and TCG execution of the nested ARM64 guest are separate
+facts. This is Debian-specific selected service evidence, not a claim of
+Omarchy distribution qualification, arbitrary recovery, or native
+nested acceleration.
