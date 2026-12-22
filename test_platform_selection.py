@@ -3,7 +3,9 @@ import struct
 import json
 from pathlib import Path
 import tempfile
-from install import validate_target
+from install import validate_target,extract_checked
+from qualification import inventory
+import zipfile,stat
 from unittest.mock import patch
 from platform_profile import host, check_binary
 
@@ -59,6 +61,24 @@ def main():
             reject(lambda:validate_target(root,"linux-x86_64"),"installer preflight refuses wrong platform")
             (root/"gpt-header-core").write_bytes(elf(62))
             reject(lambda:validate_target(root,"linux-arm64"),"installer preflight refuses mixed native architecture")
+    with tempfile.TemporaryDirectory() as temp:
+        root=Path(temp)
+        payload=root/"payload.zip"
+        def make_archive(member):
+            with zipfile.ZipFile(payload,"w") as z:
+                info=zipfile.ZipInfo(member)
+                info.external_attr=(stat.S_IFREG|0o644)<<16
+                z.writestr(info,b"x")
+        make_archive("build-adapter/replay.py")
+        dest=root/"dest";dest.mkdir()
+        extract_checked(payload,dest)
+        check((dest/"build-adapter/replay.py").read_bytes()==b"x","installer accepts declared build adapter directory")
+        make_archive("arbitrary/replay.py")
+        reject(lambda:extract_checked(payload,dest),"installer rejects unrelated nested directory")
+        with patch("qualification.validate_release"):
+            check(inventory(dest)["files"][0]["path"]=="build-adapter/replay.py","sealer accepts declared build adapter directory")
+            (dest/"unexpected").mkdir()
+            reject(lambda:inventory(dest),"sealer rejects unrelated nested directory")
     for system,cpu in (("Linux","riscv64"),("Darwin","x86_64"),("Windows","arm64")):
         with patch("platform_profile.platform.system",return_value=system),patch("platform_profile.platform.machine",return_value=cpu):
             reject(host,"unsupported operating system and CPU refused")

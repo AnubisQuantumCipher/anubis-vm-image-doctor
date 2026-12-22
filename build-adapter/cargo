@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+case "${IMAGE_DOCTOR_NATIVE_PYTHON:-}" in
+  /*) ;;
+  *) printf '%s\n' 'IMAGE_DOCTOR_NATIVE_PYTHON must be the absolute path to Python 3.9+' >&2; exit 1 ;;
+esac
+case "${IMAGE_DOCTOR_NATIVE_ADAPTER:-}" in
+  /*) ;;
+  *) printf '%s\n' 'IMAGE_DOCTOR_NATIVE_ADAPTER must be an absolute Python script path' >&2; exit 1 ;;
+esac
+exec "$IMAGE_DOCTOR_NATIVE_PYTHON" -I "$IMAGE_DOCTOR_NATIVE_ADAPTER" "$@"

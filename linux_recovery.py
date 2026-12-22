@@ -103,6 +103,7 @@ def run_guest(command, work, seconds):
     proc=subprocess.Popen(command,cwd=work,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT,start_new_session=True)
     end=time.monotonic()+seconds
+    finished=False
     try:
         with selectors.DefaultSelector() as selector:
             selector.register(proc.stdout,selectors.EVENT_READ)
@@ -116,10 +117,25 @@ def run_guest(command, work, seconds):
                     break
                 need(len(result)+len(chunk)<=CONSOLE_LIMIT,"guest console budget exceeded")
                 result.extend(chunk)
+            # On systems supporting WNOWAIT, retain the leader's process identity
+            # until its descendants have been terminated. Don't reap/poll first
+            # on a timeout: an exited leader can still have live pipe holders.
+            if all(hasattr(os,key) for key in ("waitid","P_PID","WEXITED","WNOHANG","WNOWAIT")):
+                while True:
+                    need(time.monotonic()<end,"guest deadline exceeded before exit")
+                    result_wait=os.waitid(os.P_PID,proc.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+                    if result_wait and result_wait.si_pid==proc.pid:
+                        break
+                    time.sleep(min(0.02,max(0,end-time.monotonic())))
+                try:
+                    os.killpg(proc.pid,signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
             status=proc.wait(timeout=max(0.1,end-time.monotonic()))
+            finished=True
             return bytes(result),status
     finally:
-        if proc.poll() is None:
+        if not finished:
             try:
                 os.killpg(proc.pid,signal.SIGKILL)
             except ProcessLookupError:

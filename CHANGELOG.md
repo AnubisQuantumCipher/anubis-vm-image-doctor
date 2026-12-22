@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.0
+
+- Reject oversized or mismatched selected-recovery inventory before hashing, and enforce cooperative per-read deadline checks.
+- Bind selected mounted guest data file descriptors to the expected block device.
+- Fix cached QCOW2 depth enforcement, strict manifest JSON types, and process-group cleanup after an exited leader times out.
+- Replay bounded guest protocol observations against exact input manifests, pinned tools and firmware.
+- Separate stored proof-lock validation from fresh native solver/compilation assertions.
+- Document the stable supported subset and independent-model adversarial review acceptance gates.
+- Reproduce all five Anubis native cores twice on each of three platforms, retaining 135 locked obligations per build and independently replaying all 810 emitted CNF refutations with DRAT-trim.
+- Qualify the full selected two-disk Secure Boot workflow and failure controls on Linux x86-64 and ARM64; retain the read-only original policy.
+
+## 0.4.2-preview
+
+- Add UTM configuration-derived migration capture and exact verification, including missing-member diagnostics and selected physical shared-file detection.
+- Add a pinned two-disk service recovery profile with independent filesystem, QCOW2 backing-chain/materialization and mounted data evidence.
+- Preserve the existing ordered native assurance policy and historical source receipts.
+
 ## 0.4.1-preview
 
 - Qualify the ARM64 Linux selected service recovery and unified qualification

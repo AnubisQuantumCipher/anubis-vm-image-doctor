@@ -1,6 +1,7 @@
-image_verdict: 18 exact native obligations passed
-gpt_header: 71 exact native obligations passed
-gpt_partitions: 12 exact native obligations passed
-protective_mbr: 12 exact native obligations passed
-assurance_policy: 22 exact native obligations passed
-Total: 135; Z3 absent from build PATH.
+image_verdict: 18 exact stored native proof records match lock
+gpt_header: 71 exact stored native proof records match lock
+gpt_partitions: 12 exact stored native proof records match lock
+protective_mbr: 12 exact stored native proof records match lock
+assurance_policy: 22 exact stored native proof records match lock
+Total: 135; stored proof records verified, not a fresh solver execution.
+Two clean native builds verified; fresh 135 locked native solver records per build.

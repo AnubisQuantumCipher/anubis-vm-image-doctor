@@ -2,27 +2,34 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.4.1 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
+**1.0.0 Stable (supported scope)** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
 ## Capabilities
 
-| Feature | Status |
+| Capability | Qualified scope |
 |---|---|
-| Raw disk / GPT / protective MBR geometry | Implemented |
-| Primary and backup independent GPT arrays, CRCs, partition ranges and distinct EFI/ext markers | Implemented |
-| SHA-256 and byte-for-byte copy comparison (including first different byte) | Implemented |
-| FAT and ext-family recognition; optional independent health checks | Limited to documented scratch budgets |
-| QCOW2 | Bounded header observations; optional trusted-bundle QEMU consistency check |
-| Isolated ARM64 PureDarwin boot challenge | Tested against pinned reference image |
-| Full recovery, application contents, arbitrary guest boot, large-filesystem health | Unverified / not included |
+| Raw disk, GPT and protective MBR validation | Independent GPT header/array CRCs, geometry and partition overlap checks |
+| SHA-256 and exact copy comparison | Byte-for-byte verification, first mismatch offset and source-change detection |
+| EFI FAT and Linux ext-family filesystem health | Read-only checks on bounded scratch copies; unavailable checks remain incomplete |
+| QCOW2 containers and backing chains | Bounded metadata, supported local dependency chains and optional pinned QEMU consistency checks |
+| Whole-VM bundle verification | Exact declared file inventory, dependency closure, changed/missing members and pinned migration manifests |
+| UTM migration safety | Selected v4 configuration fields, duplicate roots, shared physical disk detection and external dependency refusal |
+| Isolated Linux recovery | Qualified x86-64 BIOS, UEFI and Secure Boot; selected ARM64 Secure Boot profile |
+| Selected application and data checks | Independently pinned guest file digests, Python known-answer test, qualified SQLite and loopback-service responses |
+| Two-disk recovery qualification | Real x86-64 and ARM64 Secure Boot trials with separate application-data disk and QCOW2 backing chain, including negative controls |
+| Isolated ARM64 PureDarwin boot challenge | Historical pinned reference image; not full application recovery |
+| Readiness-checked native installation | Apple silicon macOS, Linux x86-64 and Linux ARM64; verifies the installed image and migration operations |
+| Reproducible native cores and evidence | Two identical clean builds per platform, 135 locked native obligations per build, 810 independently replayed CNF refutations |
+
+**Not a repair or deletion tool.** Arbitrary VM formats, untrusted or arbitrary guest boot, complete application recovery and maximum-scale filesystem health are not claimed. See the [stable support contract](STABILITY.md) and the [release notes](CHANGELOG.md).
 
 ## Architecture and implementation languages
 
 `Image file → Python read-only adapter → Anubis structural/policy cores → text + JSON evidence`.
 
-Five original **Anubis** modules enforce selected arithmetic and policy invariants: `gpt_header.anb` (binary field decoding and geometry), `gpt_partitions.anb` (partition bounds and non-overlap), `protective_mbr.anb` (protective MBR), `image_verdict.anb` (structural acceptance) and `assurance_policy.anb` (inspection/recovery acceptance and state transitions). They compile to native ARM64 executables using the Anubis compiler and Rust-based toolchain. Python handles OS I/O, CRC/SHA-256, bounded comparison, external checker orchestration and JSON; Bash provides the launchers. This is a hybrid implementation, not a pure-Anubis application. See [Anubis language](https://github.com/AnubisQuantumCipher/anubis-lang).
+Five original **Anubis** modules enforce selected arithmetic and policy invariants: `gpt_header.anb` (binary field decoding and geometry), `gpt_partitions.anb` (partition bounds and non-overlap), `protective_mbr.anb` (protective MBR), `image_verdict.anb` (structural acceptance) and `assurance_policy.anb` (inspection/recovery acceptance and state transitions). They compile to host-native ARM64 or x86-64 executables using the Anubis compiler and pinned Rust-based toolchain. Python handles OS I/O, CRC/SHA-256, bounded comparison, external checker orchestration and JSON; Bash provides the launchers. This is a hybrid implementation, not a pure-Anubis application. See [Anubis language](https://github.com/AnubisQuantumCipher/anubis-lang).
 
 ## Quick start
 
@@ -108,15 +115,16 @@ permissions and origin (source, build output, compiler evidence or qualification
 evidence), and generates SHA256SUMS. Verification requires the archive digest
 from outside the archive and checks the extracted contents. A digest shared
 separately can authenticate exact bytes to that reference, not establish the
-publisher's identity independently. Independent bit-identical native rebuilds
-and source-to-binary equivalence are not established.
+publisher's identity independently.
 
-The Linux compiler is built from the same pinned source using the pinned Rust nightly and no optional zk proving backend. The generated native Rust build may resolve dependencies via Cargo; an independently reproducible source-to-binary build is not established.
+Two clean builds in distinct directories reproduced each of the five lowered Rust sources and native executables on all three platforms. The deterministic Cargo adapter pins generated dependency resolution, compiler, toolchain and build settings. Each build produced 135 fresh locked native solver records; an independent DRAT-trim replay verified all 810 emitted CNF refutations across the six builds. This checks unsatisfiability of the emitted CNFs, not correctness of source-to-CNF encoding or whole-program semantics. The compiler itself is pinned, not claimed independently reproducible from source. See `evidence/native-rebuild-validation.json`, `evidence/independent-proof-replay.json` and `build-adapter/README.md`.
+
+The separate model review reproduced and retested concrete boundary failures; it is independent model QA, not external human certification.
 
 The optional `audit_obligations.py` takes a separate Z3 executable only to
 cross-check compiler-emitted formulas; it is not a product dependency.
 
-## Platform preview
+## Supported inspection profiles
 
 For a standalone ext image, use `--profile standalone-ext` to require the
 independent ext check. **FILESYSTEM PASS** is distinct from GPT acceptance, copy
@@ -125,16 +133,16 @@ The additional native Anubis policy separately governs acceptance, and tests
 permitted recovery stage transitions. The live PureDarwin smoke run invokes
 the native acceptance policy; filesystem and applications are untested there,
 so full recovery stays incomplete. The generic state-transition component is
-tested but is not yet a complete restore workflow.
+tested and used by the selected Linux recovery workflows described below; it does not establish arbitrary VM restoration.
 
 Qualification now requires all advertised sources, cores, tools, documentation,
-proof records, tests, and a platform-specific recovery status receipt before it will seal. On macOS ARM64, the pinned historical PureDarwin boot receipt is checked; Both Linux architectures require actual clean/damaged ext tests and explicitly records guest recovery as not tested.
+proof records, tests, and a platform-specific recovery status receipt before it will seal. On macOS ARM64, the pinned historical PureDarwin boot receipt is checked. Both Linux architectures have clean/damaged ext tests and real selected two-disk Linux recovery evidence; macOS runs portable protocol checks, not these Linux guest trials.
 It validates their presence, modes and evidence links; it cannot independently
 attest that a third party actually ran the tests or generated a receipt.
 
 Larger ext checks are opt-in: `--ext-copy-budget-gib 4 --ext-timeout-seconds 300` permits up to 4 GiB of logical scratch copies in this inspection. Choose `--ext-scratch-dir /absolute/path/to/scratch` to use an external volume. Every copy must fit the available space plus a 2 GiB reserve, with repeated reserve checks and a finite deadline for copy plus checker. The explicit maximum is 16 TiB, not a claim of maximum-scale qualification. Original files are never passed to the external checker. A blocked, failed or timed-out check cannot qualify as clean.
-No GUI, QCOW2 mapping/refcount verification, project-specific restore or backup-manager integration is
-included in this preview. The full application remains local and does not
+No GUI, unrestricted QCOW2 feature coverage, project-specific restore or backup-manager integration is
+included in this supported release. The full application remains local and does not
 delete or publish backups.
 
 ## General recovery acceptance checklist (not yet run)
@@ -166,7 +174,7 @@ must stay bound to the same stable source and destination.
 Application source: [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) and [security boundary](SECURITY.md). Contributions should preserve read-only source access, bounded resources, explicit checked/blocked/failed states, and regression evidence. Never promote a component proof into a claim of whole-application correctness.
 
 
-## Whole-VM transfer evidence (preview)
+## Whole-VM transfer evidence (selected scope)
 
 With the VM shut down, declare its root disks and any required configuration,
 firmware or other files. Create the manifest **outside** the selected bundle.
@@ -467,8 +475,9 @@ separate CLI (it shares the low-level staging and bounded guest process
 helpers). Source and firmware checks run even on seed or guest failure.
 Prior v0.3.6 runner sources are archived alongside their historical receipts;
 the new shared execution receipt binds the actual current source hashes
-and independently executed profile results. Only Linux x86-64 is qualified
-for these Linux guest runners; the macOS suite exercises portable protocol
+and independently executed profile results. These historical BIOS, UEFI and
+SQLite runs qualify x86-64; the ARM64 Secure Boot service and unified recovery
+profiles are separately qualified below. The macOS suite exercises portable protocol
 and refusal tests. Neither refactoring nor regression tests establish
 whole-system formal correctness.
 
@@ -578,3 +587,85 @@ Debian ARM64 lab and TCG execution of the nested ARM64 guest are separate
 facts. This is Debian-specific selected service evidence, not a claim of
 Omarchy distribution qualification, arbitrary recovery, or native
 nested acceleration.
+
+## Migration safety and selected two-disk recovery
+
+The UTM migration commands are read-only and support the explicitly interpreted
+UTM configuration version 4 subset. They do not query UTM's host registry,
+discover other VMs automatically, interpret snapshots or custom QEMU arguments,
+or infer that a raw-looking member has a healthy filesystem.
+
+```sh
+python3 doctor.py utm-audit /path/first.utm /path/second.utm
+python3 doctor.py utm-migration-manifest /path/first.utm > source-manifest.json
+sha256sum source-manifest.json  # macOS: shasum -a 256 source-manifest.json
+python3 doctor.py utm-migration-verify /path/copied.utm --manifest source-manifest.json --expected-manifest-sha256 <independently-retained-sha256>
+```
+
+An audit compares physical file identities (device and inode) across up to 16
+explicitly selected bundles, reports repeated roots, hardlinked members and
+duplicate configured drive slots, and checks declared boot resources. Separate
+copies with identical contents are not physical aliases. Unselected paths,
+external drives, snapshots, unsupported metadata and hardlinks outside the
+selected scope are not cleared. Symlinks are refused; no deletion is authorized.
+An inventory mismatch is reported with missing, changed and extra members even
+if a required dependency is absent.
+
+Migration capture derives disk slots and required firmware from supported
+configuration, hashes every file and follows only bounded internal QCOW2
+backing references. Keep the manifest digest independently before transfer.
+A matching result means exact declared bundle identity, not recoverability.
+
+The opt-in `linux-bundle-recovery-qualify` (Linux x86-64) and
+`linux-arm64-bundle-recovery-qualify` (Linux ARM64) commands add a narrowly qualified
+two-disk service profile. Bundle layout: `system.raw`, either
+`data/disk.raw` or `data/disk.qcow2` (with explicitly declared internal backing
+files under `data/`), and `firmware/code.fd` and `firmware/vars.fd`. The
+bundle manifest must declare both disks and require both firmware members.
+The primary system disk must meet the GPT EFI/ext profile; the separate
+data disk must be standalone ext4-family media (maximum logical 1 GiB).
+All input file hashes and firmware are pinned; QCOW2 layers are checked with
+a pinned qemu-img and materialized to an independently pinned logical raw
+disk on disposable storage. A trusted Linux cloud-init image must mount the
+data device at `/var/lib/image-doctor-data` and a selected file manifest must
+include application data under that path. The fresh guest probe requires
+a distinct mounted block device identified as `virtio-doctor-data`, plus
+the existing Secure Boot, file, and service observations.
+
+Use `python3 doctor.py linux-bundle-recovery-qualify --help` for all required
+parameters. It uses the same separately pinned guest file manifest, service
+manifest, firmware, QEMU and seed tool as the single-disk qualification
+command, plus the complete bundle manifest/pin, data member/logical pin,
+qemu-img/pin, FAT and ext checker pins, and a bounded bundle verification deadline. Scratch must be outside the source bundle, and no source
+files are written. A positive receipt is a selected two-disk recovery result;
+not an arbitrary VM recovery claim, and never permission to delete an original.
+
+### Why these checks matter
+
+The migration checks address documented failure modes: a duplicate UTM entry
+that references the same on-disk VM ([UTM #7533](https://github.com/utmapp/UTM/issues/7533)),
+and a moved VM retaining a stale image path
+([UTM #6908](https://github.com/utmapp/UTM/issues/6908)).
+The audit intentionally reports observed aliases only within the supplied
+paths; it cannot establish what UTM's GUI or another process references.
+For QCOW2, the backing chain and external-data restrictions follow the
+[QEMU format specification](https://github.com/qemu/qemu/blob/master/docs/interop/qcow2.rst);
+the separate checker runs without repair.
+
+### Reference two-disk lab
+
+The reference fixture starts from checksum-verified public Debian cloud disks.
+The OS fixture has the existing read-only loopback service, with its SQLite
+database relocated to the secondary ext4 volume. The data disk's fixed UUID
+is declared in the guest's fstab, and the service's unit specifies
+`RequiresMountsFor=/var/lib/image-doctor-data`. The host pins the separate
+filesystem's logical raw bytes, a QCOW2 overlay and its raw backing file,
+the system disk and both firmware blobs. The guest's five selected file
+hashes and two known service response hashes are independently pinned.
+The controls change only the expected ledger hash, remove a backing member,
+or give an incorrect manifest SHA-256. Source and firmware files are
+rechecked independently before and after the lab. Both the successful
+selected profile and refusal paths are recorded; this is not an arbitrary
+UTM boot or snapshot-restore claim.
+
+See [STABILITY.md](STABILITY.md) for the explicit supported contract and release gates.

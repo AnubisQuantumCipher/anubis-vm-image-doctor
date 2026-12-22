@@ -1,0 +1,147 @@
+{
+  "external_human_audit": false,
+  "final_release_gate_review": {
+    "disposable_negative_controls": [
+      {
+        "control": "missing row in both builds",
+        "gate_reason": "independent replay differs across clean builds",
+        "outcome": "refused"
+      },
+      {
+        "control": "wrong locked formula in both builds",
+        "gate_reason": "independent replay differs across clean builds",
+        "outcome": "refused"
+      },
+      {
+        "control": "wrong checker digest",
+        "gate_reason": "independent proof checker identity or controls mismatch: linux-x86_64",
+        "outcome": "refused"
+      },
+      {
+        "control": "consistent remote certificate digest edits",
+        "gate_reason": "independent replay differs across clean builds",
+        "outcome": "refused"
+      },
+      {
+        "control": "remote certificate digest edits re-linked in aggregate and QA references",
+        "gate_reason": "independent replay differs across clean builds",
+        "outcome": "refused"
+      },
+      {
+        "control": "changed current archive CNF bytes",
+        "gate_reason": "independent replay object digest differs",
+        "outcome": "refused"
+      }
+    ],
+    "exact_candidate_result": "accepted",
+    "exact_combined_record_sha256": "f0ea767e7ee370d13c9ba9f61685dbdc0e1b186c211e59079547b110dfcedd06",
+    "final_gate": "validate_independent_replay",
+    "function_source_sha256": "e2574f76d0d91a15f68843e65019ad214a61a5ed5a27ec5bd467757dd42ac061",
+    "independent_aggregate_sha256": "8bf7825b7873f678e95e21389a125e30e0eb8cbfc6bba7f457b4ebaf49f0081e",
+    "prior_review_source_sha256": "222a726c9bf68b7ab52ee16e0537b902d358f60bae397f497b519899827c3031",
+    "scope": "Stored replay inventory, cross-platform and aggregate consistency, reviewed formula references, checker identity, and local CNF/DRAT byte digests; not an independent proof of translation semantics.",
+    "sha256": "eca374a9eac17705a9237944649f9ba030050151ce3857a67a1ddf742e65f858",
+    "source_file": "release_spec.py",
+    "tested_platform": "linux-x86_64"
+  },
+  "findings": [
+    {
+      "id": "bounded_bundle_pre_read",
+      "preview_issue": "Recovery could hash a bundle before role budgets and resource checks.",
+      "rc_observation": "Targeted tests confirmed oversized actual members and an expired deadline were rejected before full reads. Role and host-resource ordering also reviewed in source."
+    },
+    {
+      "id": "final_inventory_deadline",
+      "preview_issue": "Initial RC could return success when the final inventory crossed the deadline.",
+      "rc_observation": "Independently reproduced with a controlled clock; final RC refuses after the second inventory scan."
+    },
+    {
+      "id": "qcow_chain_depth",
+      "preview_issue": "Cached shallow suffix could hide an over-limit chain.",
+      "rc_observation": "Over-limit fixtures refused in both declaration orders; exact-limit control accepted."
+    },
+    {
+      "id": "manifest_types",
+      "preview_issue": "Boolean schema and size fields compared equal to 1.",
+      "rc_observation": "Both boolean controls refused, exact integer types required."
+    },
+    {
+      "id": "guest_group_cleanup",
+      "preview_issue": "A timeout after the leader had exited could leave a child alive.",
+      "rc_observation": "Harmless exited-leader child did not survive to create its delayed sentinel."
+    },
+    {
+      "id": "mounted_data_fd",
+      "preview_issue": "Selected data files were not bound to the expected device.",
+      "rc_observation": "Both generated readers accepted the expected device and rejected the two wrong-device controls; no guest boot implied."
+    },
+    {
+      "id": "recovery_receipt_binding",
+      "preview_issue": "Receipt gate accepted missing guest fingerprints; transitive loaded source inputs were not fully bound.",
+      "rc_observation": "Final gate source requires pinned manifest and firmware roles, checks the bounded protocol projection, records tool pins, and includes the three omitted loaded modules. Independent QA did not produce a fresh end-to-end guest receipt."
+    },
+    {
+      "id": "proof_gate_claim",
+      "preview_issue": "Stored-record verifier could claim Z3 was absent without checking the build PATH.",
+      "rc_observation": "Negative PATH control confirmed corrected wording, 135 matches described as stored proof records only."
+    }
+  ],
+  "formal_replay_reference": {
+    "aggregate_file": "independent-proof-replay.json",
+    "aggregate_sha256": "8bf7825b7873f678e95e21389a125e30e0eb8cbfc6bba7f457b4ebaf49f0081e",
+    "checker_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "checker_executable_sha256": "68c9571c78cc4e12bbae7120c7b34fb46dae25f94e1ec3961c5405ebea37a41e",
+    "platform_receipt_sha256": {
+      "linux-arm64": "b139b03fba1fc04a8ea9d5393dc7cc1115981c40e66967a743b8c2e6bac04aa3",
+      "linux-x86_64": "6826723486750e9ff13370276903b8b60f9b3e9b47f894caa3b73e7532ce6637",
+      "macos-arm64": "fd9906e1b75b547e7b6b838d755fc65209d40bc02bee4a43081a059f5cc05783"
+    },
+    "total_refutations_replayed": 810
+  },
+  "not_claimed": [
+    "External human audit",
+    "Independent live VM boot or independent producer-platform build for this QA record",
+    "Whole-source, source-to-CNF, guest-integrity, or arbitrary VM recovery assurance"
+  ],
+  "preview": {
+    "fresh_solver_run_claimed": false,
+    "installed_package_sha256": "9cd3aaa5971b1f10c10b1cd093ee25f41edec984bf0827ee3407ea488d2f058c",
+    "platform": "linux-x86_64",
+    "regression_pass_count": 426,
+    "stored_proof_record_matches": 135,
+    "version": "0.4.2-preview"
+  },
+  "review_kind": "independent_model_qa",
+  "reviewed_source_sha256": {
+    "bounded_bundle.py": "7e9f930cc24ef34a087c10cd8d524ba1a41bda74bcbbadd4117a23b8b1b12140",
+    "bundle.py": "88c994a356fcc8fd7bf8e3a1d1e54d1b497e22c269a2f0bd199da9c518e51c7a",
+    "linux_recovery.py": "1a13887dc00e643fa02e6a0dc39fa463ee58e39739cccbb01c33b050c7613aac",
+    "multidisk_recovery.py": "3d818c7ddf679fee03181a813ec3f0289f0d40aa7ad86271c3f5f46f01846f65",
+    "proof_gate.py": "f23a95639d72d561febd03249935f5cb55b824182322f7972dde9a4ad89a708f",
+    "recovery_engine.py": "b26c81ea5dec9fa344f985ac6f7ec2508e9c2cfab1a84ecbbb7c0e8aebeadf84",
+    "release_spec.py": "222a726c9bf68b7ab52ee16e0537b902d358f60bae397f497b519899827c3031",
+    "test_bundle.py": "273f06ace9fcc0ccd15ba6f2efe0c02aa32b96af4b994b1908caec5650b8f2df",
+    "test_linux_recovery.py": "9f2cafcd5698606473279cd0522a0a6f7f8f735509f4d216e34bf878e3744269",
+    "test_multidisk_recovery.py": "45b4a6497f59b42e1d226a72cf8516f472839ed2a6b7d7fa2fb4af3c867f8bb6",
+    "test_qualification.py": "54f4add4d4d7f250bfea5a481ee942514decf632d3d1af8f53cf6b52c9c21d08",
+    "test_stability.py": "c419c174650b66b70f170e45f7ea5a4fbd4e2cb380bd1fa612461b2f00fea5ad"
+  },
+  "schema": 1,
+  "scope": "Separate model reviewed the preview and RC source, independently installed the 0.4.2 Linux x86-64 preview, executed read-only or disposable follow-up tests on Debian Linux x86-64, and ran the external DRAT-trim check.",
+  "targeted_rc_tests": {
+    "additional_controls": [
+      "Separately reproduced final-inventory time limit and observed refusal after the fix.",
+      "Executed generated x86_64 and aarch64 guest file-reader functions on disposable files: correct block-device identity accepted, wrong device rejected, non-block device rejected.",
+      "Ran proof-lock gate with a harmless executable named z3 visible; gate reported stored-record matches and did not claim fresh solver execution or absence of Z3."
+    ],
+    "final_suite_total": 81,
+    "platform": "linux-x86_64",
+    "suite_pass_counts": {
+      "test_bundle.py": 20,
+      "test_linux_recovery.py": 12,
+      "test_multidisk_recovery.py": 25,
+      "test_qualification.py": 12,
+      "test_stability.py": 12
+    }
+  }
+}

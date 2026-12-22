@@ -1,6 +1,6 @@
 anubis build gpt_partitions.anb (evidence=true)
 ✓ contract obligations verified (fail-closed; pass --no-verify to skip)
 native artifact: build-gpt_partitions/anubis_out
-evidence bundle: build-gpt_partitions/evidence-20261221-171920-safe
+evidence bundle: build-gpt_partitions/evidence-20261222-085411-safe
 verdict: PASS
 build complete

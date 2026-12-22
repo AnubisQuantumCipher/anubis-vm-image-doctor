@@ -31,7 +31,7 @@ def evidence_gate_controls():
                "sqlite_guest.py", "assurance.py", "qcow_check.py", "bundle.py",
                "native_runtime.py", "release_identity.py", "doctor.py")
     by_path = {n:{"sha256":hashlib.sha256(Path(n).read_bytes()).hexdigest()} for n in sources}
-    archived={"doctor.py":"evidence/doctor-v038.txt","recovery_engine.py":"evidence/recovery_engine-v038.txt"}
+    archived={"doctor.py":"evidence/doctor-v038.txt","recovery_engine.py":"evidence/recovery_engine-v038.txt","bundle.py":"evidence/bundle-v041.txt","linux_recovery.py":"evidence/linux_recovery-v041.txt"}
     by_path.update({n:{"sha256":hashlib.sha256(Path(n).read_bytes()).hexdigest()} for n in archived.values()})
     history = Path("evidence")
     with tempfile.TemporaryDirectory() as tmp:

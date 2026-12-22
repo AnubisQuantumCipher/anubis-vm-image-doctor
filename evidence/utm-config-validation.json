@@ -1,0 +1,46 @@
+{
+  "records": {
+    "6476": {
+      "backend": "QEMU",
+      "configuration_version": 4,
+      "full_recovery_policy": "incomplete",
+      "observed_preflight_policy": "incomplete",
+      "original_disposal_authorized": false,
+      "original_xml_sha256": "3f2d6c8fa88dfae079f02d840da697481d79c6432ce84c5520797c5b2fb2651b",
+      "reported_drive_count": 2,
+      "url": "https://github.com/utmapp/UTM/issues/6476"
+    },
+    "7545": {
+      "backend": "Apple",
+      "configuration_version": 4,
+      "exact_copy": "passed",
+      "full_recovery_policy": "incomplete",
+      "missing_required_resource": "failed",
+      "observed_preflight_policy": "passed",
+      "original_disposal_authorized": false,
+      "original_xml_sha256": "7a2bbc904247ef10410e88e54e2cf8fc0e665968d8eb287bd697aa817cbf491a",
+      "reported_drive_count": 1,
+      "url": "https://github.com/utmapp/UTM/issues/7545"
+    },
+    "7841": {
+      "backend": "QEMU",
+      "configuration_version": 4,
+      "exact_copy": "passed",
+      "full_recovery_policy": "incomplete",
+      "missing_required_resource": "failed",
+      "observed_preflight_policy": "passed",
+      "original_disposal_authorized": false,
+      "original_xml_sha256": "54efdafbbdeffcd0dba51b2f66cf55f18e49ee517714d5f3f4d249f8dec7cffc",
+      "reported_drive_count": 1,
+      "url": "https://github.com/utmapp/UTM/issues/7841"
+    }
+  },
+  "source_scope": "public reporter-provided UTM v4 configurations; sanitized local stand-in members; no guest boot",
+  "sources": {
+    "bundle.py": "88c994a356fcc8fd7bf8e3a1d1e54d1b497e22c269a2f0bd199da9c518e51c7a",
+    "bundle_diff.py": "e8f8a352ac8e70f04d9c2cbca38476db785fad5d7605bff4e190c5edb3a661c6",
+    "doctor.py": "7ae24c237faae358e7916d0fbb490623b704d999bb1fd7cb5630cb96c177c324",
+    "migration.py": "f88092c1e26115b3a4dd6835a651caa1a12cbc15f878946a91fc4f8c576ed8ac",
+    "utm_preflight.py": "8c9bbb2fd898fafb97521511a37df2b5ab40ede6df05a96cf7a8b5d5e1ffda86"
+  }
+}

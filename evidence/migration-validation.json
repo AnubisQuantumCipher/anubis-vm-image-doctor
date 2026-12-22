@@ -1,0 +1,170 @@
+{
+  "exit_codes": {
+    "baseline": 0,
+    "copied": 0,
+    "corrupt": 3,
+    "missing": 3,
+    "shared": 3
+  },
+  "fixture": "real QCOW2 overlay backed by formatted ext4 raw disk; synthetic UTM v4 config",
+  "runs": {
+    "baseline": {
+      "audit_policy": "passed",
+      "bundles": [
+        {
+          "error": null,
+          "index": 0,
+          "preflight": "passed"
+        },
+        {
+          "error": null,
+          "index": 1,
+          "preflight": "passed"
+        }
+      ],
+      "duplicate_bundle_roots": [],
+      "duplicate_configured_drive_slots": [],
+      "guest_boot": "not_tested",
+      "original_disposal_authorized": false,
+      "scope": "selected_local_utm_bundles",
+      "shared_physical_members": [],
+      "unselected_bundles_and_registry": "not_tested"
+    },
+    "copied": {
+      "dependency_declarations_match": true,
+      "differences": {
+        "changed": {
+          "count": 0,
+          "sample": []
+        },
+        "extra": {
+          "count": 0,
+          "sample": []
+        },
+        "extra_directories": {
+          "count": 0,
+          "sample": []
+        },
+        "missing": {
+          "count": 0,
+          "sample": []
+        },
+        "missing_directories": {
+          "count": 0,
+          "sample": []
+        }
+      },
+      "guest_boot": "not_tested",
+      "manifest_identity": "matched",
+      "manifest_sha256": "fe96f828e611697ac14668926cfef6cdbbb67243f5c730b03436f4f7dcfb13c9",
+      "migration_policy": "passed",
+      "original_disposal_authorized": false
+    },
+    "corrupt": {
+      "dependency_declarations_match": true,
+      "differences": {
+        "changed": {
+          "count": 1,
+          "sample": [
+            "Data/base.raw"
+          ]
+        },
+        "extra": {
+          "count": 0,
+          "sample": []
+        },
+        "extra_directories": {
+          "count": 0,
+          "sample": []
+        },
+        "missing": {
+          "count": 0,
+          "sample": []
+        },
+        "missing_directories": {
+          "count": 0,
+          "sample": []
+        }
+      },
+      "guest_boot": "not_tested",
+      "manifest_identity": "mismatch",
+      "manifest_sha256": "fe96f828e611697ac14668926cfef6cdbbb67243f5c730b03436f4f7dcfb13c9",
+      "migration_policy": "failed",
+      "original_disposal_authorized": false
+    },
+    "missing": {
+      "dependency_declarations_match": false,
+      "differences": {
+        "changed": {
+          "count": 0,
+          "sample": []
+        },
+        "extra": {
+          "count": 0,
+          "sample": []
+        },
+        "extra_directories": {
+          "count": 0,
+          "sample": []
+        },
+        "missing": {
+          "count": 1,
+          "sample": [
+            "Data/base.raw"
+          ]
+        },
+        "missing_directories": {
+          "count": 0,
+          "sample": []
+        }
+      },
+      "error": "missing or empty disk member",
+      "guest_boot": "not_tested",
+      "manifest_identity": "mismatch",
+      "manifest_sha256": "fe96f828e611697ac14668926cfef6cdbbb67243f5c730b03436f4f7dcfb13c9",
+      "migration_policy": "failed",
+      "original_disposal_authorized": false
+    },
+    "shared": {
+      "audit_policy": "failed",
+      "bundles": [
+        {
+          "error": null,
+          "index": 0,
+          "preflight": "passed"
+        },
+        {
+          "error": null,
+          "index": 1,
+          "preflight": "passed"
+        }
+      ],
+      "duplicate_bundle_roots": [],
+      "duplicate_configured_drive_slots": [],
+      "guest_boot": "not_tested",
+      "original_disposal_authorized": false,
+      "scope": "selected_local_utm_bundles",
+      "shared_physical_members": [
+        [
+          {
+            "bundle": 0,
+            "member": "Data/base.raw"
+          },
+          {
+            "bundle": 1,
+            "member": "Data/base.raw"
+          }
+        ]
+      ],
+      "unselected_bundles_and_registry": "not_tested"
+    }
+  },
+  "source_unchanged": true,
+  "sources": {
+    "bundle.py": "88c994a356fcc8fd7bf8e3a1d1e54d1b497e22c269a2f0bd199da9c518e51c7a",
+    "bundle_diff.py": "e8f8a352ac8e70f04d9c2cbca38476db785fad5d7605bff4e190c5edb3a661c6",
+    "doctor.py": "7ae24c237faae358e7916d0fbb490623b704d999bb1fd7cb5630cb96c177c324",
+    "migration.py": "f88092c1e26115b3a4dd6835a651caa1a12cbc15f878946a91fc4f8c576ed8ac",
+    "utm_preflight.py": "8c9bbb2fd898fafb97521511a37df2b5ab40ede6df05a96cf7a8b5d5e1ffda86"
+  }
+}

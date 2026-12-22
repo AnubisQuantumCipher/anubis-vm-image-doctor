@@ -1,0 +1,95 @@
+{
+  "all_platform_builds_have_identical_smt_cnf_drat_hashes": true,
+  "checker": {
+    "commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "executable_sha256": "68c9571c78cc4e12bbae7120c7b34fb46dae25f94e1ec3961c5405ebea37a41e",
+    "name": "DRAT-trim",
+    "options": [
+      "-f"
+    ],
+    "source_sha256": "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee",
+    "wall_seconds_per_proof": 10
+  },
+  "checker_build": {
+    "compiler_version": "GCC 14.2.0-19 (Debian)",
+    "flags": [
+      "-D_GNU_SOURCE",
+      "-std=c99",
+      "-O2"
+    ],
+    "source_repository": "https://github.com/marijnheule/drat-trim"
+  },
+  "clean_builds_per_platform": 2,
+  "component_counts_per_build": {
+    "assurance_policy": 22,
+    "gpt_header": 71,
+    "gpt_partitions": 12,
+    "image_verdict": 18,
+    "protective_mbr": 12
+  },
+  "method_counts": {
+    "drat_trim_forward": 810,
+    "explicit_empty_clause": 0
+  },
+  "obligations_per_build": 135,
+  "platforms": {
+    "linux-arm64": {
+      "collector_record_sha256": "a361c0d2fa8ac5b88325f86e1b4d56609e8a184bfebff0d87a851145492c5f8c",
+      "compiler_sha256": "338b6bb0ba6b968764c857cb5304452b28609366cade647b40f1aeda1a9daf6d",
+      "native_component_comparison": "both collector manifests",
+      "native_component_sha256": {
+        "assurance_policy": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+        "gpt_header": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+        "gpt_partitions": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+        "image_verdict": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+        "protective_mbr": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6"
+      },
+      "proof_objects_sha256": "978481a13e392c22093cba96157f0ff93fc80f39508ffb5a8d64ead92bf1eedd",
+      "replay_receipt": "linux-arm64-replay.json",
+      "replay_receipt_sha256": "b139b03fba1fc04a8ea9d5393dc7cc1115981c40e66967a743b8c2e6bac04aa3",
+      "status": "passed",
+      "verified": 270
+    },
+    "linux-x86_64": {
+      "collector_record_sha256": "3e811cb82993d74f37b8be108129728bffef853f1cc4123b0ebbe4b565ef9b75",
+      "compiler_sha256": "cbe680faebd4f5171f61df22bf126f25c98b322249b8651ad070ab69bb47a4ff",
+      "native_component_comparison": "staged binaries and both collector manifests",
+      "native_component_sha256": {
+        "assurance_policy": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+        "gpt_header": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+        "gpt_partitions": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+        "image_verdict": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+        "protective_mbr": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04"
+      },
+      "proof_objects_sha256": "f88ec8fde99a25ed58f9e604c4bfe41942d4cd510bd7307d67ca3815955cac51",
+      "replay_receipt": "linux-x86_64-replay.json",
+      "replay_receipt_sha256": "6826723486750e9ff13370276903b8b60f9b3e9b47f894caa3b73e7532ce6637",
+      "status": "passed",
+      "verified": 270
+    },
+    "macos-arm64": {
+      "collector_record_sha256": "f2f36d1921297cbbf5852c6b3e3c6e6a9c105721bee3b864cd583afed5fb1786",
+      "compiler_sha256": "97cb47782d03e7e1987d39c604a459c993701f3bf4f649370f1f8af8846e67f7",
+      "native_component_comparison": "both collector manifests",
+      "native_component_sha256": {
+        "assurance_policy": "43de9787d839c8b10fd4f9aa7d35310de576ad9050f0fd8ffdba8bc27722d75c",
+        "gpt_header": "d9c8d6c1c1bd714496f9c046d69936e3334d0a7c987255981d78d6d900a0822d",
+        "gpt_partitions": "36369c08d20bf2fbbff563d25815321a04c3090975c0fd34fd33921582fa630d",
+        "image_verdict": "fd720d5c9eb7fae938e1825a20f00ae2da33b6c0c22dd5f65f73be28c005a704",
+        "protective_mbr": "f2d2d23ba22432fad2f242eda9f356c3c1ce1c1d2ebbb89ac682ae8230130ba8"
+      },
+      "proof_objects_sha256": "507cbc9eb0c60d3b00a62b550fe8e86c72c40e54b2ce53aeabb9b38ea3d17469",
+      "replay_receipt": "macos-arm64-replay.json",
+      "replay_receipt_sha256": "fd9906e1b75b547e7b6b838d755fc65209d40bc02bee4a43081a059f5cc05783",
+      "status": "passed",
+      "verified": 270
+    }
+  },
+  "proof_lock_sha256": "704a888a44afaf0ee907a22bd25ecd68dbbd0809d345e1ae455748635de288bd",
+  "replay_script_sha256": "905a5d8aa4378480a9c6b478b0f51de93cb6a33509728665283705ea53e51351",
+  "schema": 1,
+  "scope": "Independent DRAT-trim replay of emitted DIMACS CNF refutations; not verification of the source-to-SMT or SMT-to-CNF translation.",
+  "total_replays": 810,
+  "verifier_host_architecture": "x86_64",
+  "verifier_host_os": "Debian Linux"
+}

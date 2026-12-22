@@ -1,6 +1,6 @@
 anubis build image_verdict.anb (evidence=true)
 ✓ contract obligations verified (fail-closed; pass --no-verify to skip)
 native artifact: build-image_verdict/anubis_out
-evidence bundle: build-image_verdict/evidence-20261221-171919-safe
+evidence bundle: build-image_verdict/evidence-20261222-085401-safe
 verdict: PASS
 build complete

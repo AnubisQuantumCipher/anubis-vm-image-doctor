@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import plistlib
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -17,7 +18,7 @@ from platform_profile import host, check_binary
 
 MAX_ARCHIVE = 28 << 20
 MAX_FILE = 4 << 20
-MAX_FILES = 128
+MAX_FILES = 160
 MAX_TOTAL = 24 << 20
 REPO = "https://github.com/AnubisQuantumCipher/anubis-vm-image-doctor"
 
@@ -41,7 +42,7 @@ def extract_checked(archive, destination):
             mode = info.external_attr >> 16
             if (len(seen)>=MAX_FILES or info.filename in seen or path.is_absolute()
                 or any(p in (".","..") for p in path.parts) or path.as_posix()!=info.filename
-                or len(path.parts)>2 or (len(path.parts)==2 and path.parts[0]!="evidence")
+                or len(path.parts)>2 or (len(path.parts)==2 and path.parts[0] not in ("evidence","build-adapter"))
                 or not stat.S_ISREG(mode) or mode & 0o7022 or not 0<info.file_size<=MAX_FILE):
                 raise ValueError("unsafe archive member")
             total += info.file_size
@@ -84,12 +85,34 @@ def readiness(root):
         data=json.loads(check.stdout)
         if data["verdict"]!="STRUCTURAL PASS" or data["checks"]["copy_identity"]!="matched" or hashlib.sha256(sample.read_bytes()).hexdigest()!=expected:
             raise ValueError("installed package failed live readiness check")
+        # Run the actual installed migration CLI, not just its imported helper.
+        vm=Path(tmp)/"ready.utm"
+        (vm/"Data").mkdir(parents=True)
+        shutil.copyfile(sample,vm/"Data/system.raw")
+        config={"ConfigurationVersion":4,"Backend":"QEMU","QEMU":{"UEFIBoot":False,
+                "TPMDevice":False,"AdditionalArguments":[]},"Drive":[{"Identifier":"system","ImageName":"system.raw"}]}
+        (vm/"config.plist").write_bytes(plistlib.dumps(config))
+        command=[sys.executable,"-B",str(root/"doctor.py")]
+        manifest=subprocess.run(command+["utm-migration-manifest",str(vm)],cwd=root,env=env,
+                                capture_output=True,check=True,timeout=20).stdout
+        manifest_path=Path(tmp)/"manifest.json";manifest_path.write_bytes(manifest)
+        pin=hashlib.sha256(manifest).hexdigest()
+        migrated=subprocess.run(command+["utm-migration-verify",str(vm),"--manifest",str(manifest_path),
+                           "--expected-manifest-sha256",pin],cwd=root,env=env,capture_output=True,check=True,timeout=20)
+        audited=subprocess.run(command+["utm-audit",str(vm),str(vm)],cwd=root,env=env,
+                               capture_output=True,check=False,timeout=20)
+        result=json.loads(migrated.stdout);alias=json.loads(audited.stdout)
+        if (result.get("migration_policy")!="passed" or result.get("manifest_identity")!="matched"
+                or audited.returncode!=3 or alias.get("duplicate_bundle_roots")!=[[0,1]]
+                or result.get("original_disposal_authorized") is not False
+                or alias.get("original_disposal_authorized") is not False):
+            raise ValueError("installed migration readiness check failed")
         return data["build_id"]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,help="local qualified package; otherwise download exact platform asset")
-    p.add_argument("--version",default="v0.4.1-preview")
+    p.add_argument("--version",default="v1.0.0")
     p.add_argument("--sha256",required=True,help="trusted exact archive fingerprint from release")
     p.add_argument("--prefix",type=Path,default=Path.home()/".local/share/anubis-vm-image-doctor")
     p.add_argument("--apply",action="store_true",help="install; default previews without changing files")

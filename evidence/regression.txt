@@ -387,3 +387,56 @@ PASS ARM64 virt machine does not assume x86 SMM
 PASS ARM64 isolated boot and read-only seed devices
 PASS ARM64 explicit firmware arguments
 PASS ARM64 wrong host refused
+PASS migration independent physical VM objects
+PASS migration identical exact copied bundle
+PASS migration same VM directory twice refused
+PASS migration shared hardlinked disk detected
+PASS migration duplicate physical drive slots detected
+PASS migration duplicate configured identity refuses capture
+PASS migration missing EFI dependency refuses capture
+PASS migration reports exact missing configured member
+PASS migration missing configured resource audit fails
+PASS migration altered firmware mismatch
+PASS migration symlink refuses traversal
+PASS migration bounded selected roots
+PASS multidisk exact role-bound manifest
+PASS multidisk refuses third disk
+PASS multidisk refuses firmware omission
+PASS multidisk refuses role substitution
+PASS multidisk refuses external dependency
+PASS multidisk refuses oversized data
+PASS multidisk selected mounted data required
+PASS multidisk ordered mount response
+PASS multidisk premature mount refused
+PASS multidisk duplicate mount refused
+PASS multidisk stale mount refused
+PASS multidisk wrong mount refused
+PASS multidisk missing service refused
+PASS multidisk generated distinct block probe x86_64
+PASS multidisk generated distinct block probe aarch64
+PASS multidisk native final accept only full observations
+PASS multidisk native refuses absent identified
+PASS multidisk native refuses absent structure_checked
+PASS multidisk native refuses absent identity_verified
+PASS multidisk native refuses absent filesystem_checked
+PASS multidisk native refuses absent restore_prepared
+PASS multidisk native refuses absent guest_booted
+PASS multidisk native refuses absent applications_verified
+PASS multidisk native refuses absent original_unchanged
+PASS multidisk native wrong data rejected
+PASS stable manifest rejects schema true
+PASS stable manifest rejects bytes true
+PASS stable actual inventory budget before hashing
+PASS stable oversized member never hashed
+PASS stable expired verification deadline
+PASS stable expired deadline never hashed
+PASS stable deadline after final inventory refused
+PASS stable chain depth limit order a,b
+PASS stable chain depth limit order b,a
+PASS stable exact chain limit accepted
+PASS stable exited leader timeout refused
+PASS stable process group child terminated
+PASS installer accepts declared build adapter directory
+PASS installer rejects unrelated nested directory
+PASS sealer accepts declared build adapter directory
+PASS sealer rejects unrelated nested directory

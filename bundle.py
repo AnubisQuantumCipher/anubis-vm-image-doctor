@@ -172,11 +172,13 @@ def digest_member(root, name, expected):
 
 def dependencies(root, rows, disks, strict=False):
     checked = {}
+    depths = {}
     def visit(name, fmt, chain):
         need(len(chain) < MAX_CHAIN and name not in chain, "backing cycle or chain limit")
         need(name in rows and rows[name][3] > 0, "missing or empty disk member")
         if name in checked:
             need(checked[name]["format"] == fmt, "conflicting disk format declarations")
+            need(len(chain) + depths[name] <= MAX_CHAIN, "backing chain limit")
             return
         with member(root, name) as fd:
             need(signature(os.fstat(fd)) == rows[name], "disk changed before inspection")
@@ -192,6 +194,7 @@ def dependencies(root, rows, disks, strict=False):
             target = str(PurePosixPath(name).parent / relative)
             path_parts(target)
             visit(target, backing_format, chain + [name])
+        depths[name] = 1 if target is None else 1 + depths[target]
         checked[name] = {"path": name, "format": fmt, "backing": target}
     need(1 <= len(disks) <= MAX_CHAIN, "explicit disk declarations required")
     for row in disks:
@@ -245,9 +248,45 @@ def load_manifest(path, expected):
     need(hashlib.sha256(raw).hexdigest() == expected, "manifest digest mismatch")
     data = json.loads(raw, object_pairs_hook=unique)
     need(type(data) is dict and set(data) == {"schema","files","directories","disks","required","dependencies"}
-         and data["schema"] == 1 and canonical(data) == raw, "invalid or noncanonical manifest")
+         and type(data["schema"]) is int and data["schema"] == 1 and canonical(data) == raw, "invalid or noncanonical manifest")
     need(all(type(data[k]) is list for k in ("files","directories","disks","required","dependencies")),
          "invalid manifest fields")
+    need(len(data["files"])+len(data["directories"])<=MAX_FILES and
+         1<=len(data["disks"])<=MAX_CHAIN and len(data["dependencies"])<=MAX_FILES and
+         len(data["required"])<=MAX_FILES,"manifest count limit")
+    files=set();total=0
+    for row in data["files"]:
+        need(type(row) is dict and set(row)=={"path","bytes","sha256"},"invalid manifest file row")
+        name=row["path"];path_parts(name)
+        need(name not in files and type(row["bytes"]) is int and 0<=row["bytes"]<=MAX_BYTES and
+             type(row["sha256"]) is str and HEX.fullmatch(row["sha256"]) is not None,"invalid manifest file identity")
+        files.add(name);total+=row["bytes"]
+        need(total<=MAX_BYTES,"manifest logical byte budget exceeded")
+    dirs=set()
+    for name in data["directories"]:
+        need(type(name) is str and (name=="" or name.endswith("/")),"invalid manifest directory")
+        if name:path_parts(name[:-1])
+        need(name not in dirs,"duplicate manifest directory");dirs.add(name)
+    need("" in dirs,"missing root directory")
+    required=set()
+    for name in data["required"]:
+        path_parts(name);need(name in files and name not in required,"invalid manifest required member");required.add(name)
+    disks=set()
+    for row in data["disks"]:
+        need(type(row) is dict and set(row)=={"path","format"},"invalid manifest disk row")
+        name=row["path"];path_parts(name)
+        need(name in files and name not in disks and row["format"] in ("raw","qcow2"),"invalid manifest disk identity")
+        disks.add(name)
+    dependencies_seen=set()
+    for row in data["dependencies"]:
+        need(type(row) is dict and set(row)=={"path","format","backing"},"invalid manifest dependency row")
+        name=row["path"];path_parts(name)
+        backing=row["backing"]
+        if backing is not None:path_parts(backing)
+        need(name in files and name not in dependencies_seen and row["format"] in ("raw","qcow2") and
+             (backing is None or backing in files),"invalid manifest dependency identity")
+        dependencies_seen.add(name)
+    need(disks<=dependencies_seen,"manifest omitted declared disk dependencies")
     return data
 
 

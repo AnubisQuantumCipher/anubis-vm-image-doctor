@@ -1,0 +1,21 @@
+test_ambient_cargo_configuration_is_refused (__main__.AdapterTest) ... ok
+test_edited_manifest_is_refused (__main__.AdapterTest) ... ok
+test_existing_destination_is_not_overwritten (__main__.AdapterTest) ... ok
+test_frozen_build_and_hash_linkage (__main__.AdapterTest) ... ok
+test_lock_pin_and_registry_refused (__main__.AdapterTest) ... ok
+test_narrow_lock_parser (__main__.AdapterTest) ... ok
+test_nonmatching_generated_directory_is_refused (__main__.AdapterTest) ... ok
+test_nonoffline_upstream_is_refused (__main__.AdapterTest) ... ok
+test_nonprivate_work_is_refused (__main__.AdapterTest) ... ok
+test_online_or_extra_switches_are_refused (__main__.AdapterTest) ... ok
+test_platform_sdk_and_deployment_pins (__main__.AdapterTest) ... ok
+test_symlink_source_is_refused (__main__.AdapterTest) ... ok
+test_target_override_is_refused (__main__.AdapterTest) ... ok
+test_version (__main__.AdapterTest) ... ok
+test_wrong_python_hash (__main__.AdapterTest) ... ok
+test_wrong_tool_hash (__main__.AdapterTest) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.875s
+
+OK

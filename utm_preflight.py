@@ -80,7 +80,7 @@ def inspect_utm(path):
                  "configuration size or identity refused")
             config = plistlib.loads(read_exact(fd,0,size,size))
             need(signature(os.fstat(fd)) == rows["config.plist"], "configuration changed")
-        need(type(config) is dict and config.get("ConfigurationVersion") == 4 and
+        need(type(config) is dict and type(config.get("ConfigurationVersion")) is int and config.get("ConfigurationVersion") == 4 and
              config.get("Backend") in ("Apple","QEMU"), "unsupported UTM configuration")
         drives = config.get("Drive")
         need(type(drives) is list and 0 < len(drives) <= 64,"invalid or empty drive list")

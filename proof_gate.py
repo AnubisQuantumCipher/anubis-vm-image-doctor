@@ -47,8 +47,8 @@ def main():
     for stem in COMPONENTS:
         count = validate(stem, sources, evidence, lock)
         total += count
-        print(f"{stem}: {count} exact native obligations passed")
-    print(f"Total: {total}; Z3 absent from build PATH.")
+        print(f"{stem}: {count} exact stored native proof records match lock")
+    print(f"Total: {total}; stored proof records verified, not a fresh solver execution.")
 
 if __name__ == "__main__":
     main()

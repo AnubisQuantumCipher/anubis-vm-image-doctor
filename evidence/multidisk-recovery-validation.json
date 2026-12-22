@@ -1,0 +1,1310 @@
+{
+  "architectures": {
+    "aarch64": {
+      "exit_codes": {
+        "bad-pin": 2,
+        "missing": 3,
+        "positive": 0,
+        "wrong-data": 3
+      },
+      "guest_manifest_b64": "eyJmaWxlcyI6IFt7ImJ5dGVzIjogMjg2LCAicGF0aCI6ICIvdXNyL2xpYi9vcy1yZWxlYXNlIiwgInNoYTI1NiI6ICJkYzljMzA1MWQzYmEwZmYyZmQ0MzBlMTY5OGZhNGUyMjNlNGEyMDYyNWZiYzIwMDk3NWNiNWMzZWQ1NmRmZjc5In0sIHsiYnl0ZXMiOiA2NjczNzEyLCAicGF0aCI6ICIvdXNyL2Jpbi9weXRob24zLjEzIiwgInNoYTI1NiI6ICIyNzNjYjI5ZTA3M2I3NDgzNzliYTU0NmFmZmE1NjIyODNlZDc5NWY4NGZmMjMwMzQ5ZTEyY2U2MTBlNjA5NzVjIn0sIHsiYnl0ZXMiOiA4MTkyLCAicGF0aCI6ICIvdmFyL2xpYi9pbWFnZS1kb2N0b3ItZGF0YS9sZWRnZXIuc3FsaXRlIiwgInNoYTI1NiI6ICJmZThiMDlmOGZiYTgzYWZlY2E2NzAxNDk5NTE2YjQyMTBkNjJkZWU1MWI3ZGU3YjAxNDA4NzM5ODJiMTNkMTg2In0sIHsiYnl0ZXMiOiAxMDI1LCAicGF0aCI6ICIvdXNyL2xvY2FsL2xpYi9pbWFnZS1kb2N0b3Itc2VydmljZS1maXh0dXJlLnB5IiwgInNoYTI1NiI6ICJlZDMyODc4NGIyNTRkOWZkMWU3YjQ1MjU3NTg2ZGExNjUzZTc5NjViMDVmZjk4Zjg5MjcwMmM0MDczYmU5YjI3In0sIHsiYnl0ZXMiOiA0MDIsICJwYXRoIjogIi9ldGMvc3lzdGVtZC9zeXN0ZW0vaW1hZ2UtZG9jdG9yLWRlbW8uc2VydmljZSIsICJzaGEyNTYiOiAiZTNiNzdhNTkwOTM0NjNhYTk2OWM2NGFmZGU0MzAwOWY4YWMwY2ZmYWMyOTdjOGNlNGU4YmM0YjI0Yjg2NzUzMiJ9XSwgInNjaGVtYSI6IDF9",
+      "manifest": {
+        "dependencies": [
+          {
+            "backing": null,
+            "format": "raw",
+            "path": "data/base.raw"
+          },
+          {
+            "backing": "data/base.raw",
+            "format": "qcow2",
+            "path": "data/disk.qcow2"
+          },
+          {
+            "backing": null,
+            "format": "raw",
+            "path": "system.raw"
+          }
+        ],
+        "directories": [
+          "",
+          "data/",
+          "firmware/"
+        ],
+        "disks": [
+          {
+            "format": "qcow2",
+            "path": "data/disk.qcow2"
+          },
+          {
+            "format": "raw",
+            "path": "system.raw"
+          }
+        ],
+        "files": [
+          {
+            "bytes": 67108864,
+            "path": "data/base.raw",
+            "sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104"
+          },
+          {
+            "bytes": 196616,
+            "path": "data/disk.qcow2",
+            "sha256": "91bbe64da3cc67c05e01302a367ddf23b024773adc33fe1612824796a5fe4d2b"
+          },
+          {
+            "bytes": 67108864,
+            "path": "firmware/code.fd",
+            "sha256": "655bcbc1e715200d9b4bf417fa5b06d49e2998304712bf9ac121064e278dae56"
+          },
+          {
+            "bytes": 67108864,
+            "path": "firmware/vars.fd",
+            "sha256": "1d8176e781f24c97cd3c0ddd4c50222bb163066ecc41934b89e8636ad0d5740a"
+          },
+          {
+            "bytes": 3221225472,
+            "path": "system.raw",
+            "sha256": "7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35"
+          }
+        ],
+        "required": [
+          "firmware/code.fd",
+          "firmware/vars.fd"
+        ],
+        "schema": 1
+      },
+      "native_identity": {
+        "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+        "native_sha256": {
+          "assurance-policy-core": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+          "gpt-header-core": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+          "gpt-partitions-core": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+          "image-verdict-core": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+          "protective-mbr-core": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6"
+        },
+        "platform": "linux-arm64"
+      },
+      "runs": {
+        "bad-pin": {
+          "architecture": "aarch64",
+          "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+          "bundle_identity": "not_tested",
+          "container_checks": [],
+          "data_logical_sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+          "data_mount": "not_tested",
+          "errors": [
+            "manifest digest mismatch"
+          ],
+          "full_recovery_policy": "incomplete",
+          "guest": null,
+          "guest_launch_attempted": false,
+          "guest_manifest_sha256": "12264dd40c5c4aedee3b52a53f5346008cf0a863f52784207365b7b0495a833b",
+          "last_verified_stage": "discovered",
+          "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "not_tested",
+            "filesystem_checked": "not_tested",
+            "guest_booted": "not_tested",
+            "identified": "not_tested",
+            "identity_verified": "not_tested",
+            "original_unchanged": "not_tested",
+            "restore_prepared": "not_tested",
+            "structure_checked": "not_tested"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "incomplete",
+          "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+          "source_unchanged": "not_tested",
+          "tool_pins": {
+            "e2fsck": "208ef1596e53a37f3a2465ab66571d1338a8ca93ed0c08182c204108f62b0e7e",
+            "fsck_fat": "2d683277fec9e27db145ebb65cc1f15695e6a395a9e238c693a1083b7bf75ad7",
+            "qemu": "0d486b3cf5dc1242dff321c96eecd6fd9925c4d495879ae0bc95481a78080765",
+            "qemu_img": "169f854ea53b9317b09796eec1cd0d922e21d631726dfbb773ba908581e87047",
+            "seed_tool": "7cfa0349716002b7d303aa3a7958dfcc0e31977d989ac6de20e2e0053e77e7cf"
+          }
+        },
+        "missing": {
+          "architecture": "aarch64",
+          "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+          "bundle_identity": "mismatch",
+          "container_checks": [],
+          "data_logical_sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+          "data_mount": "not_tested",
+          "errors": [],
+          "full_recovery_policy": "incomplete",
+          "guest": null,
+          "guest_launch_attempted": false,
+          "guest_manifest_sha256": "12264dd40c5c4aedee3b52a53f5346008cf0a863f52784207365b7b0495a833b",
+          "last_verified_stage": "identified",
+          "manifest_sha256": "8d5433ab58708d50429fe91602c0a45d1a9afee82eee417be57a2441616b29f4",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "not_tested",
+            "filesystem_checked": "not_tested",
+            "guest_booted": "not_tested",
+            "identified": "passed",
+            "identity_verified": "failed",
+            "original_unchanged": "not_tested",
+            "restore_prepared": "not_tested",
+            "structure_checked": "not_tested"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "failed",
+          "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+          "source_unchanged": "not_tested",
+          "tool_pins": {
+            "e2fsck": "208ef1596e53a37f3a2465ab66571d1338a8ca93ed0c08182c204108f62b0e7e",
+            "fsck_fat": "2d683277fec9e27db145ebb65cc1f15695e6a395a9e238c693a1083b7bf75ad7",
+            "qemu": "0d486b3cf5dc1242dff321c96eecd6fd9925c4d495879ae0bc95481a78080765",
+            "qemu_img": "169f854ea53b9317b09796eec1cd0d922e21d631726dfbb773ba908581e87047",
+            "seed_tool": "7cfa0349716002b7d303aa3a7958dfcc0e31977d989ac6de20e2e0053e77e7cf"
+          }
+        },
+        "positive": {
+          "architecture": "aarch64",
+          "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+          "bundle_identity": "matched",
+          "container_checks": [
+            {
+              "exit_code": 0,
+              "member": "data/disk.qcow2",
+              "output_sha256": "bdc43aad1e03cccc00d24f4a46b885b9917066df117085874d23bf0658c334f7",
+              "status": "passed"
+            }
+          ],
+          "data_inspection": {
+            "allocated_bytes": 364544,
+            "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "not_checked",
+              "efi_fat_check": "not_requested",
+              "ext_check": "checked_clean",
+              "filesystem_health": "standalone_ext_clean",
+              "gpt": "not_recognized",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 67108864,
+                  "offset_bytes": 0,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "materialized-data.raw",
+            "logical_bytes": 67108864,
+            "notes": [
+              "Raw ext-family filesystem detected, not a full GPT boot disk.",
+              "Ext volume at 0: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "standalone-ext",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+            "verdict": "FILESYSTEM PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "data_logical_sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+          "data_mount": "passed",
+          "errors": [],
+          "filesystem_tools_unchanged": "passed",
+          "full_recovery_policy": "incomplete",
+          "guest": {
+            "aavmf_code_sha256": "655bcbc1e715200d9b4bf417fa5b06d49e2998304712bf9ac121064e278dae56",
+            "aavmf_vars_sha256": "1d8176e781f24c97cd3c0ddd4c50222bb163066ecc41934b89e8636ad0d5740a",
+            "arbitrary_application_recovery": "not_tested",
+            "command_profile": [
+              "<pinned-qemu>",
+              "-L",
+              "<trusted-firmware-dir>",
+              "-machine",
+              "virt,accel=tcg,gic-version=3",
+              "-cpu",
+              "max",
+              "-m",
+              "1536",
+              "-smp",
+              "2",
+              "-display",
+              "none",
+              "-serial",
+              "stdio",
+              "-monitor",
+              "none",
+              "-nic",
+              "none",
+              "-no-reboot",
+              "-drive",
+              "if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd",
+              "-drive",
+              "if=pflash,format=raw,unit=1,file=ovmf-vars.fd",
+              "-drive",
+              "file=disk.raw,format=raw,if=none,id=root",
+              "-device",
+              "virtio-blk-pci,drive=root,bootindex=1",
+              "-drive",
+              "file=seed.iso,format=raw,if=none,readonly=on,id=seed",
+              "-device",
+              "virtio-blk-pci,drive=seed",
+              "-drive",
+              "file=data.raw,format=raw,if=none,id=data",
+              "-device",
+              "virtio-blk-pci,drive=data,serial=doctor-data"
+            ],
+            "command_profile_sha256": "f680f213dd66d60547ddb7136535496039f011bc3bcc6fffbf0d7f23063e21f5",
+            "console_sha256": "435c037454343ccfd67ab53a4d8c7af66e4479d4d8cf9fadfc8b048159ffb447",
+            "disposable_copy_verified": "passed",
+            "filesystem_health": "not_tested",
+            "firmware_inputs_unchanged": "passed",
+            "full_recovery_policy": "incomplete",
+            "guest_boot": "passed",
+            "guest_exit_code": 0,
+            "guest_firmware": "passed",
+            "guest_launch_attempted": true,
+            "guest_manifest_sha256": "12264dd40c5c4aedee3b52a53f5346008cf0a863f52784207365b7b0495a833b",
+            "guest_secure_boot": "passed",
+            "network": "disabled",
+            "original_unchanged": "passed",
+            "python_known_answer": "passed",
+            "scope": "linux_arm64_service_recovery_smoke",
+            "selected_guest_file_count": 5,
+            "selected_guest_files": "passed",
+            "service_application_recovery": "passed",
+            "service_endpoint_count": 2,
+            "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+            "service_recovery_smoke_policy": "passed",
+            "source_sha256": "7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35"
+          },
+          "guest_launch_attempted": true,
+          "guest_manifest_sha256": "12264dd40c5c4aedee3b52a53f5346008cf0a863f52784207365b7b0495a833b",
+          "guest_protocol": {
+            "lines": [
+              "IMAGE-DOCTOR-BOOT 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede Linux aarch64",
+              "IMAGE-DOCTOR-FIRMWARE 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede UEFI",
+              "IMAGE-DOCTOR-SECUREBOOT 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede ENABLED",
+              "IMAGE-DOCTOR-APP 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede PASS",
+              "IMAGE-DOCTOR-FILES 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede PASS",
+              "IMAGE-DOCTOR-SERVICE 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede PASSED",
+              "IMAGE-DOCTOR-DATA-MOUNT 0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede PASSED"
+            ],
+            "nonce": "0a21efea3af1beb4f1a38c86203398cecdad1967b6b90ede",
+            "sha256": "c2506ffab3fb7cd3e4b5edfdcdae72e8728f004844ee287f79d432723f8c19c5"
+          },
+          "last_verified_stage": "recovery_verified",
+          "manifest_sha256": "8d5433ab58708d50429fe91602c0a45d1a9afee82eee417be57a2441616b29f4",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "passed",
+            "filesystem_checked": "passed",
+            "guest_booted": "passed",
+            "identified": "passed",
+            "identity_verified": "passed",
+            "original_unchanged": "passed",
+            "restore_prepared": "passed",
+            "structure_checked": "passed"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "passed",
+          "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+          "source_unchanged": "passed",
+          "staged_bundle_verified": "passed",
+          "system_inspection": {
+            "allocated_bytes": 1317015552,
+            "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "found",
+              "efi_fat_check": "checked_clean",
+              "ext_check": "checked_clean",
+              "filesystem_health": "both_requested_checks_clean",
+              "gpt": "consistent",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 3085959168,
+                  "offset_bytes": 134217728,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "system.raw",
+            "logical_bytes": 3221225472,
+            "notes": [
+              "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+              "Partition 15: LBA 2048\u2013262143 [EFI-system FAT]",
+              "Partition 1: LBA 262144\u20136289407 [ext-family]",
+              "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+              "Ext volume at 134,217,728: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "gpt",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35",
+            "verdict": "STRUCTURAL PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "tool_pins": {
+            "e2fsck": "208ef1596e53a37f3a2465ab66571d1338a8ca93ed0c08182c204108f62b0e7e",
+            "fsck_fat": "2d683277fec9e27db145ebb65cc1f15695e6a395a9e238c693a1083b7bf75ad7",
+            "qemu": "0d486b3cf5dc1242dff321c96eecd6fd9925c4d495879ae0bc95481a78080765",
+            "qemu_img": "169f854ea53b9317b09796eec1cd0d922e21d631726dfbb773ba908581e87047",
+            "seed_tool": "7cfa0349716002b7d303aa3a7958dfcc0e31977d989ac6de20e2e0053e77e7cf"
+          }
+        },
+        "wrong-data": {
+          "architecture": "aarch64",
+          "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+          "bundle_identity": "matched",
+          "container_checks": [
+            {
+              "exit_code": 0,
+              "member": "data/disk.qcow2",
+              "output_sha256": "bdc43aad1e03cccc00d24f4a46b885b9917066df117085874d23bf0658c334f7",
+              "status": "passed"
+            }
+          ],
+          "data_inspection": {
+            "allocated_bytes": 364544,
+            "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "not_checked",
+              "efi_fat_check": "not_requested",
+              "ext_check": "checked_clean",
+              "filesystem_health": "standalone_ext_clean",
+              "gpt": "not_recognized",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 67108864,
+                  "offset_bytes": 0,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "materialized-data.raw",
+            "logical_bytes": 67108864,
+            "notes": [
+              "Raw ext-family filesystem detected, not a full GPT boot disk.",
+              "Ext volume at 0: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "standalone-ext",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+            "verdict": "FILESYSTEM PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "data_logical_sha256": "91d22dfb499bc34364f2ce5b77cbe6db0288559ea6b60ff62dd8d2f7fd35b104",
+          "data_mount": "not_observed",
+          "errors": [],
+          "filesystem_tools_unchanged": "passed",
+          "full_recovery_policy": "incomplete",
+          "guest": {
+            "aavmf_code_sha256": "655bcbc1e715200d9b4bf417fa5b06d49e2998304712bf9ac121064e278dae56",
+            "aavmf_vars_sha256": "1d8176e781f24c97cd3c0ddd4c50222bb163066ecc41934b89e8636ad0d5740a",
+            "arbitrary_application_recovery": "not_tested",
+            "command_profile": [
+              "<pinned-qemu>",
+              "-L",
+              "<trusted-firmware-dir>",
+              "-machine",
+              "virt,accel=tcg,gic-version=3",
+              "-cpu",
+              "max",
+              "-m",
+              "1536",
+              "-smp",
+              "2",
+              "-display",
+              "none",
+              "-serial",
+              "stdio",
+              "-monitor",
+              "none",
+              "-nic",
+              "none",
+              "-no-reboot",
+              "-drive",
+              "if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd",
+              "-drive",
+              "if=pflash,format=raw,unit=1,file=ovmf-vars.fd",
+              "-drive",
+              "file=disk.raw,format=raw,if=none,id=root",
+              "-device",
+              "virtio-blk-pci,drive=root,bootindex=1",
+              "-drive",
+              "file=seed.iso,format=raw,if=none,readonly=on,id=seed",
+              "-device",
+              "virtio-blk-pci,drive=seed",
+              "-drive",
+              "file=data.raw,format=raw,if=none,id=data",
+              "-device",
+              "virtio-blk-pci,drive=data,serial=doctor-data"
+            ],
+            "command_profile_sha256": "f680f213dd66d60547ddb7136535496039f011bc3bcc6fffbf0d7f23063e21f5",
+            "console_sha256": "73e8a7d7dc8cea2412190c542c04534d1ec23c84a9845967ba7dfb5e0a189102",
+            "disposable_copy_verified": "passed",
+            "filesystem_health": "not_tested",
+            "firmware_inputs_unchanged": "passed",
+            "full_recovery_policy": "incomplete",
+            "guest_boot": "passed",
+            "guest_exit_code": 0,
+            "guest_firmware": "passed",
+            "guest_launch_attempted": true,
+            "guest_manifest_sha256": "12264dd40c5c4aedee3b52a53f5346008cf0a863f52784207365b7b0495a833b",
+            "guest_secure_boot": "passed",
+            "network": "disabled",
+            "original_unchanged": "passed",
+            "python_known_answer": "passed",
+            "scope": "linux_arm64_service_recovery_smoke",
+            "selected_guest_file_count": 5,
+            "selected_guest_files": "passed",
+            "service_application_recovery": "failed",
+            "service_endpoint_count": 2,
+            "service_manifest_sha256": "f85b83c3f3124396c94fe026f009b89dce59d38ce379c02606fa86095b7aaeee",
+            "service_recovery_smoke_policy": "failed",
+            "source_sha256": "7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35"
+          },
+          "guest_launch_attempted": true,
+          "guest_manifest_sha256": "12264dd40c5c4aedee3b52a53f5346008cf0a863f52784207365b7b0495a833b",
+          "guest_protocol": {
+            "lines": [
+              "IMAGE-DOCTOR-BOOT 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 Linux aarch64",
+              "IMAGE-DOCTOR-FIRMWARE 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 UEFI",
+              "IMAGE-DOCTOR-SECUREBOOT 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 ENABLED",
+              "IMAGE-DOCTOR-APP 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 PASS",
+              "IMAGE-DOCTOR-FILES 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 PASS",
+              "IMAGE-DOCTOR-SERVICE 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 FAILED",
+              "IMAGE-DOCTOR-DATA-MOUNT 2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24 PASSED"
+            ],
+            "nonce": "2ff66b9a1af250e36ccf0c6a1dc2c45450f3823ae01a4b24",
+            "sha256": "4530e6f0a9483b2325b57b0bc9051e8bd4d33507bbef61a68e941c2b0f1c4310"
+          },
+          "last_verified_stage": "guest_booted",
+          "manifest_sha256": "8d5433ab58708d50429fe91602c0a45d1a9afee82eee417be57a2441616b29f4",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "failed",
+            "filesystem_checked": "passed",
+            "guest_booted": "passed",
+            "identified": "passed",
+            "identity_verified": "passed",
+            "original_unchanged": "passed",
+            "restore_prepared": "passed",
+            "structure_checked": "passed"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "failed",
+          "service_manifest_sha256": "f85b83c3f3124396c94fe026f009b89dce59d38ce379c02606fa86095b7aaeee",
+          "source_unchanged": "passed",
+          "staged_bundle_verified": "passed",
+          "system_inspection": {
+            "allocated_bytes": 1317015552,
+            "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "found",
+              "efi_fat_check": "checked_clean",
+              "ext_check": "checked_clean",
+              "filesystem_health": "both_requested_checks_clean",
+              "gpt": "consistent",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 3085959168,
+                  "offset_bytes": 134217728,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "system.raw",
+            "logical_bytes": 3221225472,
+            "notes": [
+              "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+              "Partition 15: LBA 2048\u2013262143 [EFI-system FAT]",
+              "Partition 1: LBA 262144\u20136289407 [ext-family]",
+              "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+              "Ext volume at 134,217,728: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "gpt",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "7275a29fa5094f270f2d5279ab6fb755e73a9d2900aad81117bfe2c466e17c35",
+            "verdict": "STRUCTURAL PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "tool_pins": {
+            "e2fsck": "208ef1596e53a37f3a2465ab66571d1338a8ca93ed0c08182c204108f62b0e7e",
+            "fsck_fat": "2d683277fec9e27db145ebb65cc1f15695e6a395a9e238c693a1083b7bf75ad7",
+            "qemu": "0d486b3cf5dc1242dff321c96eecd6fd9925c4d495879ae0bc95481a78080765",
+            "qemu_img": "169f854ea53b9317b09796eec1cd0d922e21d631726dfbb773ba908581e87047",
+            "seed_tool": "7cfa0349716002b7d303aa3a7958dfcc0e31977d989ac6de20e2e0053e77e7cf"
+          }
+        }
+      },
+      "service_manifests_b64": {
+        "positive": "eyJjaGVja3MiOiBbeyJieXRlcyI6IDE4LCAicGF0aCI6ICIvaGVhbHRoIiwgInNoYTI1NiI6ICIzMWJmNzVmNGMwYTk3Y2MxZjdiNjBkZjgyNGZhMzkwYjNiZTliYTAxNGYyOWI2M2M4N2M2OThiYTYzZDlhOWZkIn0sIHsiYnl0ZXMiOiA0OCwgInBhdGgiOiAiL2xlZGdlciIsICJzaGEyNTYiOiAiY2UyNDEzMzllOTg2NWE4MTZmMDY1MmM5ZGM0NjI0ZmVkNmJiMTUyMWE1YTA1MDE3YWVlMmUxYWFlN2RhMDYyNyJ9XSwgInBvcnQiOiAxODY3MiwgInNjaGVtYSI6IDEsICJ1bml0IjogImltYWdlLWRvY3Rvci1kZW1vLnNlcnZpY2UifQo=",
+        "wrong-data": "eyJjaGVja3MiOiBbeyJieXRlcyI6IDE4LCAicGF0aCI6ICIvaGVhbHRoIiwgInNoYTI1NiI6ICIzMWJmNzVmNGMwYTk3Y2MxZjdiNjBkZjgyNGZhMzkwYjNiZTliYTAxNGYyOWI2M2M4N2M2OThiYTYzZDlhOWZkIn0sIHsiYnl0ZXMiOiA0OCwgInBhdGgiOiAiL2xlZGdlciIsICJzaGEyNTYiOiAiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCJ9XSwgInBvcnQiOiAxODY3MiwgInNjaGVtYSI6IDEsICJ1bml0IjogImltYWdlLWRvY3Rvci1kZW1vLnNlcnZpY2UifQo="
+      },
+      "source_verified_after_controls": true,
+      "tool_pins": {
+        "e2fsck": "208ef1596e53a37f3a2465ab66571d1338a8ca93ed0c08182c204108f62b0e7e",
+        "fsck_fat": "2d683277fec9e27db145ebb65cc1f15695e6a395a9e238c693a1083b7bf75ad7",
+        "qemu": "0d486b3cf5dc1242dff321c96eecd6fd9925c4d495879ae0bc95481a78080765",
+        "qemu_img": "169f854ea53b9317b09796eec1cd0d922e21d631726dfbb773ba908581e87047",
+        "seed_tool": "7cfa0349716002b7d303aa3a7958dfcc0e31977d989ac6de20e2e0053e77e7cf"
+      }
+    },
+    "x86_64": {
+      "exit_codes": {
+        "bad-pin": 2,
+        "missing": 3,
+        "positive": 0,
+        "wrong-data": 3
+      },
+      "guest_manifest_b64": "eyJmaWxlcyI6IFt7ImJ5dGVzIjogMjg2LCAicGF0aCI6ICIvdXNyL2xpYi9vcy1yZWxlYXNlIiwgInNoYTI1NiI6ICJkYzljMzA1MWQzYmEwZmYyZmQ0MzBlMTY5OGZhNGUyMjNlNGEyMDYyNWZiYzIwMDk3NWNiNWMzZWQ1NmRmZjc5In0sIHsiYnl0ZXMiOiA2ODMyNzg0LCAicGF0aCI6ICIvdXNyL2Jpbi9weXRob24zLjEzIiwgInNoYTI1NiI6ICI4ODljNjAzZjBkMTdjYjU0MDYwOTUxYmNmNGM0ZjliOGM5ZWJkOWU1MmIzOTJjNzAyMDliYmI5NzU1ZDc5N2Q5In0sIHsiYnl0ZXMiOiAxMDI1LCAicGF0aCI6ICIvdXNyL2xvY2FsL2xpYi9pbWFnZS1kb2N0b3Itc2VydmljZS1maXh0dXJlLnB5IiwgInNoYTI1NiI6ICJlZDMyODc4NGIyNTRkOWZkMWU3YjQ1MjU3NTg2ZGExNjUzZTc5NjViMDVmZjk4Zjg5MjcwMmM0MDczYmU5YjI3In0sIHsiYnl0ZXMiOiA0MDIsICJwYXRoIjogIi9ldGMvc3lzdGVtZC9zeXN0ZW0vaW1hZ2UtZG9jdG9yLWRlbW8uc2VydmljZSIsICJzaGEyNTYiOiAiZTNiNzdhNTkwOTM0NjNhYTk2OWM2NGFmZGU0MzAwOWY4YWMwY2ZmYWMyOTdjOGNlNGU4YmM0YjI0Yjg2NzUzMiJ9LCB7ImJ5dGVzIjogODE5MiwgInBhdGgiOiAiL3Zhci9saWIvaW1hZ2UtZG9jdG9yLWRhdGEvbGVkZ2VyLnNxbGl0ZSIsICJzaGEyNTYiOiAiMmIwODU0NjkxM2QzZjczMGM1YjA5ZDdkNjEwZjg2MjliMzlkMjg0MmNmOWIyMWNhZjEwY2FiNWM1MzQ0Y2ZlOSJ9XSwgInNjaGVtYSI6IDF9",
+      "manifest": {
+        "dependencies": [
+          {
+            "backing": null,
+            "format": "raw",
+            "path": "data/base.raw"
+          },
+          {
+            "backing": "data/base.raw",
+            "format": "qcow2",
+            "path": "data/disk.qcow2"
+          },
+          {
+            "backing": null,
+            "format": "raw",
+            "path": "system.raw"
+          }
+        ],
+        "directories": [
+          "",
+          "data/",
+          "firmware/"
+        ],
+        "disks": [
+          {
+            "format": "qcow2",
+            "path": "data/disk.qcow2"
+          },
+          {
+            "format": "raw",
+            "path": "system.raw"
+          }
+        ],
+        "files": [
+          {
+            "bytes": 67108864,
+            "path": "data/base.raw",
+            "sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907"
+          },
+          {
+            "bytes": 196616,
+            "path": "data/disk.qcow2",
+            "sha256": "91bbe64da3cc67c05e01302a367ddf23b024773adc33fe1612824796a5fe4d2b"
+          },
+          {
+            "bytes": 3653632,
+            "path": "firmware/code.fd",
+            "sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1"
+          },
+          {
+            "bytes": 540672,
+            "path": "firmware/vars.fd",
+            "sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2"
+          },
+          {
+            "bytes": 3221225472,
+            "path": "system.raw",
+            "sha256": "8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889"
+          }
+        ],
+        "required": [
+          "firmware/code.fd",
+          "firmware/vars.fd"
+        ],
+        "schema": 1
+      },
+      "native_identity": {
+        "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+        "native_sha256": {
+          "assurance-policy-core": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+          "gpt-header-core": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+          "gpt-partitions-core": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+          "image-verdict-core": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+          "protective-mbr-core": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04"
+        },
+        "platform": "linux-x86_64"
+      },
+      "runs": {
+        "bad-pin": {
+          "architecture": "x86_64",
+          "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+          "bundle_identity": "not_tested",
+          "container_checks": [],
+          "data_logical_sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+          "data_mount": "not_tested",
+          "errors": [
+            "manifest digest mismatch"
+          ],
+          "full_recovery_policy": "incomplete",
+          "guest": null,
+          "guest_launch_attempted": false,
+          "guest_manifest_sha256": "efaf2bbde9da6aaa6f553a469e5509f66858b423f8c78dfa93c944b8f33d6371",
+          "last_verified_stage": "discovered",
+          "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "not_tested",
+            "filesystem_checked": "not_tested",
+            "guest_booted": "not_tested",
+            "identified": "not_tested",
+            "identity_verified": "not_tested",
+            "original_unchanged": "not_tested",
+            "restore_prepared": "not_tested",
+            "structure_checked": "not_tested"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "incomplete",
+          "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+          "source_unchanged": "not_tested",
+          "tool_pins": {
+            "e2fsck": "be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571",
+            "fsck_fat": "8f185d04345bdb4bc68d23f87a6dc6575301fc89bbf6ae4a0047488c9428ec85",
+            "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+            "qemu_img": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+            "seed_tool": "48dd2cf116561683a4a4a32c51570590fc79bcc6bcce6fc806a3c3ee4f3b8118"
+          }
+        },
+        "missing": {
+          "architecture": "x86_64",
+          "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+          "bundle_identity": "mismatch",
+          "container_checks": [],
+          "data_logical_sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+          "data_mount": "not_tested",
+          "errors": [],
+          "full_recovery_policy": "incomplete",
+          "guest": null,
+          "guest_launch_attempted": false,
+          "guest_manifest_sha256": "efaf2bbde9da6aaa6f553a469e5509f66858b423f8c78dfa93c944b8f33d6371",
+          "last_verified_stage": "identified",
+          "manifest_sha256": "fafd507b3ecf8c4e2d6193daf025a9a48da6a3b9b8c242c072de70885be4ff45",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "not_tested",
+            "filesystem_checked": "not_tested",
+            "guest_booted": "not_tested",
+            "identified": "passed",
+            "identity_verified": "failed",
+            "original_unchanged": "not_tested",
+            "restore_prepared": "not_tested",
+            "structure_checked": "not_tested"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "failed",
+          "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+          "source_unchanged": "not_tested",
+          "tool_pins": {
+            "e2fsck": "be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571",
+            "fsck_fat": "8f185d04345bdb4bc68d23f87a6dc6575301fc89bbf6ae4a0047488c9428ec85",
+            "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+            "qemu_img": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+            "seed_tool": "48dd2cf116561683a4a4a32c51570590fc79bcc6bcce6fc806a3c3ee4f3b8118"
+          }
+        },
+        "positive": {
+          "architecture": "x86_64",
+          "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+          "bundle_identity": "matched",
+          "container_checks": [
+            {
+              "exit_code": 0,
+              "member": "data/disk.qcow2",
+              "output_sha256": "bdc43aad1e03cccc00d24f4a46b885b9917066df117085874d23bf0658c334f7",
+              "status": "passed"
+            }
+          ],
+          "data_inspection": {
+            "allocated_bytes": 364544,
+            "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "not_checked",
+              "efi_fat_check": "not_requested",
+              "ext_check": "checked_clean",
+              "filesystem_health": "standalone_ext_clean",
+              "gpt": "not_recognized",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 67108864,
+                  "offset_bytes": 0,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "materialized-data.raw",
+            "logical_bytes": 67108864,
+            "notes": [
+              "Raw ext-family filesystem detected, not a full GPT boot disk.",
+              "Ext volume at 0: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "standalone-ext",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+            "verdict": "FILESYSTEM PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "data_logical_sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+          "data_mount": "passed",
+          "errors": [],
+          "filesystem_tools_unchanged": "passed",
+          "full_recovery_policy": "incomplete",
+          "guest": {
+            "arbitrary_application_recovery": "not_tested",
+            "command_profile": [
+              "<pinned-qemu>",
+              "-L",
+              "<trusted-firmware-dir>",
+              "-machine",
+              "q35,accel=tcg,smm=on",
+              "-global",
+              "driver=cfi.pflash01,property=secure,value=on",
+              "-drive",
+              "if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd",
+              "-drive",
+              "if=pflash,format=raw,unit=1,file=ovmf-vars.fd",
+              "-cpu",
+              "max",
+              "-m",
+              "1536",
+              "-smp",
+              "2",
+              "-display",
+              "none",
+              "-vga",
+              "std",
+              "-serial",
+              "stdio",
+              "-monitor",
+              "none",
+              "-nic",
+              "none",
+              "-no-reboot",
+              "-drive",
+              "file=disk.raw,format=raw,if=virtio",
+              "-drive",
+              "file=seed.iso,format=raw,media=cdrom,readonly=on",
+              "-boot",
+              "c",
+              "-drive",
+              "file=data.raw,format=raw,if=none,id=data",
+              "-device",
+              "virtio-blk-pci,drive=data,serial=doctor-data"
+            ],
+            "command_profile_sha256": "6ae8de3fc5c9ab6bbf9366ca771cb03abc598c651d9b93a8ef7b8699792b387d",
+            "console_sha256": "a10af816ae5fa96770d78b46e7700287e78eb900c03b5be0e4f0794c2b57eb70",
+            "disposable_copy_verified": "passed",
+            "filesystem_health": "not_tested",
+            "firmware_inputs_unchanged": "passed",
+            "full_recovery_policy": "incomplete",
+            "guest_boot": "passed",
+            "guest_exit_code": 0,
+            "guest_firmware": "passed",
+            "guest_launch_attempted": true,
+            "guest_manifest_sha256": "efaf2bbde9da6aaa6f553a469e5509f66858b423f8c78dfa93c944b8f33d6371",
+            "guest_secure_boot": "passed",
+            "network": "disabled",
+            "original_unchanged": "passed",
+            "ovmf_code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+            "ovmf_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+            "python_known_answer": "passed",
+            "scope": "linux_x86_64_service_recovery_smoke",
+            "selected_guest_file_count": 5,
+            "selected_guest_files": "passed",
+            "service_application_recovery": "passed",
+            "service_endpoint_count": 2,
+            "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+            "service_recovery_smoke_policy": "passed",
+            "source_sha256": "8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889"
+          },
+          "guest_launch_attempted": true,
+          "guest_manifest_sha256": "efaf2bbde9da6aaa6f553a469e5509f66858b423f8c78dfa93c944b8f33d6371",
+          "guest_protocol": {
+            "lines": [
+              "IMAGE-DOCTOR-BOOT c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 Linux x86_64",
+              "IMAGE-DOCTOR-FIRMWARE c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 UEFI",
+              "IMAGE-DOCTOR-SECUREBOOT c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 ENABLED",
+              "IMAGE-DOCTOR-APP c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 PASS",
+              "IMAGE-DOCTOR-FILES c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 PASS",
+              "IMAGE-DOCTOR-SERVICE c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 PASSED",
+              "IMAGE-DOCTOR-DATA-MOUNT c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919 PASSED"
+            ],
+            "nonce": "c3b1aac434b68fe3a06d848c7cac524809dadbbd91cdd919",
+            "sha256": "0a30b48c4d3a5a108bb49bdaf110c749ae37b6fcd02e9b19ff1f18ffd035175d"
+          },
+          "last_verified_stage": "recovery_verified",
+          "manifest_sha256": "fafd507b3ecf8c4e2d6193daf025a9a48da6a3b9b8c242c072de70885be4ff45",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "passed",
+            "filesystem_checked": "passed",
+            "guest_booted": "passed",
+            "identified": "passed",
+            "identity_verified": "passed",
+            "original_unchanged": "passed",
+            "restore_prepared": "passed",
+            "structure_checked": "passed"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "passed",
+          "service_manifest_sha256": "98fdf2d02a8f9d595ad6d5723043ce3b6765d5698add827b2cb9e59dab296c8c",
+          "source_unchanged": "passed",
+          "staged_bundle_verified": "passed",
+          "system_inspection": {
+            "allocated_bytes": 1191186432,
+            "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "found",
+              "efi_fat_check": "checked_clean",
+              "ext_check": "checked_clean",
+              "filesystem_health": "both_requested_checks_clean",
+              "gpt": "consistent",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 3085959168,
+                  "offset_bytes": 134217728,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "system.raw",
+            "logical_bytes": 3221225472,
+            "notes": [
+              "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+              "Partition 14: LBA 2048\u20138191",
+              "Partition 15: LBA 8192\u2013262143 [EFI-system FAT]",
+              "Partition 1: LBA 262144\u20136289407 [ext-family]",
+              "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+              "Ext volume at 134,217,728: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "gpt",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889",
+            "verdict": "STRUCTURAL PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "tool_pins": {
+            "e2fsck": "be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571",
+            "fsck_fat": "8f185d04345bdb4bc68d23f87a6dc6575301fc89bbf6ae4a0047488c9428ec85",
+            "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+            "qemu_img": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+            "seed_tool": "48dd2cf116561683a4a4a32c51570590fc79bcc6bcce6fc806a3c3ee4f3b8118"
+          }
+        },
+        "wrong-data": {
+          "architecture": "x86_64",
+          "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+          "bundle_identity": "matched",
+          "container_checks": [
+            {
+              "exit_code": 0,
+              "member": "data/disk.qcow2",
+              "output_sha256": "bdc43aad1e03cccc00d24f4a46b885b9917066df117085874d23bf0658c334f7",
+              "status": "passed"
+            }
+          ],
+          "data_inspection": {
+            "allocated_bytes": 364544,
+            "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "not_checked",
+              "efi_fat_check": "not_requested",
+              "ext_check": "checked_clean",
+              "filesystem_health": "standalone_ext_clean",
+              "gpt": "not_recognized",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 67108864,
+                  "offset_bytes": 0,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "materialized-data.raw",
+            "logical_bytes": 67108864,
+            "notes": [
+              "Raw ext-family filesystem detected, not a full GPT boot disk.",
+              "Ext volume at 0: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "standalone-ext",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+            "verdict": "FILESYSTEM PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "data_logical_sha256": "64aef8c22c338449464e888f14e07b9d360cef6c5acea23f5a788321b984e907",
+          "data_mount": "not_observed",
+          "errors": [],
+          "filesystem_tools_unchanged": "passed",
+          "full_recovery_policy": "incomplete",
+          "guest": {
+            "arbitrary_application_recovery": "not_tested",
+            "command_profile": [
+              "<pinned-qemu>",
+              "-L",
+              "<trusted-firmware-dir>",
+              "-machine",
+              "q35,accel=tcg,smm=on",
+              "-global",
+              "driver=cfi.pflash01,property=secure,value=on",
+              "-drive",
+              "if=pflash,format=raw,unit=0,readonly=on,file=ovmf-code.fd",
+              "-drive",
+              "if=pflash,format=raw,unit=1,file=ovmf-vars.fd",
+              "-cpu",
+              "max",
+              "-m",
+              "1536",
+              "-smp",
+              "2",
+              "-display",
+              "none",
+              "-vga",
+              "std",
+              "-serial",
+              "stdio",
+              "-monitor",
+              "none",
+              "-nic",
+              "none",
+              "-no-reboot",
+              "-drive",
+              "file=disk.raw,format=raw,if=virtio",
+              "-drive",
+              "file=seed.iso,format=raw,media=cdrom,readonly=on",
+              "-boot",
+              "c",
+              "-drive",
+              "file=data.raw,format=raw,if=none,id=data",
+              "-device",
+              "virtio-blk-pci,drive=data,serial=doctor-data"
+            ],
+            "command_profile_sha256": "6ae8de3fc5c9ab6bbf9366ca771cb03abc598c651d9b93a8ef7b8699792b387d",
+            "console_sha256": "c310d26b280c86da83b0e650b15ebee356cf935aaa5311adb226e0d8af8cfe8d",
+            "disposable_copy_verified": "passed",
+            "filesystem_health": "not_tested",
+            "firmware_inputs_unchanged": "passed",
+            "full_recovery_policy": "incomplete",
+            "guest_boot": "passed",
+            "guest_exit_code": 0,
+            "guest_firmware": "passed",
+            "guest_launch_attempted": true,
+            "guest_manifest_sha256": "efaf2bbde9da6aaa6f553a469e5509f66858b423f8c78dfa93c944b8f33d6371",
+            "guest_secure_boot": "passed",
+            "network": "disabled",
+            "original_unchanged": "passed",
+            "ovmf_code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+            "ovmf_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+            "python_known_answer": "passed",
+            "scope": "linux_x86_64_service_recovery_smoke",
+            "selected_guest_file_count": 5,
+            "selected_guest_files": "passed",
+            "service_application_recovery": "failed",
+            "service_endpoint_count": 2,
+            "service_manifest_sha256": "f85b83c3f3124396c94fe026f009b89dce59d38ce379c02606fa86095b7aaeee",
+            "service_recovery_smoke_policy": "failed",
+            "source_sha256": "8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889"
+          },
+          "guest_launch_attempted": true,
+          "guest_manifest_sha256": "efaf2bbde9da6aaa6f553a469e5509f66858b423f8c78dfa93c944b8f33d6371",
+          "guest_protocol": {
+            "lines": [
+              "IMAGE-DOCTOR-BOOT 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe Linux x86_64",
+              "IMAGE-DOCTOR-FIRMWARE 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe UEFI",
+              "IMAGE-DOCTOR-SECUREBOOT 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe ENABLED",
+              "IMAGE-DOCTOR-APP 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe PASS",
+              "IMAGE-DOCTOR-FILES 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe PASS",
+              "IMAGE-DOCTOR-SERVICE 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe FAILED",
+              "IMAGE-DOCTOR-DATA-MOUNT 6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe PASSED"
+            ],
+            "nonce": "6eeb157dc595001a8501c95eb723a8821b5fa755a0a6e1fe",
+            "sha256": "a63c9dd5aaad0cbf99eda4f14cadb063bf17688da8c461554a5ddecdd1af0623"
+          },
+          "last_verified_stage": "guest_booted",
+          "manifest_sha256": "fafd507b3ecf8c4e2d6193daf025a9a48da6a3b9b8c242c072de70885be4ff45",
+          "network": "disabled",
+          "observations": {
+            "applications_verified": "failed",
+            "filesystem_checked": "passed",
+            "guest_booted": "passed",
+            "identified": "passed",
+            "identity_verified": "passed",
+            "original_unchanged": "passed",
+            "restore_prepared": "passed",
+            "structure_checked": "passed"
+          },
+          "original_disposal_authorized": false,
+          "schema_version": 1,
+          "scope": "selected_two_disk_linux_service_recovery",
+          "selected_recovery_policy": "failed",
+          "service_manifest_sha256": "f85b83c3f3124396c94fe026f009b89dce59d38ce379c02606fa86095b7aaeee",
+          "source_unchanged": "passed",
+          "staged_bundle_verified": "passed",
+          "system_inspection": {
+            "allocated_bytes": 1191186432,
+            "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+            "checks": {
+              "application_contents": "not_tested",
+              "boot": "not_tested",
+              "copy_identity": "matched",
+              "distinct_efi_ext_markers": "found",
+              "efi_fat_check": "checked_clean",
+              "ext_check": "checked_clean",
+              "filesystem_health": "both_requested_checks_clean",
+              "gpt": "consistent",
+              "identity_check_requested": "expected_sha256",
+              "restore": "not_tested"
+            },
+            "comparison": null,
+            "container": null,
+            "ext_partition_checks": {
+              "budget": {
+                "per_volume_bytes": 4294967296,
+                "per_volume_timeout_seconds": 180,
+                "total_copy_bytes": 4294967296
+              },
+              "candidates": 1,
+              "checks_truncated": false,
+              "volumes": [
+                {
+                  "length_bytes": 3085959168,
+                  "offset_bytes": 134217728,
+                  "status": "checked_clean"
+                }
+              ]
+            },
+            "image_name": "system.raw",
+            "logical_bytes": 3221225472,
+            "notes": [
+              "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+              "Partition 14: LBA 2048\u20138191",
+              "Partition 15: LBA 8192\u2013262143 [EFI-system FAT]",
+              "Partition 1: LBA 262144\u20136289407 [ext-family]",
+              "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+              "Ext volume at 134,217,728: checked_clean.",
+              "Independent ext check: checked_clean (does not verify application contents).",
+              "SHA-256: 8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889",
+              "Expected digest matched."
+            ],
+            "original_disposal_authorized": false,
+            "profile": "gpt",
+            "profile_decision": "passed",
+            "schema_version": 1,
+            "sha256": "8f8d559c4a889c839b05f3d907f7f79907c266b37c493189b380a90b9f6f5889",
+            "verdict": "STRUCTURAL PASS",
+            "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable"
+          },
+          "tool_pins": {
+            "e2fsck": "be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571",
+            "fsck_fat": "8f185d04345bdb4bc68d23f87a6dc6575301fc89bbf6ae4a0047488c9428ec85",
+            "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+            "qemu_img": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+            "seed_tool": "48dd2cf116561683a4a4a32c51570590fc79bcc6bcce6fc806a3c3ee4f3b8118"
+          }
+        }
+      },
+      "service_manifests_b64": {
+        "positive": "eyJjaGVja3MiOiBbeyJieXRlcyI6IDE4LCAicGF0aCI6ICIvaGVhbHRoIiwgInNoYTI1NiI6ICIzMWJmNzVmNGMwYTk3Y2MxZjdiNjBkZjgyNGZhMzkwYjNiZTliYTAxNGYyOWI2M2M4N2M2OThiYTYzZDlhOWZkIn0sIHsiYnl0ZXMiOiA0OCwgInBhdGgiOiAiL2xlZGdlciIsICJzaGEyNTYiOiAiY2UyNDEzMzllOTg2NWE4MTZmMDY1MmM5ZGM0NjI0ZmVkNmJiMTUyMWE1YTA1MDE3YWVlMmUxYWFlN2RhMDYyNyJ9XSwgInBvcnQiOiAxODY3MiwgInNjaGVtYSI6IDEsICJ1bml0IjogImltYWdlLWRvY3Rvci1kZW1vLnNlcnZpY2UifQo=",
+        "wrong-data": "eyJjaGVja3MiOiBbeyJieXRlcyI6IDE4LCAicGF0aCI6ICIvaGVhbHRoIiwgInNoYTI1NiI6ICIzMWJmNzVmNGMwYTk3Y2MxZjdiNjBkZjgyNGZhMzkwYjNiZTliYTAxNGYyOWI2M2M4N2M2OThiYTYzZDlhOWZkIn0sIHsiYnl0ZXMiOiA0OCwgInBhdGgiOiAiL2xlZGdlciIsICJzaGEyNTYiOiAiMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCJ9XSwgInBvcnQiOiAxODY3MiwgInNjaGVtYSI6IDEsICJ1bml0IjogImltYWdlLWRvY3Rvci1kZW1vLnNlcnZpY2UifQo="
+      },
+      "source_verified_after_controls": true,
+      "tool_pins": {
+        "e2fsck": "be1f2c99e0dc73640cffb549da5f3f4b15da0f89e7334c6730feb69eff784571",
+        "fsck_fat": "8f185d04345bdb4bc68d23f87a6dc6575301fc89bbf6ae4a0047488c9428ec85",
+        "qemu": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+        "qemu_img": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+        "seed_tool": "48dd2cf116561683a4a4a32c51570590fc79bcc6bcce6fc806a3c3ee4f3b8118"
+      }
+    }
+  },
+  "sources": {
+    "app_recovery.py": "58872bd504cbd61bd013e28e92c68efbd547d9963f97136f2a6ba7be7b390085",
+    "arm_recovery.py": "28eaac8e52cf541c9e3a7872d9e1b0d93e5edf870f2bd846026f055a7f66d04e",
+    "assurance.py": "73331d298d5c96873b873db79fc5f2a70eefde2b3f7fbc55ce96bc55cc4540eb",
+    "bounded_bundle.py": "7e9f930cc24ef34a087c10cd8d524ba1a41bda74bcbbadd4117a23b8b1b12140",
+    "bundle.py": "88c994a356fcc8fd7bf8e3a1d1e54d1b497e22c269a2f0bd199da9c518e51c7a",
+    "doctor.py": "7ae24c237faae358e7916d0fbb490623b704d999bb1fd7cb5630cb96c177c324",
+    "ext_health.py": "d5f2e4165f7a6d3628f8e26abc212492e2bbd76b2e5846d1cd9c637722666c16",
+    "fat_health.py": "8766dddfb478c8b0aa39189623bd1489df1d0368feef4b66dcea67a18d8c3190",
+    "linux_recovery.py": "1a13887dc00e643fa02e6a0dc39fa463ee58e39739cccbb01c33b050c7613aac",
+    "multidisk_recovery.py": "3d818c7ddf679fee03181a813ec3f0289f0d40aa7ad86271c3f5f46f01846f65",
+    "native_runtime.py": "d3b2254b42724761fc5d878ce6d51153f93f9c9dcf8643b9b0322114f2a5158f",
+    "normal_recovery.py": "94a11560993ed9916ee2c16a5ecbb24094531734e879b1d311dc66a2f80af973",
+    "platform_profile.py": "feb5637215a043a93a4f03943a731b4b7032b8feba7573d821703ebd0d4dc000",
+    "qcow2_header.py": "4f3bf0e32ea3693a76e0cbb94fabe9beae5256e08d1851edfbc79cd9a405470a",
+    "qcow_check.py": "a006fc7c33d7697f6486d263a19a0acd5a60dee3bb97a034f7a49af955b375a0",
+    "qualify_recovery.py": "803ff7aa19874c0fc974e3e40ae69be68777eca239b5e36aa4f677c4426c3c62",
+    "recovery_engine.py": "b26c81ea5dec9fa344f985ac6f7ec2508e9c2cfab1a84ecbbb7c0e8aebeadf84",
+    "secureboot_recovery.py": "4ad624628611b3005bfa3b832cc7e748d2977fbee97c9ab95391d46e240d0268",
+    "service_guest.py": "3b5b7c5c107d6fa4ee9fefa9c08352a2f8d58075d1a206f44a8507e433f2a5cb",
+    "service_recovery.py": "5b80d329882d98ffc60e1ecca383e87c9bce7e1b480fd8b77558869114f1e00b",
+    "sqlite_guest.py": "0aa078a7736ced45147ddabebbf6fe1ba5cc5b5d234175e74d0dd352a6c1cc63",
+    "uefi_recovery.py": "f5259112789c18c7c28778bda332f42b9967ef42909f1c4d53a58381dd670c49"
+  }
+}

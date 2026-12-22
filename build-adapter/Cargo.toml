@@ -1,0 +1,21 @@
+[package]
+name = "image_doctor_core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sha2 = "0.10"
+hmac = "0.12"
+hkdf = "0.12"
+chacha20poly1305 = "0.10"
+argon2 = { version = "0.5", features = ["std", "password-hash", "rand"] }
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+getrandom = "0.2"
+subtle = "2"
+ed25519-dalek = { version = "2", features = ["std", "rand_core"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+
+[profile.release]
+opt-level = 2
+lto = false

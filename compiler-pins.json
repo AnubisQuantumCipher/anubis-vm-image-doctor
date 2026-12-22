@@ -5,7 +5,7 @@
     "source_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
   },
   "linux-x86_64": {
-    "compiler_sha256": "4caad515de1c104ece4148a5c484e8ef55812870d9b18d7a9df1fc477be2282e",
+    "compiler_sha256": "cbe680faebd4f5171f61df22bf126f25c98b322249b8651ad070ab69bb47a4ff",
     "rust_version": "rustc 1.97.0-nightly (82bee9650 2026-05-09)",
     "source_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606",
     "compiler_features": "--no-default-features"

@@ -474,6 +474,13 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["linux-arm64-recovery-qualify"]:
         from qualify_recovery import arm_cli
         sys.exit(arm_cli(sys.argv[2:]))
+    if sys.argv[1:2] in (["linux-bundle-recovery-qualify"], ["linux-arm64-bundle-recovery-qualify"]):
+        from multidisk_recovery import cli
+        from recovery_engine import SERVICE,ARM_SERVICE
+        sys.exit(cli(sys.argv[2:],ARM_SERVICE if sys.argv[1].startswith("linux-arm64") else SERVICE))
+    if sys.argv[1:2] in (["utm-audit"], ["utm-migration-manifest"], ["utm-migration-verify"]):
+        from migration import cli
+        sys.exit(cli(sys.argv[1],sys.argv[2:]))
     if sys.argv[1:2] == ["bundle-diff"]:
         from bundle_diff import cli
         sys.exit(cli(sys.argv[2:]))

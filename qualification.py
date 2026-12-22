@@ -39,7 +39,7 @@ def inventory(root):
         if path.is_symlink():
             raise ValueError(f"unexpected symlink: {rel}")
         if path.is_dir():
-            if rel != "evidence":
+            if rel not in ("evidence","build-adapter"):
                 raise ValueError(f"unexpected release directory: {rel}")
             continue
         if rel in META:
@@ -50,7 +50,7 @@ def inventory(root):
             raise ValueError(f"invalid release path: {rel}")
         size=path.stat().st_size
         total+=size
-        if len(rows)>=128 or not 0<size<=MAX_FILE or total>MAX_TOTAL:
+        if len(rows)>=160 or not 0<size<=MAX_FILE or total>MAX_TOTAL:
             raise ValueError("release inventory exceeded its resource limit")
         mode=stat.S_IMODE(path.stat().st_mode)
         rows.append({"path":rel,"sha256":hashfile(path),"bytes":path.stat().st_size,

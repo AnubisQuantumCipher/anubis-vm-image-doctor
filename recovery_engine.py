@@ -205,12 +205,12 @@ def verify_originals(staged, report, profile):
                 report["original_unchanged"] = "passed"
         except (OSError, ValueError, RuntimeError) as exc:
             errors.append(str(exc))
-    if profile.firmware != "bios" and len(staged) == 3 and not errors:
+    if profile.firmware != "bios" and len(staged) >= 3 and not errors:
         report["firmware_inputs_unchanged"] = "passed"
     need(not errors, "original input verification failed: "+"; ".join(errors))
 
 
-def execute_guest(a, profile, manifest, application_profile, seed_builder, report):
+def execute_guest(a, profile, manifest, application_profile, seed_builder, report, data_disk=None):
     q_sig = pinned_tool(a.qemu,a.qemu_sha256)
     seed_sig = pinned_tool(a.seed_tool,a.seed_tool_sha256)
     with tempfile.TemporaryDirectory(prefix="doctor-recovery-",dir=a.scratch_dir) as temp:
@@ -219,9 +219,14 @@ def execute_guest(a, profile, manifest, application_profile, seed_builder, repor
         try:
             info = stage(a.image,a.expected_sha256,work/"disk.raw",MAX_IMAGE)
             staged.append((a.image,a.expected_sha256,info))
-            report["disposable_copy_verified"]="passed"
             if profile.firmware != "bios":
                 prepare_firmware(a,work,staged,profile)
+            if data_disk is not None:
+                need(profile in (SERVICE,ARM_SERVICE),"extra data disk requires service profile")
+                path,digest=data_disk
+                data_info=stage(path,digest,work/"data.raw",MAX_IMAGE)
+                staged.append((path,digest,data_info))
+            report["disposable_copy_verified"]="passed"
             nonce = secrets.token_hex(24)
             if profile.sqlite or profile.service:
                 seed_builder(work,nonce,manifest,application_profile,str(a.seed_tool))
@@ -230,7 +235,14 @@ def execute_guest(a, profile, manifest, application_profile, seed_builder, repor
             need(pinned_tool(a.seed_tool,a.seed_tool_sha256) == seed_sig,"seed tool changed")
             need(pinned_tool(a.qemu,a.qemu_sha256) == q_sig,"QEMU tool changed before launch")
             report["guest_launch_attempted"]=True
-            console, code = run_guest(command_line(a,profile),work,a.timeout_seconds)
+            command=command_line(a,profile)
+            if data_disk is not None:
+                command += ["-drive","file=data.raw,format=raw,if=none,id=data",
+                            "-device","virtio-blk-pci,drive=data,serial=doctor-data"]
+                public_command=["<pinned-qemu>","-L","<trusted-firmware-dir>"]+command[3:]
+                report["command_profile"]=public_command
+                report["command_profile_sha256"]=hashlib.sha256(json.dumps(public_command,separators=(",",":")).encode()).hexdigest()
+            console, code = run_guest(command,work,a.timeout_seconds)
         finally:
             verify_originals(staged,report,profile)
         need(pinned_tool(a.qemu,a.qemu_sha256) == q_sig,"QEMU changed during execution")

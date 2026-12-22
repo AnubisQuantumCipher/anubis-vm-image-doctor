@@ -1,0 +1,846 @@
+{
+  "adapter_sources": {
+    "build-adapter/Cargo.lock": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+    "build-adapter/Cargo.toml": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+    "build-adapter/cargo": "58c04eb269a7919fe21441439ce70bb141b493afff65f5728c6b2c16e0de5078",
+    "build-adapter/collect_rebuild.py": "19aa3e0b158dc8765489cf783a69c10d9ee5ea7922379bdc889060ea929f2c12",
+    "build-adapter/deterministic_cargo.py": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+    "build-adapter/test_adapter.py": "9b272bdbfb80a89c9eb0a465936170bee45777accb755c4150c514df58c00993",
+    "build-adapter/vendor-inventory.json": "5276b89c47048c8edd55fb2877d544ad02cf998bad38ec253ba9105cc13deb99"
+  },
+  "platforms": {
+    "linux-arm64": {
+      "compiler_sha256": "338b6bb0ba6b968764c857cb5304452b28609366cade647b40f1aeda1a9daf6d",
+      "components": {
+        "assurance_policy": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+            "compiler_inventory_sha256": "ef5e3cc3101ab23b807537bf5f3d7607d153b915f374c1f924c059af8f7534db",
+            "compiler_manifest_sha256": "5b73b0c03dc3a4562912badc796971ed9b9ebf910e0d9eea1e970a0dd354f5e8",
+            "formula_set_sha256": "a2b97175d78bed41ea70f4f079ed6259781d011d5c29fb76b7962de8fa70b106",
+            "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+            "obligations": 22,
+            "solver_sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+            "compiler_inventory_sha256": "468d130ae766fb2b88271412917142064a01fe3b07479f6b70fa8d2a205ef1b5",
+            "compiler_manifest_sha256": "0806efdaf06f67d3aad5bb550e9623122d6a1935981d0df02da087c9167d73b2",
+            "formula_set_sha256": "a2b97175d78bed41ea70f4f079ed6259781d011d5c29fb76b7962de8fa70b106",
+            "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+            "obligations": 22,
+            "solver_sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+          },
+          "source_sha256": "000d9cf1b14a24c6e6d2596f24be41904af1100ab35b552d18a9ede071c8ac7d"
+        },
+        "gpt_header": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+            "compiler_inventory_sha256": "54eac7ad7eb587833d141c8a665d11e2c8e3397aa3e21a51286a180a7093fcad",
+            "compiler_manifest_sha256": "6bedebcd2ac9c76ff31ad41313c37b268a72f3a6de67960362f388022ae24fd9",
+            "formula_set_sha256": "42ebab06927149311451b6e4f60c29cbb446884fb0559f9d4b07cc96861dbff1",
+            "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+            "obligations": 71,
+            "solver_sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+            "compiler_inventory_sha256": "bc82cd0c823add8448cca270376552b3ab8984a1e119a5c36fbb2830a930ed53",
+            "compiler_manifest_sha256": "6732baa1e3598a1fb22f91d0fd12b512d956779122fbe7235e16dc999a4262a5",
+            "formula_set_sha256": "42ebab06927149311451b6e4f60c29cbb446884fb0559f9d4b07cc96861dbff1",
+            "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+            "obligations": 71,
+            "solver_sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+          },
+          "source_sha256": "40d4ed9d479b434d2bc19fb183e52fa591caae4a923cbdfdc435d58db7dfb593"
+        },
+        "gpt_partitions": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+            "compiler_inventory_sha256": "7995accc4dfc4137e097cb4d27cef9f0a580e25671f33dcc7280b1e75f110ae7",
+            "compiler_manifest_sha256": "2a6f4c6b3baa49296ab1791a2baca172d613fec2930bae4f59699d5fbdb8f34b",
+            "formula_set_sha256": "fc161db86181c2c6ff52161997ce88dcd6a848ae475f9ab55c29c1499d272629",
+            "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+            "obligations": 12,
+            "solver_sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+            "compiler_inventory_sha256": "82ea4c154167ea1b4eaacce66b1c839c3e6246976040f8b556ab80173c4d7655",
+            "compiler_manifest_sha256": "2f53c0ae6c0b48998380aa96602ec12fd0931c445a67965fdd7d2abaaf03ae53",
+            "formula_set_sha256": "fc161db86181c2c6ff52161997ce88dcd6a848ae475f9ab55c29c1499d272629",
+            "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+            "obligations": 12,
+            "solver_sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+          },
+          "source_sha256": "a4bfac1e0ecf46e611317b9ac94a4d2dfc675c790c9c4a3378d5e5155cf3939c"
+        },
+        "image_verdict": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+            "compiler_inventory_sha256": "76d048ec2306f3160e4596983b6513fd72fcda1ea0fcfc92b98ed6c29d09a017",
+            "compiler_manifest_sha256": "71bb18b5454dc2f528391fa99d9879b0a3db0cd8288aee80dd9323b79a7713b6",
+            "formula_set_sha256": "1df5ea22cd17e33bd59700abff5d2a00310db026cb7be68963c620182f827314",
+            "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+            "obligations": 18,
+            "solver_sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+            "compiler_inventory_sha256": "91f49ef85b7131bd49f52b9ddaebc4361b0b8133dce2b5e9b18fa2032c7081c4",
+            "compiler_manifest_sha256": "4e547d197fff80a2e76bd41e05ca4bd06666751b7eeeb1f58cafc76446f068c0",
+            "formula_set_sha256": "1df5ea22cd17e33bd59700abff5d2a00310db026cb7be68963c620182f827314",
+            "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+            "obligations": 18,
+            "solver_sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+          },
+          "source_sha256": "a087bc4c02b448643e020084318a61e81e4193b35f0341412d3c9b4afecd2f66"
+        },
+        "protective_mbr": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6",
+            "compiler_inventory_sha256": "5ea952693945013cae4b6b9ba5c1a50faac34147fb20c862e9bcdfc74fc63d9a",
+            "compiler_manifest_sha256": "7f4192a948f5af7587a1842287cc5dbf82be63f87d0d23db2cf4618a98b9e435",
+            "formula_set_sha256": "9e9e5241382122819b646c05abf1ac9a425d3c4ae8090c1fb140feadc59d5027",
+            "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+            "obligations": 12,
+            "solver_sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "1bf4db6eaeb2cf9c488de8b1081a736b8aced7f246f324d3805ca2db5529da15",
+              "crate": "image_doctor_core",
+              "executable_sha256": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6",
+              "linker_sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41",
+              "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c",
+              "rustc_sha256": "e4a76e1c24d71332dd1a5439db8d49a962914b7f2f62849249f7c82b26d5402b",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6",
+            "compiler_inventory_sha256": "6501000cc5a80bd546a85795c705058f41ae776f938d293e4a0cb132cc942d3f",
+            "compiler_manifest_sha256": "707c1f1ef1494783a563983622d608bcf4410bd46b1ff30b9d032fc537e35af6",
+            "formula_set_sha256": "9e9e5241382122819b646c05abf1ac9a425d3c4ae8090c1fb140feadc59d5027",
+            "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+            "obligations": 12,
+            "solver_sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+          },
+          "source_sha256": "ba7475ae6908977829450a2c08299a744ddcf7d01b90a7d2d71aa3399f023079"
+        }
+      },
+      "distinct_paths": true,
+      "native_identity": {
+        "build_id": "53c413217f09d8339a0ff333a15414dea3694f11f5d927c7668e3396aacb95fc",
+        "native_sha256": {
+          "assurance-policy-core": "39b67e1bca2397ef23ffef541d24c6aef763581bc6f3470e42b492ced0dd9f52",
+          "gpt-header-core": "f2b4811a7ea96bc0499d86cb894164651765f342e3880fed0f16db564ea66bf0",
+          "gpt-partitions-core": "4d2f2ea348fbf76b6408e8eee4951b738e300bea39ed874321a718dbc8bec5e9",
+          "image-verdict-core": "09f019dae1dcfedb4834b442ac67e2ba1b3046b226593200ab3dd74ade126ad0",
+          "protective-mbr-core": "9eb12c8d69b689f2816a980cf03fbfc647c49d1d08d81f0f403c449bbaca9ad6"
+        },
+        "platform": "linux-arm64"
+      },
+      "native_obligations_per_build": 135,
+      "new_clean_builds": 2,
+      "no_z3_fallback": true,
+      "platform": "linux-arm64",
+      "proof_objects_count": 860,
+      "proof_objects_sha256": "978481a13e392c22093cba96157f0ff93fc80f39508ffb5a8d64ead92bf1eedd",
+      "rust_version": "rustc 1.97.0-nightly (82bee9650 2026-05-09)",
+      "source_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606",
+      "vendor_inventory_sha256": "5276b89c47048c8edd55fb2877d544ad02cf998bad38ec253ba9105cc13deb99"
+    },
+    "linux-x86_64": {
+      "compiler_sha256": "cbe680faebd4f5171f61df22bf126f25c98b322249b8651ad070ab69bb47a4ff",
+      "components": {
+        "assurance_policy": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+            "compiler_inventory_sha256": "a0c57213537800649b6f45e465e12770490acceff6ce526af647d01669fd0dc1",
+            "compiler_manifest_sha256": "ed158b86b90dddb356753422c1b64c2208c878534d1c0762145fb6623fe8e95d",
+            "formula_set_sha256": "a2b97175d78bed41ea70f4f079ed6259781d011d5c29fb76b7962de8fa70b106",
+            "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+            "obligations": 22,
+            "solver_sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+            "compiler_inventory_sha256": "81207d577867a3d7fbed0088a71a32eaa2b9311f11d6c6642da0959dc03a7f88",
+            "compiler_manifest_sha256": "fd066b468d1166bf6d18f2585e489016f777c5399c5b6f702869ef4c25828d4e",
+            "formula_set_sha256": "a2b97175d78bed41ea70f4f079ed6259781d011d5c29fb76b7962de8fa70b106",
+            "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+            "obligations": 22,
+            "solver_sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+          },
+          "source_sha256": "000d9cf1b14a24c6e6d2596f24be41904af1100ab35b552d18a9ede071c8ac7d"
+        },
+        "gpt_header": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+            "compiler_inventory_sha256": "b49a646904162320740d21f52592d10c6d9ea7533c7f75a59a717851868056ad",
+            "compiler_manifest_sha256": "d86aaaf84e398ad324c5af5bc1f374b3f59fe11b29751c61ddd563f255ab3333",
+            "formula_set_sha256": "42ebab06927149311451b6e4f60c29cbb446884fb0559f9d4b07cc96861dbff1",
+            "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+            "obligations": 71,
+            "solver_sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+            "compiler_inventory_sha256": "ebca4bc59da937b927d5a4014d07a3f9fbfea811162335cc64bebf3ffd3ca283",
+            "compiler_manifest_sha256": "cc2b2f21dafd715f8073e36b52d86767890c2df7cafc8d17bb22a9f3ad94886a",
+            "formula_set_sha256": "42ebab06927149311451b6e4f60c29cbb446884fb0559f9d4b07cc96861dbff1",
+            "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+            "obligations": 71,
+            "solver_sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+          },
+          "source_sha256": "40d4ed9d479b434d2bc19fb183e52fa591caae4a923cbdfdc435d58db7dfb593"
+        },
+        "gpt_partitions": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+            "compiler_inventory_sha256": "3c6255a07b606ae790b7e5d4a4479a421608edfe80456cb29fa6e6ab4de3dfbd",
+            "compiler_manifest_sha256": "96cd9203cea0213ca9a3bf7eb0e0559256883108d5bba5c23b1ff5638a0d54c7",
+            "formula_set_sha256": "fc161db86181c2c6ff52161997ce88dcd6a848ae475f9ab55c29c1499d272629",
+            "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+            "obligations": 12,
+            "solver_sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+            "compiler_inventory_sha256": "b808e03e7efc07451ebbb58e191e2f47a6ee12256623d95b5be593f48d7bd3b2",
+            "compiler_manifest_sha256": "27bc6aeed2af044b0acc20cc11ad8cbb1249f821125331fab292d10b78dc1e2c",
+            "formula_set_sha256": "fc161db86181c2c6ff52161997ce88dcd6a848ae475f9ab55c29c1499d272629",
+            "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+            "obligations": 12,
+            "solver_sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+          },
+          "source_sha256": "a4bfac1e0ecf46e611317b9ac94a4d2dfc675c790c9c4a3378d5e5155cf3939c"
+        },
+        "image_verdict": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+            "compiler_inventory_sha256": "376da814af128c86095cbc6ab46d5e0c4abc3b38d517495c36c55f23d1203ea4",
+            "compiler_manifest_sha256": "9ce3b055e9a5904ee52a11509687c88620963962907192aef49fc44198aa6b57",
+            "formula_set_sha256": "1df5ea22cd17e33bd59700abff5d2a00310db026cb7be68963c620182f827314",
+            "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+            "obligations": 18,
+            "solver_sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+            "compiler_inventory_sha256": "120dd00d804006da8a5f12233d6c0fb51178d565e94b39541e2f2b29cd1efbfe",
+            "compiler_manifest_sha256": "52fc35c9248369d5c54268ba5e8363083635b3458d403470c022307db02989b0",
+            "formula_set_sha256": "1df5ea22cd17e33bd59700abff5d2a00310db026cb7be68963c620182f827314",
+            "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+            "obligations": 18,
+            "solver_sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+          },
+          "source_sha256": "a087bc4c02b448643e020084318a61e81e4193b35f0341412d3c9b4afecd2f66"
+        },
+        "protective_mbr": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04",
+            "compiler_inventory_sha256": "c6674ad52914d6d514cd7e2fb9fca2ca7a3f1a0432e780a1e2e02622229dba73",
+            "compiler_manifest_sha256": "f671b7903a47ea6aa6fa691133abc59226a28cfa3bbddd975c8be33503fb62dc",
+            "formula_set_sha256": "9e9e5241382122819b646c05abf1ac9a425d3c4ae8090c1fb140feadc59d5027",
+            "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+            "obligations": 12,
+            "solver_sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "235ccfa655b81ce201d76fa4fc2dbf4f73dca5ebcdb8595b4647239e05716b04",
+              "crate": "image_doctor_core",
+              "executable_sha256": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04",
+              "linker_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+              "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+              "rustc_sha256": "de2d9f4ccd2532ba898c0e154d52e4018622e046a34752a7a04db4788833d2eb",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04",
+            "compiler_inventory_sha256": "d37fb5482ac0497ee125f10aa9115c3c9d41f8357d766ab097030eafc36ac9ba",
+            "compiler_manifest_sha256": "5f4062845c8fde2a481ff13e315f6bd1ef4d108639e77e89f3019895db49075a",
+            "formula_set_sha256": "9e9e5241382122819b646c05abf1ac9a425d3c4ae8090c1fb140feadc59d5027",
+            "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+            "obligations": 12,
+            "solver_sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+          },
+          "source_sha256": "ba7475ae6908977829450a2c08299a744ddcf7d01b90a7d2d71aa3399f023079"
+        }
+      },
+      "distinct_paths": true,
+      "native_identity": {
+        "build_id": "a4026ec588c3b1ef144d65d960394f218667670eb737333efdf9736341164da0",
+        "native_sha256": {
+          "assurance-policy-core": "8e2d436fb27462b16cdf241b014b17edeccb8aa9d3861c121ddf2a0e6e7d09a6",
+          "gpt-header-core": "ed5b30e53497d464243df6ad53c15171042d2f192e061c2ec9789a89868fe035",
+          "gpt-partitions-core": "2765c77e033fb0ca4a2697c427896a4fd284ec754ffddf0e79dc8beda64be7d6",
+          "image-verdict-core": "2c3e55e4ca839127377da09b318c416d6af38acc863001a9f48afb3877919a7c",
+          "protective-mbr-core": "aaf8b3e008b3dd9c6a117162e28c6cf5eb310e5afc55cb88057817f178374a04"
+        },
+        "platform": "linux-x86_64"
+      },
+      "native_obligations_per_build": 135,
+      "new_clean_builds": 2,
+      "no_z3_fallback": true,
+      "platform": "linux-x86_64",
+      "proof_objects_count": 860,
+      "proof_objects_sha256": "f88ec8fde99a25ed58f9e604c4bfe41942d4cd510bd7307d67ca3815955cac51",
+      "rust_version": "rustc 1.97.0-nightly (82bee9650 2026-05-09)",
+      "source_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606",
+      "vendor_inventory_sha256": "5276b89c47048c8edd55fb2877d544ad02cf998bad38ec253ba9105cc13deb99"
+    },
+    "macos-arm64": {
+      "compiler_sha256": "97cb47782d03e7e1987d39c604a459c993701f3bf4f649370f1f8af8846e67f7",
+      "components": {
+        "assurance_policy": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "43de9787d839c8b10fd4f9aa7d35310de576ad9050f0fd8ffdba8bc27722d75c",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "43de9787d839c8b10fd4f9aa7d35310de576ad9050f0fd8ffdba8bc27722d75c",
+            "compiler_inventory_sha256": "4011cd00b63f48f82990399da91e2b76b33704b1091f11805b1e97716959960a",
+            "compiler_manifest_sha256": "9b272355dfa4e8e475c78642eb99b774b59216330dbe7d76c1a1a5378a377498",
+            "formula_set_sha256": "a2b97175d78bed41ea70f4f079ed6259781d011d5c29fb76b7962de8fa70b106",
+            "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+            "obligations": 22,
+            "solver_sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "43de9787d839c8b10fd4f9aa7d35310de576ad9050f0fd8ffdba8bc27722d75c",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "43de9787d839c8b10fd4f9aa7d35310de576ad9050f0fd8ffdba8bc27722d75c",
+            "compiler_inventory_sha256": "067cc181ffa81ca305e35478122fc95cef3e95a535a877f7fa87345e5c7dd4e0",
+            "compiler_manifest_sha256": "c1d215f2bea8e96e2b2d93a25c66af2d11900ecb3747af4d1e488926ad49b55f",
+            "formula_set_sha256": "a2b97175d78bed41ea70f4f079ed6259781d011d5c29fb76b7962de8fa70b106",
+            "lowered_rust_sha256": "6caa95d305bbfea698e8a796fe6c4a494c0a3d1ae9a6787bfa687d2c1f657eec",
+            "obligations": 22,
+            "solver_sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+          },
+          "source_sha256": "000d9cf1b14a24c6e6d2596f24be41904af1100ab35b552d18a9ede071c8ac7d"
+        },
+        "gpt_header": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "d9c8d6c1c1bd714496f9c046d69936e3334d0a7c987255981d78d6d900a0822d",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "d9c8d6c1c1bd714496f9c046d69936e3334d0a7c987255981d78d6d900a0822d",
+            "compiler_inventory_sha256": "821f2f0064c8da203bacb6b42e09dd3e4415913c9425046440ff8e89204673f3",
+            "compiler_manifest_sha256": "63e8a0f6d307ce99359b1d12d7323fcab9c7d3bda8e636a9ab53abab1274c39e",
+            "formula_set_sha256": "42ebab06927149311451b6e4f60c29cbb446884fb0559f9d4b07cc96861dbff1",
+            "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+            "obligations": 71,
+            "solver_sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "d9c8d6c1c1bd714496f9c046d69936e3334d0a7c987255981d78d6d900a0822d",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "d9c8d6c1c1bd714496f9c046d69936e3334d0a7c987255981d78d6d900a0822d",
+            "compiler_inventory_sha256": "3b77a9899003dd6e3e32576e0706f378a1c806bf3c57474c565039f11a503fc6",
+            "compiler_manifest_sha256": "14f60da22dcb6fbe1ac7abcbcf1970b3e2891f70146c58bac70357baccb0fc80",
+            "formula_set_sha256": "42ebab06927149311451b6e4f60c29cbb446884fb0559f9d4b07cc96861dbff1",
+            "lowered_rust_sha256": "80ceaa0a8b7971345c4957311dec61198d3d3bffa98d8618f7262bd9027d1c50",
+            "obligations": 71,
+            "solver_sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+          },
+          "source_sha256": "40d4ed9d479b434d2bc19fb183e52fa591caae4a923cbdfdc435d58db7dfb593"
+        },
+        "gpt_partitions": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "36369c08d20bf2fbbff563d25815321a04c3090975c0fd34fd33921582fa630d",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "36369c08d20bf2fbbff563d25815321a04c3090975c0fd34fd33921582fa630d",
+            "compiler_inventory_sha256": "014e735ad3034dfceafcef5c088eac3e2b4d552d0bb6661895612199aa4d607b",
+            "compiler_manifest_sha256": "083caa676149b15fc151778aec1da0fce084cc0850942cb8aee15d152a46bd59",
+            "formula_set_sha256": "fc161db86181c2c6ff52161997ce88dcd6a848ae475f9ab55c29c1499d272629",
+            "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+            "obligations": 12,
+            "solver_sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "36369c08d20bf2fbbff563d25815321a04c3090975c0fd34fd33921582fa630d",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "36369c08d20bf2fbbff563d25815321a04c3090975c0fd34fd33921582fa630d",
+            "compiler_inventory_sha256": "0669177ce2133127b72b087311623489044d3b3793e0dc4467b09af786850c20",
+            "compiler_manifest_sha256": "5611798051c06ccc45bf852ff0a475ce3c674171ac0aaf0b1fd15b842a8adbeb",
+            "formula_set_sha256": "fc161db86181c2c6ff52161997ce88dcd6a848ae475f9ab55c29c1499d272629",
+            "lowered_rust_sha256": "a4db6fac6c0ba730587815668b1a7288843c40775dceaa8adafecc2f328ea721",
+            "obligations": 12,
+            "solver_sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+          },
+          "source_sha256": "a4bfac1e0ecf46e611317b9ac94a4d2dfc675c790c9c4a3378d5e5155cf3939c"
+        },
+        "image_verdict": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "fd720d5c9eb7fae938e1825a20f00ae2da33b6c0c22dd5f65f73be28c005a704",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "fd720d5c9eb7fae938e1825a20f00ae2da33b6c0c22dd5f65f73be28c005a704",
+            "compiler_inventory_sha256": "5da2f91f9a863f811b9253feedeb54e4fe4ac0352cb1b7e4865e9287c89d191a",
+            "compiler_manifest_sha256": "e5b46b243d1e7eeaa851442668c514051d539d65cf04da571f0599d0342700cb",
+            "formula_set_sha256": "1df5ea22cd17e33bd59700abff5d2a00310db026cb7be68963c620182f827314",
+            "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+            "obligations": 18,
+            "solver_sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "fd720d5c9eb7fae938e1825a20f00ae2da33b6c0c22dd5f65f73be28c005a704",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "fd720d5c9eb7fae938e1825a20f00ae2da33b6c0c22dd5f65f73be28c005a704",
+            "compiler_inventory_sha256": "09b8d6ae37e0af5978dba8c48555f0d04871201a312b44452bb510cf2b440c5b",
+            "compiler_manifest_sha256": "beef6647464c13100e39374e93e77489c80cf3abb170623e3af7ae99b823006c",
+            "formula_set_sha256": "1df5ea22cd17e33bd59700abff5d2a00310db026cb7be68963c620182f827314",
+            "lowered_rust_sha256": "b42bc90d633085202669ed7bcfd96cf560f6378933759d34d68f8bc97e958440",
+            "obligations": 18,
+            "solver_sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+          },
+          "source_sha256": "a087bc4c02b448643e020084318a61e81e4193b35f0341412d3c9b4afecd2f66"
+        },
+        "protective_mbr": {
+          "first": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "f2d2d23ba22432fad2f242eda9f356c3c1ce1c1d2ebbb89ac682ae8230130ba8",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "f2d2d23ba22432fad2f242eda9f356c3c1ce1c1d2ebbb89ac682ae8230130ba8",
+            "compiler_inventory_sha256": "e4da63b63940bc89031dc98b5ad11ddf0a96a337930d19f409109dc4a1ee8489",
+            "compiler_manifest_sha256": "7b5fb2f128429f0eb212338f444017cac6b4ca627f512e2acb4daf3fcf646300",
+            "formula_set_sha256": "9e9e5241382122819b646c05abf1ac9a425d3c4ae8090c1fb140feadc59d5027",
+            "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+            "obligations": 12,
+            "solver_sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+          },
+          "second": {
+            "adapter": {
+              "adapter_sha256": "3caf1dd330b2cf145c3108ba5649bdfd5695f9536743e2a50f54434269ac4295",
+              "cargo_lock_sha256": "6f1dac51141d5fe598822e371afc275157d3ff83ae51d2b1a2baf041be683863",
+              "cargo_sha256": "432da83b271c72c79fcb29a09d71a29f1fc6e7ccb09253545b7b0e1175908808",
+              "crate": "image_doctor_core",
+              "executable_sha256": "f2d2d23ba22432fad2f242eda9f356c3c1ce1c1d2ebbb89ac682ae8230130ba8",
+              "linker_sha256": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+              "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+              "macos_deployment_target": "11.0",
+              "macos_sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+              "manifest_sha256": "6c4250badac9c1f143b73f732041f4456639c3894e1c90d2b03aa4fec1baae42",
+              "python_sha256": "bdea59019a38eb6600cc9e71e984a97fedadc406448431281e7657030f54987e",
+              "rustc_sha256": "e0dcbc50f9763a8e66cc16316bf6d70193897fa7059573f6fbedc5d4fad47359",
+              "schema": 1,
+              "upstream_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606"
+            },
+            "artifact_sha256": "f2d2d23ba22432fad2f242eda9f356c3c1ce1c1d2ebbb89ac682ae8230130ba8",
+            "compiler_inventory_sha256": "bcf6e68a7a58ad2f14419149d5debb02a53519d514efdd505b85210c93f134e0",
+            "compiler_manifest_sha256": "5c4667efb4fe6f4d71d5e6bf38dd9849984b92a672587d1e759ad946a5845bf3",
+            "formula_set_sha256": "9e9e5241382122819b646c05abf1ac9a425d3c4ae8090c1fb140feadc59d5027",
+            "lowered_rust_sha256": "69bcfc4c2b4126efdeec6072ad74d1fa6d733b3c9e8c8cca24b8380258bf1afd",
+            "obligations": 12,
+            "solver_sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+          },
+          "source_sha256": "ba7475ae6908977829450a2c08299a744ddcf7d01b90a7d2d71aa3399f023079"
+        }
+      },
+      "distinct_paths": true,
+      "native_identity": {
+        "build_id": "08ed0f2c3404dfbcead4c3a66c0d896f1c6099626a938b711acea962fb777b47",
+        "native_sha256": {
+          "assurance-policy-core": "43de9787d839c8b10fd4f9aa7d35310de576ad9050f0fd8ffdba8bc27722d75c",
+          "gpt-header-core": "d9c8d6c1c1bd714496f9c046d69936e3334d0a7c987255981d78d6d900a0822d",
+          "gpt-partitions-core": "36369c08d20bf2fbbff563d25815321a04c3090975c0fd34fd33921582fa630d",
+          "image-verdict-core": "fd720d5c9eb7fae938e1825a20f00ae2da33b6c0c22dd5f65f73be28c005a704",
+          "protective-mbr-core": "f2d2d23ba22432fad2f242eda9f356c3c1ce1c1d2ebbb89ac682ae8230130ba8"
+        },
+        "platform": "macos-arm64"
+      },
+      "native_obligations_per_build": 135,
+      "new_clean_builds": 2,
+      "no_z3_fallback": true,
+      "platform": "macos-arm64",
+      "proof_objects_count": 860,
+      "proof_objects_sha256": "507cbc9eb0c60d3b00a62b550fe8e86c72c40e54b2ce53aeabb9b38ea3d17469",
+      "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "source_commit": "b5c241250317fa7ecb1c30a2c004bff3a3ef9606",
+      "vendor_inventory_sha256": "5276b89c47048c8edd55fb2877d544ad02cf998bad38ec253ba9105cc13deb99"
+    }
+  }
+}
