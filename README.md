@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.3 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.4 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -315,3 +315,32 @@ separate. The current release records an explicit smoke profile rather than
 marking complete recovery as proven.
 
 Public Debian 13 x86-64 evidence: the normal BIOS/GRUB trial and fresh Python test passed; an independent offline check found both requested filesystems clean before and after that separate disposable trial. The second normal-boot run verified two selected guest file digests, including the Python interpreter, then exited zero. The original public source hash matched in both trials. See `evidence/normal-boot-smoke.json`.
+
+## Opt-in UEFI recovery with pinned OVMF flash
+
+The Linux x86-64 `linux-uefi-recovery-smoke` profile boots a trusted, pinned
+raw cloud-init guest through QEMU's Q35 machine and its normal UEFI boot
+path, not a supplied kernel/initrd. It stages the exact 4 MiB split OVMF
+code (3,653,632 bytes) and variable-store template (540,672 bytes) using
+explicit SHA-256 pins. The code copy is read-only; only the disposable
+variable-store copy can be changed. The original disk and both original
+firmware inputs are fingerprinted again after execution. The guest must
+report a fresh ordered UEFI observation from `/sys/firmware/efi`, a Python
+SHA-256 known-answer test, and exact selected guest-file matches against
+the caller's manifest. A BIOS fallback does not qualify.
+
+Run `python3 doctor.py linux-uefi-recovery-smoke --help` for exact required
+paths, digests and bounded scratch/timeout parameters. It uses the same
+trusted guest-manifest limits as normal BIOS recovery. No networking,
+host sharing, arbitrary guest commands, repair, persistent guest state
+or personal firmware credentials are required. The caller must explicitly
+trust the guest and matching OVMF/QEMU environment; the binary pins do not
+authenticate all dynamic libraries or ancillary firmware files.
+
+UEFI boot of a selected public image is not proof of Secure Boot,
+arbitrary firmware/NVRAM portability, generic saved-state recovery, or
+whole-application recoverability. These remain untested; full recovery
+is not promoted by a smoke pass. The existing BIOS and direct-kernel
+profiles remain separate and unchanged.
+
+The public Debian 13 UEFI trial passed the fresh guest UEFI response, Python known-answer and both selected guest file checks; both pinned firmware originals and the source disk were unchanged, and the guest exited zero. Independent read-only inspection identified BOOTX64.EFI and GRUBX64.EFI. A wrong firmware-variable digest was refused before guest launch. See `evidence/uefi-boot-smoke.json`.

@@ -1,11 +1,11 @@
 {
   "files": [
     {
-      "bytes": 3747,
+      "bytes": 4132,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "CHANGELOG.md",
-      "sha256": "6dc9c08a8bfd2594c8b29a65ce1dfab64015b1be542772611b86e09749149b0d"
+      "sha256": "2cb837809b2159610c01c4ca4c1b4e12429b09390cff07d343c53abed469085e"
     },
     {
       "bytes": 537,
@@ -22,11 +22,11 @@
       "sha256": "080285dc8fc1106a7d9b32e773fa26ebbff7e4f18fbf1759283fc41cb9678494"
     },
     {
-      "bytes": 23095,
+      "bytes": 25079,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "README.md",
-      "sha256": "de96e40fa7d299481745227bd6e543c6f4290cc90149ae2228920f87f78ff5a6"
+      "sha256": "b76665844e5ce4906d66c111d891ecfffae2a0c54702a4317dbf41dc1617a732"
     },
     {
       "bytes": 896,
@@ -78,11 +78,11 @@
       "sha256": "e0f1405ef21b7d5482b7415a81f97d860cd4559871a8b86966cf7df69011134f"
     },
     {
-      "bytes": 4378,
+      "bytes": 4556,
       "mode": 493,
       "origin": "reviewed_source_or_docs",
       "path": "build-native-only.sh",
-      "sha256": "469ea0f42d4a486635eace9812b2aadd6984667b856dbfd90a70950293a923e6"
+      "sha256": "7431756dc3f388058b2e6b34db33148d3c9cce1e0f953405386ee123088008d6"
     },
     {
       "bytes": 11882,
@@ -99,11 +99,11 @@
       "sha256": "92d59fea33b79eb6cd341fb30d8246f6fa34c32b738373f8e65b532a14e42329"
     },
     {
-      "bytes": 24354,
+      "bytes": 24483,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "doctor.py",
-      "sha256": "7f2d39f274649f4320cef7733fdd689ae2ed84071899f400ac7df16d2707d62b"
+      "sha256": "04db7d64249a18cf805d3e9a35de4681b7b2a0d83be9d2a7de7429dbb2739c29"
     },
     {
       "bytes": 274,
@@ -295,11 +295,18 @@
       "sha256": "97f7669891cf1cd3bb306713e0c07521e3eb15957bb8660343534aa72c8c4c8f"
     },
     {
-      "bytes": 8457,
+      "bytes": 9132,
       "mode": 420,
       "origin": "qualification_evidence",
       "path": "evidence/regression.txt",
-      "sha256": "b269110e5a0f87d962862d4e4b5457207e2b7ee9176ad0c460848904ba755fcc"
+      "sha256": "3970cd3129416bd56e68f96a313b640138f48b7a759c7438ed56ad2b7e2399fe"
+    },
+    {
+      "bytes": 2095,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/uefi-boot-smoke.json",
+      "sha256": "0b4383d5a934935d8353fc536c7d2148c40c4bf6059bcf1b01c21616dab5f32d"
     },
     {
       "bytes": 4305,
@@ -362,7 +369,7 @@
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "install.py",
-      "sha256": "0a1a4e329d38102996401c947cfda2ab72d8633f8f96152f548757711af3ebb6"
+      "sha256": "e711ff352f2237576e14acdbc8ae44c8e82d9a379765647523c8dbad0005e20b"
     },
     {
       "bytes": 8884,
@@ -463,11 +470,11 @@
       "sha256": "21c84bb7270005586aee0ca83ffea2506343f7464a5d93708fd5bf216e211124"
     },
     {
-      "bytes": 10806,
+      "bytes": 11957,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "release_spec.py",
-      "sha256": "b916bf8989a7e1fcb018c9b55e61354478b1db6c5ea9a496fa59b8a8b1fba4c6"
+      "sha256": "8ff0bed3a2844d9eea74cb11995f4506abad2fec4bc6f0b25758c90213ae09ae"
     },
     {
       "bytes": 2495,
@@ -526,11 +533,25 @@
       "sha256": "58537bf3279b4c0a725cd4e713fa8e7d57ab35cbed993a341dd6a0a0a9675fec"
     },
     {
+      "bytes": 1360,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "test_uefi_recovery.py",
+      "sha256": "19f33cba50e4cafcdab51533badf0234fab2a974765c83c27e26509eb71b7a01"
+    },
+    {
       "bytes": 2488,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "test_utm_boot.py",
       "sha256": "d70866c26640e1f835986706446cfaace5e4759d46f26c1e8d8eef4ac41f257f"
+    },
+    {
+      "bytes": 7914,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "uefi_recovery.py",
+      "sha256": "8620c81ebf59cfd6c9f4241779f54e28a4012222a769a41a96cf9ed7fbbe5452"
     },
     {
       "bytes": 8411,

@@ -1,0 +1,53 @@
+{
+  "arbitrary_application_recovery": "not_tested",
+  "console_sha256": "de9498900b91cd4d6da4d9fd04c28c410648715a48146961c02971c6313633d8",
+  "filesystem_health": "not_tested",
+  "firmware_inputs_unchanged": "passed",
+  "firmware_origin": "signed Debian OVMF package, 4 MiB split non-Secure-Boot code and variable template",
+  "full_recovery_policy": "incomplete",
+  "guest_boot": "passed",
+  "guest_exit_code": 0,
+  "guest_firmware": "passed",
+  "guest_manifest": {
+    "files": [
+      {
+        "bytes": 286,
+        "path": "/usr/lib/os-release",
+        "sha256": "dc9c3051d3ba0ff2fd430e1698fa4e223e4a20625fbc200975cb5c3ed56dff79"
+      },
+      {
+        "bytes": 6832784,
+        "path": "/usr/bin/python3.13",
+        "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    ],
+    "schema": 1
+  },
+  "guest_manifest_sha256": "28519d37f082eb12ff73b4f9a8da2d80df5e25b8a149d315e62cc9dc724c1d10",
+  "independent_efi_loader_fingerprints": {
+    "BOOTX64.EFI": {
+      "bytes": 1036152,
+      "sha256": "e103c5d02657879f141b086ed703584d28bb9e2721b423333be085ee1b4d397b"
+    },
+    "GRUBX64.EFI": {
+      "bytes": 2684352,
+      "sha256": "970bccf30d50a10b6f8559474a8de0f61218431c0f969a22231f8c8542573565"
+    }
+  },
+  "native_policy_sha256": "f604cd1e4a214e087a9c6a461c45a64e58644e5788f1ac69c769532a4b1325f0",
+  "network": "disabled",
+  "original_unchanged": "passed",
+  "ovmf_code_sha256": "624e06de18b4fa535e90db7160d00d3d07d206422b89999bf1e27d920264e4e0",
+  "ovmf_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "python_known_answer": "passed",
+  "qemu_version": "10.0.13",
+  "runner_sha256": "8620c81ebf59cfd6c9f4241779f54e28a4012222a769a41a96cf9ed7fbbe5452",
+  "scope": "linux_x86_64_uefi_smoke",
+  "secure_boot": "not_tested",
+  "selected_guest_file_count": 2,
+  "selected_guest_files": "passed",
+  "source_sha256": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db",
+  "tested_platform": "Debian 13 x86-64",
+  "uefi_boot_smoke_policy": "passed",
+  "wrong_firmware_digest_refused_before_guest": true
+}

@@ -175,3 +175,15 @@ PASS normal recovery guest verifier reads exact bytes
 PASS normal recovery guest verifier detects same-size corruption
 PASS normal recovery guest verifier refuses symlinks
 PASS normal recovery generated guest verifier parses
+PASS UEFI fresh firmware attestation
+PASS UEFI rejects BIOS fallback
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI refuses stale duplicate incomplete or unordered response
+PASS UEFI fixed paired flash geometry
+PASS UEFI guest observes firmware instead of assuming it
+PASS UEFI generated guest verifier parses

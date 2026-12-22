@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.4-preview — UEFI recovery
+
+- Pinned disposable split OVMF code and variable-store inputs; Q35 normal firmware boot without a direct kernel.
+- Fresh guest firmware observation rejects BIOS fallback and combines selected-file/Python evidence using the native assurance policy.
+- Explicit UEFI scope; Secure Boot, arbitrary saved-state and complete recovery remain unverified.
+
+
 ## 0.3.3-preview — normal BIOS recovery and selected file evidence
 
 - Explicit trusted pinned raw Linux normal BIOS/bootloader recovery command, disposable copy with network disabled.
