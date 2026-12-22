@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.2.1 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.0 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -164,3 +164,47 @@ must stay bound to the same stable source and destination.
 ## Licensing and contribution
 
 Application source: [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) and [security boundary](SECURITY.md). Contributions should preserve read-only source access, bounded resources, explicit checked/blocked/failed states, and regression evidence. Never promote a component proof into a claim of whole-application correctness.
+
+
+## Whole-VM transfer evidence (preview)
+
+With the VM shut down, declare its root disks and any required configuration,
+firmware or other files. Create the manifest **outside** the selected bundle.
+Retain the SHA-256 of that manifest through a separate trusted channel.
+
+```sh
+python3 doctor.py bundle-manifest /path/source-vm --disk qcow2 Data/overlay.qcow2 \
+  --require config.plist --require Data/efi_vars.fd > /path/source-manifest.json
+# Linux: sha256sum /path/source-manifest.json
+# macOS: shasum -a 256 /path/source-manifest.json
+python3 doctor.py bundle-verify /path/copied-vm \
+  --manifest /path/source-manifest.json --expected-manifest-sha256 YOUR_64_HEX_DIGEST
+python3 doctor.py utm-preflight /path/example.utm
+```
+
+The manifest records every regular file (including configuration and firmware)
+and directory, exact byte counts, SHA-256 values, and declared raw/QCOW2 disk
+dependency closure. Multiple `--disk FORMAT RELATIVE_PATH` and `--require PATH`
+options are supported. Relative backing references must stay within the bundle;
+absolute, remote, parent traversal, symlinks, special files, cycles, unknown
+backing formats, encrypted or external-data QCOW2 features are refused. The
+bounded header parser is **not** a QCOW2 refcount or mapping validator. Raw is an
+explicit declaration, not a proof of a bootable disk. A manifest may omit a
+dependency that is not declared or otherwise recognized; it cannot prove that
+an arbitrary source configuration is complete. UTM v4 preflight reads
+configured internal drive names and identifies missing files, unresolved
+removable drives and recognized QCOW2 chains; it does not resolve host bookmarks,
+interpret firmware/snapshot semantics, validate ASIF or infer raw encoding.
+Source paths and file hashes are local evidence; do not publish private manifests.
+
+The native Anubis assurance kernel decides the result from the adapter's
+observations. A bundle pass proves matching observed inventory and declared
+dependency closure under the supported profile only. Filesystem health, guest
+boot and application recovery require separate checks and remain untested.
+No files are modified, mounted, launched or repaired. A running VM or
+concurrent writer is unsupported; use a stable offline copy or snapshot.
+Resource caps: 4,096 inventory entries, 24 path components, 64 root disks,
+64 backing layers, 16 TiB cumulative logical bytes and 8 MiB streaming buffer.
+These are enforced policy ceilings, not tested maximum-scale claims.
+See [QEMU QCOW2 format](https://www.qemu.org/docs/master/interop/qcow2.html)
+and [UTM configuration architecture](https://github.com/utmapp/UTM/blob/main/Documentation/Architecture.md).

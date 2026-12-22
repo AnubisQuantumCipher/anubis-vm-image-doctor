@@ -93,3 +93,23 @@ PASS bounded QCOW2 header observations, missing/unknown fields, dependencies and
 PASS multi-volume budget, failure precedence and bounded count
 PASS explicit larger scratch budget and rejected unbounded requests
 PASS scratch reserve and copy deadline prevent reads
+PASS bundle declared dependency closure
+PASS bundle empty directory inventory
+PASS bundle pinned copy passed but recovery incomplete
+PASS bundle changed firmware rejected
+PASS bundle missing firmware refused
+PASS bundle extra member rejected
+PASS bundle wrong manifest pin refused
+PASS bundle missing backing refused
+PASS bundle symlink refused
+PASS bundle escaped or remote backing refused ../disk.raw
+PASS bundle escaped or remote backing refused /disk.raw
+PASS bundle escaped or remote backing refused https
+PASS bundle backing cycle refused
+PASS bundle backing format mismatch refused
+PASS bundle external data feature refused
+PASS bundle original unchanged
+PASS UTM drive presence separated from recovery
+PASS UTM removable drive blocked
+PASS UTM missing configured drive rejected
+PASS UTM unsafe configured path refused

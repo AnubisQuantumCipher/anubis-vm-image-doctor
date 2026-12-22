@@ -429,4 +429,10 @@ def main():
     return {"FILESYSTEM PASS":0, "STRUCTURAL PASS":0, "NEEDS REVIEW":2, "REJECT":3}[verdict]
 
 if __name__ == "__main__":
+    if sys.argv[1:2] in (["bundle-manifest"], ["bundle-verify"]):
+        from bundle import cli
+        sys.exit(cli(sys.argv[1:]))
+    if sys.argv[1:2] == ["utm-preflight"]:
+        from utm_preflight import cli
+        sys.exit(cli(sys.argv[1:]))
     sys.exit(main())

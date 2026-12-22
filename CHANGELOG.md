@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0-preview — bundle transfer evidence
+
+- Added canonical digest-pinned whole-bundle inventories and explicit raw/QCOW2 backing dependencies.
+- Fail closed on unsafe paths, missing or changed members, cycles and unsupported dependencies.
+- Added UTM v4 configured-drive preflight with unresolved external drives distinguished from missing files.
+- Reused the native Anubis assurance kernel; recovery remains incomplete until separate evidence exists.
+- Added portable regression cases and a real public Ubuntu/QEMU chain check.
+
+
 ## 0.2.1-preview — real-image hardening
 
 - Explicit larger ext scratch budgets, selectable scratch directory and finite copy/check deadline; free-space reserve remains enforced.

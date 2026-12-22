@@ -11,9 +11,9 @@ MANDATORY = EXECUTABLE | {
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "CHANGELOG.md", "doctor.py", "native_runtime.py", "fat_health.py", "ext_health.py",
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
-    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
+    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
-    "evidence/regression.txt", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
+    "evidence/regression.txt", "evidence/bundle-validation.json", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
 } | {f"{part}.anb" for part in COMPONENTS} | {
     f"evidence/{part}-{suffix}" for part in COMPONENTS
     for suffix in ("solver.json", "environment.json", "build.txt")
@@ -91,6 +91,9 @@ def validate_release(root, rows):
     expanded=real["expanded_budget_receipts"]
     if set(expanded)!={"debian","ubuntu-converted"} or any(row["verdict"]!="STRUCTURAL PASS" or row["checks"]["ext_check"]!="checked_clean" for row in expanded.values()):
         raise ValueError("expanded budget real-image test did not pass")
+    bundle = json.loads((root/"evidence/bundle-validation.json").read_text())
+    if bundle.get("source_unchanged") is not True or bundle.get("qemu_check_exit") != 0 or bundle.get("missing_backing_refused") is not True or bundle.get("verified_copy",{}).get("bundle_policy") != "passed" or bundle.get("verified_copy",{}).get("full_recovery_policy") != "incomplete":
+        raise ValueError("missing or inconsistent public bundle evidence")
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -98,5 +101,7 @@ def validate_release(root, rows):
             or "PASS bounded QCOW2 header observations" not in regression
             or "PASS multi-volume budget" not in regression
             or "PASS explicit larger scratch budget" not in regression
-            or "PASS scratch reserve and copy deadline" not in regression):
+            or "PASS scratch reserve and copy deadline" not in regression
+            or "PASS bundle pinned copy passed but recovery incomplete" not in regression
+            or "PASS UTM missing configured drive rejected" not in regression):
         raise ValueError("assurance regression evidence missing")

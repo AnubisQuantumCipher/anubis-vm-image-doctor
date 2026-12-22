@@ -1,0 +1,20 @@
+{
+  "base_public_sha256": "ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2",
+  "missing_backing_refused": true,
+  "qemu_check_exit": 0,
+  "scope": "public Ubuntu cloud image, QEMU-created disposable backing overlay, synthetic configuration marker",
+  "source_unchanged": true,
+  "tested_platform": "Debian x86-64",
+  "verified_copy": {
+    "application_recovery": "not_tested",
+    "bundle_policy": "passed",
+    "declared_dependency_closure": "passed",
+    "filesystem_health": "not_tested",
+    "full_recovery_policy": "incomplete",
+    "guest_boot": "not_tested",
+    "hypervisor_configuration": "not_tested",
+    "manifest_identity": "matched",
+    "manifest_sha256": "2fa19ddf0a5855d1ccec841f24855d8aa25c94a82fb3882d044a08faac0ee84a",
+    "members": 3
+  }
+}
