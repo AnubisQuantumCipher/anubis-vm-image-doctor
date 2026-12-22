@@ -1,0 +1,159 @@
+# Anubis VM Image Doctor
+
+**Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
+
+Experimental **0.1.0 Platform Preview** | Apple silicon macOS (ARM64) | MIT application source
+
+Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
+
+## Capabilities
+
+| Feature | Status |
+|---|---|
+| Raw disk / GPT / protective MBR geometry | Implemented |
+| Primary and backup independent GPT arrays, CRCs, partition ranges and distinct EFI/ext markers | Implemented |
+| SHA-256 and byte-for-byte copy comparison (including first different byte) | Implemented |
+| FAT and ext-family recognition; optional independent health checks | Limited to documented scratch budgets |
+| QCOW2 | Container recognition only |
+| Isolated ARM64 PureDarwin boot challenge | Tested against pinned reference image |
+| Full recovery, application contents, arbitrary guest boot, large-filesystem health | Unverified / not included |
+
+## Architecture and implementation languages
+
+`Image file → Python read-only adapter → Anubis structural/policy cores → text + JSON evidence`.
+
+Five original **Anubis** modules enforce selected arithmetic and policy invariants: `gpt_header.anb` (binary field decoding and geometry), `gpt_partitions.anb` (partition bounds and non-overlap), `protective_mbr.anb` (protective MBR), `image_verdict.anb` (structural acceptance) and `assurance_policy.anb` (inspection/recovery acceptance and state transitions). They compile to native ARM64 executables using the Anubis compiler and Rust-based toolchain. Python handles OS I/O, CRC/SHA-256, bounded comparison, external checker orchestration and JSON; Bash provides the launchers. This is a hybrid implementation, not a pure-Anubis application. See [Anubis language](https://github.com/AnubisQuantumCipher/anubis-lang).
+
+## Quick start
+
+Use the Apple silicon reference package or compile the source with the pinned toolchain below. Python 3 is required. For the packaged application, extract the ZIP to a trusted local directory, keep all files together, and run the launcher from Terminal. Do not bypass macOS security warnings for an untrusted download. Optional e2fsck is separate. No server, account, network or API key is required for ordinary inspection.
+
+```sh
+./'VM Image Doctor.command' IMAGE --json
+./'VM Image Doctor.command' COPY --compare-to ORIGINAL --json
+./'VM Image Doctor.command' IMAGE --expected-sha256 SHA256 --json
+./'VM Image Doctor.command' IMAGE --check-efi-fat --json
+./'VM Image Doctor.command' RAW_EXT_IMAGE --check-ext --e2fsck /absolute/path/to/e2fsck --json
+```
+
+Use stopped guests or stable copies. Identity options may appear only once:
+duplicate values and conflicting modes are rejected. Copy comparison rejects
+hard links or the same file and checks both paths for observed changes.
+Different lengths are reported separately from the first mismatched byte.
+A structural pass is not recovery approval. Never discard an original solely
+because a hash, filesystem inspection, or structural check passed.
+
+## What is verified
+
+- **Anubis:** five cores cover the verdict, GPT header geometry, partition
+  ranges, and protective MBR geometry. Builds require **native proofs** and
+  the exact reviewed obligation lock. Neither build nor runtime needs Z3.
+- **Python:** bounded read-only I/O, metadata decoding, streaming comparison,
+  checksum and receipt handling, executable identity checks and limited
+  optional filesystem checks. Native subprocess I/O is capped; the Python
+  adapter and its host are still trusted.
+- **EFI FAT and ext-family checks:** each optional checker runs non-repair mode
+  against a private temporary copy, maximum 1 GiB, with a free-space reserve.
+  ext uses a separately installed trusted `e2fsck` with `-f -n`; it is optional and
+  not bundled. Distinct receipt states mean not requested, requested but
+  blocked, unavailable/budget-limited, check reported errors, or clean.
+  A raw ext image may be clean and still receive NEEDS REVIEW for not being a
+  whole GPT disk. A clean filesystem does not verify application contents.
+
+## Isolated recovery qualification
+
+`python3 recovery_smoke.py` is a separate test for the known small
+`TryPureDarwin/guest/base.img` on this Mac. It checks the known source hash,
+copies to scratch, boots **only the copy**, and requires a fresh response
+after an observed console and a successfully transmitted challenge.
+The guest must report Darwin and arm64. Static or old output does not qualify.
+The capture is incremental with a 256 KiB hard ceiling and 70-second observation
+deadline. QEMU is configured with 3 GiB guest memory, one CPU and no networking;
+individual child file growth is capped at 2 GiB, not a whole-process memory
+guarantee. Scratch qualification is limited to a 2 GiB source and checks free
+space. Receipts record both image hashes, the recovery script, QEMU and
+firmware identities, and individual outcomes. There is a unique evidence
+directory for every run. Trust the selected emulator and guest; this is a
+smoke test, not remote attestation or proof against hostile firmware.
+
+No complete guest recovery, application-content verification, or production
+publisher signature is claimed. Filesystems exceeding the bounded scratch-check
+profile are explicitly reported as not checked.
+
+## Compile, qualify, seal
+
+Run `build-native-only.sh /absolute/compiler /absolute/rust-bin /absolute/new-output`
+on Apple silicon with the pinned compiler and Rust 1.100.1 (see
+`evidence/compiler-provenance.txt`). The fresh build produces the five native
+cores, identity metadata, exact proof records and the regression suite. It
+includes the qualification scripts but does not invent real-image results or
+recreate host-specific receipts. Collect the separately run receipts, including
+any failures, in a clean staging directory containing only release files.
+
+```sh
+python3 qualification.py create /absolute/staging /absolute/new.zip
+python3 qualification.py verify /absolute/staging /absolute/new.zip --expected-sha256 TRUSTED_SHA256
+```
+
+The sealer normalizes ZIP timestamps, records each payload file's identity,
+permissions and origin (source, build output, compiler evidence or qualification
+evidence), and generates SHA256SUMS. Verification requires the archive digest
+from outside the archive and checks the extracted contents. A digest shared
+separately can authenticate exact bytes to that reference, not establish the
+publisher's identity independently. Independent bit-identical native rebuilds
+and source-to-binary equivalence are not established.
+
+The optional `audit_obligations.py` takes a separate Z3 executable only to
+cross-check compiler-emitted formulas; it is not a product dependency.
+
+## Platform preview
+
+For a standalone ext image, use `--profile standalone-ext` to require the
+independent ext check. **FILESYSTEM PASS** is distinct from GPT acceptance, copy
+identity and recovery. The standard GPT mode and both launchers remain.
+The additional native Anubis policy separately governs acceptance, and tests
+permitted recovery stage transitions. The live PureDarwin smoke run invokes
+the native acceptance policy; filesystem and applications are untested there,
+so full recovery stays incomplete. The generic state-transition component is
+tested but is not yet a complete restore workflow.
+
+Qualification now requires all advertised sources, cores, tools, documentation,
+proof records, tests, and the current ARM64 smoke receipt before it will seal.
+It validates their presence, modes and evidence links; it cannot independently
+attest that a third party actually ran the tests or generated a receipt.
+
+Large filesystem images require a stable independent destination with
+enough storage and a qualified large-image checker. Do not raise the 1 GiB
+scratch cap or run a checker directly on the original as a workaround.
+No GUI, QCOW2 internals, project-specific restore, or DUAT integration is
+included in this preview. The full application remains local and does not
+delete or publish backups.
+
+## General recovery acceptance checklist (not yet run)
+
+1. Stop the source VM or freeze a supported snapshot. Keep the sole original
+   untouched. Identify an independent restore destination; for this image
+   budget the full logical size of the root image, plus headroom for other disks,
+   snapshots and guest writes. A marketed capacity is not free space.
+2. Run streaming byte comparison or compare with the trusted baseline digest
+   on the stable copy. Keep the VM's disk map and required boot/config files
+   with the copy. A raw ext root alone is not an independently bootable disk.
+3. Qualify the large-filesystem checker separately. Run it on an isolated copy
+   under explicit time, CPU, memory and storage budgets. Record blocked,
+   unavailable and failed separately. Do not change the current small limit
+   just to get a green result.
+4. Boot a disposable restored set with networking disabled. Run project-specific
+   checks against known-good baselines: query restored data, build a known
+   software fixture, and run known-answer tests. Record each tool
+   version, result and input/output identity. Never treat boot as a substitute.
+5. Revalidate the original and keep the recovery receipt with the restoration
+   log. This application never declares the original safe to delete.
+
+The next destination-facing feature should be a reusable large-image
+verification path with stable source identity, bounded streaming, cancellation
+and progress. Do not promise resumability from offsets alone: verified chunks
+must stay bound to the same stable source and destination.
+
+## Licensing and contribution
+
+Application source: [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) and [security boundary](SECURITY.md). Contributions should preserve read-only source access, bounded resources, explicit checked/blocked/failed states, and regression evidence. Never promote a component proof into a claim of whole-application correctness.

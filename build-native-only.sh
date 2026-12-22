@@ -1,0 +1,55 @@
+#!/bin/bash
+# Rebuild the whole package into a NEW directory, with native proofs required.
+set -euo pipefail
+if (( $# != 3 )); then
+  echo "Usage: $0 /absolute/path/to/anubis /absolute/path/to/rust-bin /absolute/path/to/new-output" >&2
+  exit 2
+fi
+for arg in "$@"; do
+  [[ "$arg" == /* ]] || { echo "All three paths must be absolute" >&2; exit 2; }
+done
+compiler="$1"
+rustbin="$2"
+out="$3"
+src="$(cd -- "$(/usr/bin/dirname -- "$0")" && pwd -P)"
+export PATH="$rustbin:/usr/bin:/bin:/usr/sbin:/sbin"
+export ANUBIS_REQUIRE_NATIVE_PROOFS=1
+unset DYLD_LIBRARY_PATH Z3 SMT_SOLVER
+test "$(/usr/bin/uname -m)" = arm64
+test -x "$compiler"
+expected_compiler=97cb47782d03e7e1987d39c604a459c993701f3bf4f649370f1f8af8846e67f7
+actual="$(/usr/bin/shasum -a 256 "$compiler")"
+[[ "${actual%% *}" == "$expected_compiler" ]] || { echo "Compiler pin mismatch" >&2; exit 2; }
+[[ "$("$rustbin/rustc" --version)" == "rustc 1.100.1 (20ddd0171 2026-11-25)" ]] ||
+  { echo "Rust compiler pin mismatch" >&2; exit 2; }
+if command -v z3 >/dev/null; then
+  echo "Z3 is visible on the restricted build PATH; refusing" >&2
+  exit 2
+fi
+mkdir -- "$out"
+cd -- "$out"
+mkdir evidence
+export ANUBIS_Z3_ONLY_LOG="$out/evidence/z3-only.jsonl"
+for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
+  cp -p -- "$src/$f" .
+done
+for spec in "image_verdict:image-verdict-core" "gpt_header:gpt-header-core" "gpt_partitions:gpt-partitions-core" "protective_mbr:protective-mbr-core" "assurance_policy:assurance-policy-core"; do
+  stem="${spec%%:*}"
+  executable="${spec#*:}"
+  "$compiler" build --evidence "$stem.anb" -o "build-$stem" >"evidence/$stem-build.txt" 2>&1 ||
+    { cat "evidence/$stem-build.txt" >&2; exit 1; }
+  cp -p -- "build-$stem/anubis_out" "$executable"
+  receipts=("build-$stem"/evidence-*)
+  test "${#receipts[@]}" = 1
+  cp -- "${receipts[0]}/solver.json" "evidence/$stem-solver.json"
+  cp -- "${receipts[0]}/environment.json" "evidence/$stem-environment.json"
+done
+test ! -s "$ANUBIS_Z3_ONLY_LOG"
+PYTHONDONTWRITEBYTECODE=1 python3 proof_gate.py . evidence > evidence/native-proof-summary.txt
+python3 release_identity.py
+PYTHONDONTWRITEBYTECODE=1 python3 -O test_doctor.py > evidence/regression.txt 2>&1 ||
+  { cat evidence/regression.txt >&2; exit 1; }
+PYTHONDONTWRITEBYTECODE=1 python3 -O test_assurance.py >> evidence/regression.txt 2>&1 ||
+  { cat evidence/regression.txt >&2; exit 1; }
+cat evidence/native-proof-summary.txt
+printf 'Native build and regression suite passed. Output: %s\n' "$out"

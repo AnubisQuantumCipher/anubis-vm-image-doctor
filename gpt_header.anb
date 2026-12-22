@@ -1,0 +1,123 @@
+// Fixed stdin protocol: sector bytes, final LBA, header LBA, then
+// decimal bytes of GPT fields [8,56) and [72,92), in disk order.
+// The host handles signature detection, GUID bytes, and CRC32.
+fn le32(a: i64, b: i64, c: i64, d: i64) -> i64
+    requires(a >= 0 && a <= 255)
+    requires(b >= 0 && b <= 255)
+    requires(c >= 0 && c <= 255)
+    requires(d >= 0 && d <= 255)
+    ensures(result >= 0 && result <= 4294967295)
+    ensures(result == a + 256*b + 65536*c + 16777216*d)
+{
+    return a + 256*b + 65536*c + 16777216*d;
+}
+
+fn word() -> i64 {
+    let a = int(read_line());
+    let b = int(read_line());
+    let c = int(read_line());
+    let d = int(read_line());
+    if a < 0 || a > 255 || b < 0 || b > 255 ||
+       c < 0 || c > 255 || d < 0 || d > 255 { return -1; }
+    return le32(a,b,c,d);
+}
+
+fn join_lba(low: i64, high: i64) -> i64
+    ensures(result >= 0)
+    ensures(result == (high & 2147483647)*4294967296 + (low & 4294967295))
+{
+    return ((high & 2147483647) << 32) | (low & 4294967295);
+}
+
+fn entry_bytes(count: i64, stride: i64) -> i64
+    ensures(result >= 0 && result <= 67108864)
+    ensures(stride != 4096 || result == (count & 8191)*4096)
+    ensures(stride != 2048 || result == (count & 8191)*2048)
+    ensures(stride != 1024 || result == (count & 8191)*1024)
+    ensures(stride != 512 || result == (count & 8191)*512)
+    ensures(stride != 256 || result == (count & 8191)*256)
+    ensures(stride != 128 || result == (count & 8191)*128)
+{
+    if stride == 128 { return (count & 8191) << 7; }
+    if stride == 256 { return (count & 8191) << 8; }
+    if stride == 512 { return (count & 8191) << 9; }
+    if stride == 1024 { return (count & 8191) << 10; }
+    if stride == 2048 { return (count & 8191) << 11; }
+    if stride == 4096 { return (count & 8191) << 12; }
+    return 0;
+}
+
+fn lba() -> i64 {
+    let low = word();
+    let high = word();
+    if low < 0 || low > 4294967295 || high < 0 || high > 2147483647 { return -1; }
+    return join_lba(low,high);
+}
+
+// Arguments are inclusive bounds in sectors. Both directions make
+// accepting every placement and rejecting every placement unprovable.
+fn placement(here: i64, last: i64, lo: i64, hi: i64, start: i64, end: i64) -> i64
+    ensures(result == 0 || result == 1)
+    ensures(result != 1 || (start <= end && ((here == 1 && start > 1 && end < lo) ||
+            (here == last && here != 1 && start > hi && end < last))))
+    ensures(!(start <= end && ((here == 1 && start > 1 && end < lo) ||
+            (here == last && here != 1 && start > hi && end < last))) || result == 1)
+{
+    if start > end { return 0; }
+    if here == 1 && start > 1 && end < lo { return 1; }
+    if here != 1 && here == last && start > hi && end < last { return 1; }
+    return 0;
+}
+
+fn main() {
+    let sector = int(read_line());
+    let last = int(read_line());
+    let location = int(read_line());
+    let revision = word();
+    let size = word();
+    let crc = word();
+    let reserved = word();
+    let here = lba();
+    let other = lba();
+    let lo = lba();
+    let hi = lba();
+    let start = lba();
+    let count = word();
+    let stride = word();
+    let array_crc = word();
+    if (sector != 512 && sector != 4096) || last <= 2 ||
+       revision != 65536 || size < 92 || size > sector ||
+       crc < 0 || reserved != 0 || array_crc < 0 {
+        print("HEADER"); return;
+    }
+    if here != location || !((here == 1 && other == last) ||
+                              (here == last && other == 1)) ||
+       lo <= 1 || hi < lo || hi >= last {
+        print("LBA"); return;
+    }
+    if count < 1 || count > 4096 ||
+       !(stride == 128 || stride == 256 || stride == 512 ||
+         stride == 1024 || stride == 2048 || stride == 4096) {
+        print("ARRAY"); return;
+    }
+    let bytes = entry_bytes(count,stride);
+    if bytes > 1048576 { print("ARRAY"); return; }
+    let blocks = (bytes + sector - 1)/sector;
+    if start <= 1 || start >= last || blocks > last - start {
+        print("PLACEMENT"); return;
+    }
+    let end = start + blocks - 1;
+    if placement(here,last,lo,hi,start,end) != 1 {
+        print("PLACEMENT"); return;
+    }
+    print("OK");
+    print(declassify(size, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(crc, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(other, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(lo, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(hi, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(start, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(count, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(stride, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+    print(declassify(array_crc, "local-gpt-decoder-protocol", "bounded public disk metadata returned to local caller"));
+}

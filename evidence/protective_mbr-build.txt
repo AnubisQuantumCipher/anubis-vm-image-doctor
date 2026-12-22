@@ -1,0 +1,6 @@
+anubis build protective_mbr.anb (evidence=true)
+✓ contract obligations verified (fail-closed; pass --no-verify to skip)
+native artifact: build-protective_mbr/anubis_out
+evidence bundle: build-protective_mbr/evidence-20261221-171920-safe
+verdict: PASS
+build complete

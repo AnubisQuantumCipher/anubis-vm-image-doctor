@@ -1,0 +1,90 @@
+PASS all 36 Anubis verdict combinations
+PASS good.img Primary and backup GPT agree
+PASS good.img Expected digest matched.
+PASS good.img Expected digest MISMATCH.
+PASS truncated.img GPT structure rejected
+PASS bad-primary.img header CRC mismatch
+PASS bad-backup-table.img array CRC mismatch
+PASS missing-fs.img NEEDS REVIEW
+PASS root-only.img not a full GPT boot disk
+PASS qcow2.img not inspected
+PASS symlink.img NEEDS REVIEW
+PASS valid-512.img STRUCTURAL PASS
+PASS shared-array-512.img partition array placement
+PASS dual-marker-512.img distinct partitions
+PASS valid-4096.img STRUCTURAL PASS
+PASS shared-array-4096.img partition array placement
+PASS dual-marker-4096.img distinct partitions
+PASS invalid-digest-0.img expected a 64-digit SHA-256
+PASS invalid-digest-1.img expected a 64-digit SHA-256
+PASS invalid-digest-2.img expected a 64-digit SHA-256
+PASS invalid-digest-3.img expected a 64-digit SHA-256
+PASS bad-revision-512.img malformed GPT header
+PASS wrong-peer-512.img invalid GPT LBAs
+PASS unsigned-range-512.img invalid GPT LBAs
+PASS straddling-array-512.img partition array placement
+PASS invalid-stride-512.img invalid entry size
+PASS exceeds-array-budget-512.img partition table exceeds bounds
+PASS bad-revision-4096.img malformed GPT header
+PASS wrong-peer-4096.img invalid GPT LBAs
+PASS unsigned-range-4096.img invalid GPT LBAs
+PASS straddling-array-4096.img partition array placement
+PASS invalid-stride-4096.img invalid entry size
+PASS exceeds-array-budget-4096.img partition table exceeds bounds
+PASS native decoder preserved high LBA words
+PASS native decoder unavailable or malformed output False
+PASS native decoder unavailable or malformed output True
+PASS overlap-512.img partition extents overlap
+PASS outside-512.img outside the GPT usable range
+PASS reversed-512.img is reversed
+PASS duplicate-id-512.img zero or duplicated
+PASS overlap-4096.img partition extents overlap
+PASS outside-4096.img outside the GPT usable range
+PASS reversed-4096.img is reversed
+PASS duplicate-id-4096.img zero or duplicated
+PASS native partition stream OVERLAP
+PASS native partition stream OK
+PASS native partition stream INVALID
+PASS JSON receipt STRUCTURAL PASS not_compared
+PASS JSON receipt STRUCTURAL PASS matched
+PASS JSON receipt REJECT mismatch
+PASS JSON receipt INVALID INPUT not_compared
+PASS missing partition core does not pass
+PASS copy mode identical independent files
+PASS interactive copy launcher with a path containing a space
+PASS copy mode first differing byte
+PASS copy mode truncation length mismatch
+PASS copy mode same path cannot count as a copy
+PASS copy mode hard link cannot count as a copy
+PASS copy mode symlink original refused
+PASS copy mode missing original refused
+PASS copy mode byte match does not imply structural pass
+PASS changing original invalidates comparison
+PASS mbr-origin-512.img protective MBR geometry
+PASS mbr-span-512.img protective MBR geometry
+PASS mbr-bootable-512.img protective MBR geometry
+PASS mbr-duplicate-512.img exactly one protective MBR
+PASS mbr-hybrid-512.img hybrid protective MBR
+PASS mbr-nonempty-unused-512.img nonempty unused protective MBR
+PASS mbr-origin-4096.img protective MBR geometry
+PASS mbr-span-4096.img protective MBR geometry
+PASS mbr-bootable-4096.img protective MBR geometry
+PASS mbr-duplicate-4096.img exactly one protective MBR
+PASS mbr-hybrid-4096.img hybrid protective MBR
+PASS mbr-nonempty-unused-4096.img nonempty unused protective MBR
+PASS protective MBR length saturation 4294967295 4294967295
+PASS protective MBR length saturation 4294967296 4294967295
+PASS protective MBR length saturation 4294967296 4294967294
+PASS nonexistent home gets a controlled JSON receipt
+PASS proof lock refused duplicate
+PASS proof lock refused missing
+PASS proof lock refused unexpected
+PASS proof lock refused reassociated
+PASS independent FAT checker: clean control and damaged boot jump
+PASS 96 deterministic native partition properties; seed 230681
+PASS recovery protocol premature stale wrong-architecture and truncated responses, fresh response and cap
+PASS rejected repeated and conflicting identity options
+PASS blocked requested checks remain requested
+PASS all 25 native assurance combinations
+PASS native recovery stage gates
+PASS rejected README-only, all mandatory omissions, unexpected files and wrong modes

@@ -1,0 +1,86 @@
+[
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (= (_ bv0 64) (_ bv0 64)) (= (_ bv0 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (not (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last))))\n(assert (not (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))\n(assert (not (or (= (_ bv0 64) (_ bv0 64)) (= (_ bv0 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (= (_ bv0 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (not (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last))))\n(assert (not (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))\n(assert (not (or (not (= (_ bv0 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv0 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (not (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last))))\n(assert (not (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))\n(assert (not (or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv0 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (= (_ bv0 64) (_ bv0 64)) (= (_ bv0 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(assert (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64)))))\n(assert (not (or (= (_ bv0 64) (_ bv0 64)) (= (_ bv0 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (= (_ bv0 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64)))))\n(assert (not (or (not (= (_ bv0 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv0 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64)))))\n(assert (not (or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv0 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (= (_ bv1 64) (_ bv0 64)) (= (_ bv1 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)))\n(assert (not (or (= (_ bv1 64) (_ bv0 64)) (= (_ bv1 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (= (_ bv1 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)))\n(assert (not (or (not (= (_ bv1 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv1 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)))\n(assert (not (or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv1 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (= (_ bv1 64) (_ bv0 64)) (= (_ bv1 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (not (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last))))\n(assert (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))\n(assert (not (or (= (_ bv1 64) (_ bv0 64)) (= (_ bv1 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (= (_ bv1 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (not (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last))))\n(assert (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))\n(assert (not (or (not (= (_ bv1 64) (_ bv1 64))) (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  },
+  {
+    "detail": "assertion proved: assumptions imply assertion (native QF_BV solver; machine-checked bit-blaster)",
+    "model": null,
+    "name": "ensures:(or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv1 64) (_ bv1 64)))",
+    "smt": "(set-logic QF_BV)\n(declare-const anb_boot (_ BitVec 64))\n(declare-const anb_first (_ BitVec 64))\n(declare-const anb_last (_ BitVec 64))\n(declare-const anb_span (_ BitVec 64))\n(assert (not (or (or (bvslt anb_last (_ bv2 64)) (not (= anb_first (_ bv1 64)))) (not (= anb_boot (_ bv0 64))))))\n(assert (not (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last))))\n(assert (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64))))\n(assert (not (or (not (and (and (and (bvsge anb_last (_ bv2 64)) (= anb_first (_ bv1 64))) (= anb_boot (_ bv0 64))) (or (and (bvsle anb_last (_ bv4294967295 64)) (= anb_span anb_last)) (and (bvsgt anb_last (_ bv4294967295 64)) (= anb_span (_ bv4294967295 64)))))) (= (_ bv1 64) (_ bv1 64)))))\n(check-sat)\n(get-model)\n",
+    "status": "PASS"
+  }
+]

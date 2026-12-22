@@ -1,0 +1,6 @@
+anubis build assurance_policy.anb (evidence=true)
+✓ contract obligations verified (fail-closed; pass --no-verify to skip)
+native artifact: build-assurance_policy/anubis_out
+evidence bundle: build-assurance_policy/evidence-20261221-171921-safe
+verdict: PASS
+build complete

@@ -1,0 +1,46 @@
+// Observation: 0 not tested, 1 passed, 2 failed, 3 blocked, 4 unavailable.
+// Decision: 0 incomplete, 1 passed, 2 failed. "Unavailable" cannot pass.
+fn combine(a: i64, b: i64) -> i64
+    requires(a >= 0 && a <= 4)
+    requires(b >= 0 && b <= 4)
+    ensures(result >= 0 && result <= 2)
+    ensures(result != 1 || (a == 1 && b == 1))
+    ensures(a != 1 || b != 1 || result == 1)
+    ensures(result != 2 || a == 2 || b == 2)
+    ensures((a != 2 && b != 2) || result == 2)
+{
+    if a == 2 || b == 2 { return 2; }
+    if a == 1 && b == 1 { return 1; }
+    return 0;
+}
+// Advance one stage at a time with a passed observation only.
+// Stage 9 is terminal; -1 reports a refused transition.
+fn transition(stage: i64, requested: i64, observation: i64) -> i64
+    requires(stage >= 0 && stage <= 9)
+    requires(requested >= 0 && requested <= 9)
+    requires(observation >= 0 && observation <= 4)
+    ensures(result == -1 || result == requested)
+    ensures(result == -1 || (stage < 9 && requested == stage + 1 && observation == 1))
+    ensures(stage >= 9 || requested != stage + 1 || observation != 1 || result == requested)
+{
+    if stage < 9 && requested == stage + 1 && observation == 1 { return requested; }
+    return -1;
+}
+fn main() {
+    let mode = int(read_line());
+    let a = int(read_line());
+    let b = int(read_line());
+    if mode == 0 {
+        if a < 0 || a > 4 || b < 0 || b > 4 { print("INVALID"); return; }
+        let out = combine(a,b);
+        if out == 0 { print("INCOMPLETE"); return; }
+        if out == 1 { print("PASS"); return; }
+        print("FAIL");
+        return;
+    }
+    let observation = int(read_line());
+    if mode != 1 || a < 0 || a > 9 || b < 0 || b > 9 ||
+       observation < 0 || observation > 4 { print("INVALID"); return; }
+    if transition(a,b,observation) == -1 { print("REFUSED"); return; }
+    print("ADVANCED");
+}

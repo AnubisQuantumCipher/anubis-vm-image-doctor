@@ -1,0 +1,6 @@
+anubis build gpt_header.anb (evidence=true)
+✓ contract obligations verified (fail-closed; pass --no-verify to skip)
+native artifact: build-gpt_header/anubis_out
+evidence bundle: build-gpt_header/evidence-20261221-171919-safe
+verdict: PASS
+build complete

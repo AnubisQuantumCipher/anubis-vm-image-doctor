@@ -1,0 +1,401 @@
+{
+  "files": [
+    {
+      "bytes": 880,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "CHANGELOG.md",
+      "sha256": "8550d470f52139965241023bbe7b03f63dfb54ef225a0299e67adf0708821a35"
+    },
+    {
+      "bytes": 537,
+      "mode": 493,
+      "origin": "reviewed_source_or_docs",
+      "path": "Compare VM Copy.command",
+      "sha256": "e022d9e4024287fe8b281deb3e2a68b7399578c45c7e1ba4f232a058d9be83e6"
+    },
+    {
+      "bytes": 1078,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "LICENSE",
+      "sha256": "080285dc8fc1106a7d9b32e773fa26ebbff7e4f18fbf1759283fc41cb9678494"
+    },
+    {
+      "bytes": 10242,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "README.md",
+      "sha256": "8ffe20a720424b30ddae56e79fcccaf7c0b736f11309f65b026dbae9acaa21c7"
+    },
+    {
+      "bytes": 896,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "SECURITY.md",
+      "sha256": "3065d6c2152c1fae64b4300eded4ff13eec6f542a61eb928db3feec48f209dc1"
+    },
+    {
+      "bytes": 863,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "88aa6440add7f9e65278a264a3226afb4dc090d1d6af9ff89cd67ca944e972c8"
+    },
+    {
+      "bytes": 411,
+      "mode": 448,
+      "origin": "reviewed_source_or_docs",
+      "path": "VM Image Doctor.command",
+      "sha256": "812c66089d860a7ebf58ab1ed34b8ad5f3cb97016c22030a0cff14640f352d0f"
+    },
+    {
+      "bytes": 610168,
+      "mode": 493,
+      "origin": "build_output",
+      "path": "assurance-policy-core",
+      "sha256": "80ebdc684a26f0818dc815ee5c14f065f18e2f7b7dbdf50d158123a3b7cd2d4f"
+    },
+    {
+      "bytes": 2153,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "assurance.py",
+      "sha256": "73331d298d5c96873b873db79fc5f2a70eefde2b3f7fbc55ce96bc55cc4540eb"
+    },
+    {
+      "bytes": 1860,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "assurance_policy.anb",
+      "sha256": "000d9cf1b14a24c6e6d2596f24be41904af1100ab35b552d18a9ede071c8ac7d"
+    },
+    {
+      "bytes": 1245,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "audit_obligations.py",
+      "sha256": "e0f1405ef21b7d5482b7415a81f97d860cd4559871a8b86966cf7df69011134f"
+    },
+    {
+      "bytes": 2887,
+      "mode": 493,
+      "origin": "reviewed_source_or_docs",
+      "path": "build-native-only.sh",
+      "sha256": "1c9b98285c1dbe1828da0290b364a7c85f7090036d38dd28212b79426c4e4549"
+    },
+    {
+      "bytes": 21607,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "doctor.py",
+      "sha256": "47f5eb6b9ba0046189fe026653d34886e45d34ebe7a63c44d26c02394071b20e"
+    },
+    {
+      "bytes": 274,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/assurance_policy-build.txt",
+      "sha256": "a00c45de5e5a23de711a47ea64739e16b83c2b8cc4c7b99ce4f83d3dfb79619d"
+    },
+    {
+      "bytes": 186,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/assurance_policy-environment.json",
+      "sha256": "bdc84960d90e65d9accdcbc35731920880cd6ea7e7a051028525768a8c74f2f3"
+    },
+    {
+      "bytes": 18408,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/assurance_policy-solver.json",
+      "sha256": "da26304ac6f2dc7b2fa7aa199cd067156f0d1a4d41ae4ca613f305af982ee7e5"
+    },
+    {
+      "bytes": 669,
+      "mode": 420,
+      "origin": "reviewed_provenance",
+      "path": "evidence/compiler-provenance.txt",
+      "sha256": "614b522e3502b066f8ca639acd4cc73f5a6b9bbfc09ee2db8b0648ecb19f0d44"
+    },
+    {
+      "bytes": 975,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/ext-clean.img.json",
+      "sha256": "523de9bc982697f85e302ced2bc90005450ee9c1a485ddafe5465bb55828a807"
+    },
+    {
+      "bytes": 971,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/ext-damaged.img.json",
+      "sha256": "f5acf405da880db4048045e4781f15515195a547e3e4ac761075da17f251c7a4"
+    },
+    {
+      "bytes": 520,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/ext-tool-provenance.txt",
+      "sha256": "d628029e4b9e234078df88a1f73456ed8473bf0bd16fb05e7728659606e2f9c9"
+    },
+    {
+      "bytes": 256,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/gpt_header-build.txt",
+      "sha256": "77d9d9bc1e77522318b58ad1680a19e297c61f93e47112567b1637688b6cd2b0"
+    },
+    {
+      "bytes": 186,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/gpt_header-environment.json",
+      "sha256": "bdc84960d90e65d9accdcbc35731920880cd6ea7e7a051028525768a8c74f2f3"
+    },
+    {
+      "bytes": 65677,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/gpt_header-solver.json",
+      "sha256": "21b62a4d18dc596bc23ae1a4354ecba51ad81190322062892780200b2819ad93"
+    },
+    {
+      "bytes": 268,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/gpt_partitions-build.txt",
+      "sha256": "ac3ec01d1c1b626b84439965c83d7a8421ed0a633c96e372f53967303497f879"
+    },
+    {
+      "bytes": 186,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/gpt_partitions-environment.json",
+      "sha256": "bdc84960d90e65d9accdcbc35731920880cd6ea7e7a051028525768a8c74f2f3"
+    },
+    {
+      "bytes": 7444,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/gpt_partitions-solver.json",
+      "sha256": "d0b2e8135d5b96d5a3755e351a093996c9319d37724e722781d47e76196c74db"
+    },
+    {
+      "bytes": 265,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/image_verdict-build.txt",
+      "sha256": "467a22fdca534ba86b0530519cc1c3a32478f723ba8ce654e2567cecd11fa807"
+    },
+    {
+      "bytes": 186,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/image_verdict-environment.json",
+      "sha256": "bdc84960d90e65d9accdcbc35731920880cd6ea7e7a051028525768a8c74f2f3"
+    },
+    {
+      "bytes": 18752,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/image_verdict-solver.json",
+      "sha256": "88c300a01706ff6555aa9c92b7bc56be07926bb4ae5d794937e853d1c0ee35df"
+    },
+    {
+      "bytes": 291,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/native-proof-summary.txt",
+      "sha256": "47b46c04098c55554cbf0f6c258909281a8a8a55dab4ea838e1d4d6809b72f3a"
+    },
+    {
+      "bytes": 268,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/protective_mbr-build.txt",
+      "sha256": "11df505af8df47a4d8e44d85ba1b7201b6778c80159494b088d78d315c7b5b3d"
+    },
+    {
+      "bytes": 186,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/protective_mbr-environment.json",
+      "sha256": "bdc84960d90e65d9accdcbc35731920880cd6ea7e7a051028525768a8c74f2f3"
+    },
+    {
+      "bytes": 12549,
+      "mode": 420,
+      "origin": "compiler_evidence",
+      "path": "evidence/protective_mbr-solver.json",
+      "sha256": "1aaaaec05a040fc9d10a584186890615ae356caa5774f71a78d4f6d5aa0297f9"
+    },
+    {
+      "bytes": 1750,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/recovery-platform.json",
+      "sha256": "7698008b3b4058a7049346a3ff8d43f578ddaf0b56da0ee336ba80fbfa303593"
+    },
+    {
+      "bytes": 208,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/regression-platform.txt",
+      "sha256": "c5af99f37834dd95c96e39d5c36ebe368597a5b0a6f77ac70624f0b6c73d9110"
+    },
+    {
+      "bytes": 4302,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/regression.txt",
+      "sha256": "e243a1738a427708067249e00e5c34dced757ede5a2b920246c535c52cd7e85f"
+    },
+    {
+      "bytes": 1678,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "ext_health.py",
+      "sha256": "23cbf3cad9f8b116524cc2c5e2602d364a500dd651b9965d13aac6805bd44302"
+    },
+    {
+      "bytes": 1250,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "fat_health.py",
+      "sha256": "f49339edc1235868228b7d847d21cbba73007d7862d76c3d10093aee494b1c24"
+    },
+    {
+      "bytes": 628056,
+      "mode": 493,
+      "origin": "build_output",
+      "path": "gpt-header-core",
+      "sha256": "9502226b1751f0f1cb3709b6f227d518bd41213fb176480407f769a23dcb829f"
+    },
+    {
+      "bytes": 608024,
+      "mode": 493,
+      "origin": "build_output",
+      "path": "gpt-partitions-core",
+      "sha256": "d4eb09991bd075da9725d9a631fbc16105a882207e9844cd76d05aa4da18a2d8"
+    },
+    {
+      "bytes": 5188,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "gpt_header.anb",
+      "sha256": "40d4ed9d479b434d2bc19fb183e52fa591caae4a923cbdfdc435d58db7dfb593"
+    },
+    {
+      "bytes": 1335,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "gpt_partitions.anb",
+      "sha256": "a4bfac1e0ecf46e611317b9ac94a4d2dfc675c790c9c4a3378d5e5155cf3939c"
+    },
+    {
+      "bytes": 608584,
+      "mode": 493,
+      "origin": "build_output",
+      "path": "image-verdict-core",
+      "sha256": "461f59c6657196e9bb39cdb72ffcab09417b59e4b9ffed02f565984b65458399"
+    },
+    {
+      "bytes": 1394,
+      "mode": 384,
+      "origin": "reviewed_source_or_docs",
+      "path": "image_verdict.anb",
+      "sha256": "a087bc4c02b448643e020084318a61e81e4193b35f0341412d3c9b4afecd2f66"
+    },
+    {
+      "bytes": 3404,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "native_runtime.py",
+      "sha256": "2c9c7664b71fcaf17f08d216fc4903fb27b806ebc83b1fc15401671d2a6590ed"
+    },
+    {
+      "bytes": 32575,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "proof-lock.json",
+      "sha256": "c489c426410d62731f1e19d7128f38d6ebed82cc9076033f46c65033fcf968db"
+    },
+    {
+      "bytes": 2308,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "proof_gate.py",
+      "sha256": "ae0679902852ef1d00b37d8dd9770e4f7f913a8e85b31b9557564fe5ae44eab6"
+    },
+    {
+      "bytes": 608024,
+      "mode": 493,
+      "origin": "build_output",
+      "path": "protective-mbr-core",
+      "sha256": "6bf6c8cff3bb3c0a8d2cb068ab5703f09a958f3accd188f8265fd30798406dee"
+    },
+    {
+      "bytes": 919,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "protective_mbr.anb",
+      "sha256": "ba7475ae6908977829450a2c08299a744ddcf7d01b90a7d2d71aa3399f023079"
+    },
+    {
+      "bytes": 5832,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "qualification.py",
+      "sha256": "c36fe1e321621c490d870464164e7b2c42a89906341de7910d7d620db19ca535"
+    },
+    {
+      "bytes": 8481,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "recovery_smoke.py",
+      "sha256": "309d4ac912be43f6c546c0fd7d451810bd27c6c5ca672c926b8bd7bb8443d85c"
+    },
+    {
+      "bytes": 582,
+      "mode": 420,
+      "origin": "build_output",
+      "path": "release-identity.json",
+      "sha256": "c9a4d5898d4038e530164acacdfc6e029c7cbaa7477daefc4c361b839670a94c"
+    },
+    {
+      "bytes": 516,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "release_identity.py",
+      "sha256": "e330f3a4f00a5802552d759dd4d042b93906658e3f879f3e48b6ec88930079af"
+    },
+    {
+      "bytes": 4265,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "release_spec.py",
+      "sha256": "ce3abe44492c598776109ce2e1d3c6f2592adfa936cd9fe70ab7508945c08dbb"
+    },
+    {
+      "bytes": 2495,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "test_assurance.py",
+      "sha256": "e8ff89d006bf73c0a4878e0c6e79b722675ed17ca95a6a9eb157296a1b4f6afb"
+    },
+    {
+      "bytes": 21968,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "test_doctor.py",
+      "sha256": "71c5bb29168441e162bcacaf8005fd014e4bc49a8034e95102138e4264a3d38e"
+    }
+  ],
+  "generated_metadata": [
+    "SHA256SUMS",
+    "release-inventory.json"
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,40 @@
+// GPT: 0 unrecognized, 1 structurally consistent, 2 corrupt.
+// EFI/FAT marker and distinct EFI/ext pair: 0 absent, 1 present.
+// Digest: 0 not supplied, 1 matched, 2 mismatched.
+// Result: 0 structural pass, 1 needs review, 2 reject.
+fn assess(gpt: i64, efi: i64, ext: i64, digest: i64) -> i64
+    requires(gpt >= 0)
+    requires(gpt <= 2)
+    requires(efi >= 0)
+    requires(efi <= 1)
+    requires(ext >= 0)
+    requires(ext <= 1)
+    requires(digest >= 0)
+    requires(digest <= 2)
+    ensures(result >= 0)
+    ensures(result <= 2)
+    ensures(result != 0 || (gpt == 1 && efi == 1 && ext == 1 && digest != 2))
+    ensures(gpt != 1 || efi != 1 || ext != 1 || digest == 2 || result == 0)
+    ensures((gpt != 2 && digest != 2) || result == 2)
+    ensures(result != 2 || gpt == 2 || digest == 2)
+{
+    if gpt == 2 || digest == 2 { return 2; }
+    if gpt == 1 && efi == 1 && ext == 1 { return 0; }
+    return 1;
+}
+
+fn main() {
+    let gpt = int(read_line());
+    let efi = int(read_line());
+    let ext = int(read_line());
+    let digest = int(read_line());
+    if gpt < 0 || gpt > 2 || efi < 0 || efi > 1 ||
+       ext < 0 || ext > 1 || digest < 0 || digest > 2 {
+        print("INVALID");
+        return;
+    }
+    let result = assess(gpt, efi, ext, digest);
+    if result == 0 { print("STRUCTURAL PASS"); return; }
+    if result == 1 { print("NEEDS REVIEW"); return; }
+    print("REJECT");
+}

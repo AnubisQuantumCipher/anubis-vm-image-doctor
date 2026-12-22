@@ -1,0 +1,57 @@
+{
+  "profile": "TryPureDarwin guest/base.img (ARM64 native panel base)",
+  "status": "passed",
+  "stages": {
+    "source_pin_matched": true,
+    "copy_verified": true,
+    "console_ready": true,
+    "challenge_sent": true,
+    "post_challenge_guest_reply": true,
+    "original_unchanged": true
+  },
+  "guest_uname": "Darwin 25.5.0 arm64",
+  "expected_arch": "arm64",
+  "network": "disabled",
+  "application_recovery": "not_tested",
+  "omarchy_recovery": "not_tested",
+  "guest_ram_mib": 3072,
+  "console_byte_cap": 262144,
+  "image_byte_cap": 2147483648,
+  "recovery_script": {
+    "name": "recovery_smoke.py",
+    "bytes": 8481,
+    "sha256": "309d4ac912be43f6c546c0fd7d451810bd27c6c5ca672c926b8bd7bb8443d85c"
+  },
+  "policy_core": {
+    "name": "assurance-policy-core",
+    "bytes": 610168,
+    "sha256": "80ebdc684a26f0818dc815ee5c14f065f18e2f7b7dbdf50d158123a3b7cd2d4f"
+  },
+  "source": {
+    "name": "base.img",
+    "bytes": 1344274432,
+    "sha256": "52c6f6b67cedbbdb855f596346e07787d203220f37aa6c99675d04825d8e41b2"
+  },
+  "qemu": {
+    "name": "qemu-system-aarch64",
+    "bytes": 31948448,
+    "sha256": "8ff36b7938ffd72c58b84e1ccc14acda66550d28e172940104597f2e64bc8b87"
+  },
+  "firmware_code": {
+    "name": "edk2-aarch64-code.fd",
+    "bytes": 67108864,
+    "sha256": "67b319d14dc0d20333950b22df5732c8f1a5d39de22208783341be2f9052d3c0"
+  },
+  "firmware_vars_template": {
+    "name": "edk2-aarch64-vars.fd",
+    "bytes": 67108864,
+    "sha256": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f"
+  },
+  "copy": {
+    "name": "restored.img",
+    "bytes": 1344274432,
+    "sha256": "52c6f6b67cedbbdb855f596346e07787d203220f37aa6c99675d04825d8e41b2"
+  },
+  "boot_smoke_policy": "passed",
+  "full_recovery_policy": "incomplete"
+}

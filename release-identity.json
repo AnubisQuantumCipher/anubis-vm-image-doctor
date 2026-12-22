@@ -1,0 +1,10 @@
+{
+  "build_id": "10e65fe3a67190d3e60a636a1b97e8ec9e0815866ca8e709e8ac39bae1a97d25",
+  "native_sha256": {
+    "image-verdict-core": "461f59c6657196e9bb39cdb72ffcab09417b59e4b9ffed02f565984b65458399",
+    "gpt-header-core": "9502226b1751f0f1cb3709b6f227d518bd41213fb176480407f769a23dcb829f",
+    "gpt-partitions-core": "d4eb09991bd075da9725d9a631fbc16105a882207e9844cd76d05aa4da18a2d8",
+    "protective-mbr-core": "6bf6c8cff3bb3c0a8d2cb068ab5703f09a958f3accd188f8265fd30798406dee",
+    "assurance-policy-core": "80ebdc684a26f0818dc815ee5c14f065f18e2f7b7dbdf50d158123a3b7cd2d4f"
+  }
+}

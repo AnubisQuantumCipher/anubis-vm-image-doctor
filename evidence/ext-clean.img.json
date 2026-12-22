@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "image_name": "ext-clean.img",
+  "verdict": "FILESYSTEM PASS",
+  "build_id": "10e65fe3a67190d3e60a636a1b97e8ec9e0815866ca8e709e8ac39bae1a97d25",
+  "profile": "standalone-ext",
+  "profile_decision": "passed",
+  "logical_bytes": 25165824,
+  "allocated_bytes": 25165824,
+  "checks": {
+    "gpt": "not_recognized",
+    "distinct_efi_ext_markers": "not_checked",
+    "copy_identity": "not_compared",
+    "filesystem_health": "standalone_ext_clean",
+    "boot": "not_tested",
+    "restore": "not_tested",
+    "application_contents": "not_tested",
+    "efi_fat_check": "not_requested",
+    "ext_check": "checked_clean",
+    "identity_check_requested": null
+  },
+  "sha256": null,
+  "comparison": null,
+  "notes": [
+    "Raw ext-family filesystem detected, not a full GPT boot disk.",
+    "Independent ext check: checked_clean (does not verify application contents).",
+    "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+  ]
+}

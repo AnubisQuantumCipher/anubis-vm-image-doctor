@@ -1,0 +1,9 @@
+GitHub release: https://github.com/AnubisQuantumCipher/anubis-lang/releases/tag/v0.1.2-preview
+Release label: v0.1.2-preview
+Tag and GitHub release target: b5c241250317fa7ecb1c30a2c004bff3a3ef9606
+Workspace Cargo version at that target: 0.1.0
+Packaged executable --version: anubis 0.1.0
+GitHub macOS ARM64 asset SHA-256: fc9e235240c9167fcefc4ab20790511e2eba3445ac319d8b7d76caf0da6465f1
+Extracted compiler executable SHA-256: 97cb47782d03e7e1987d39c604a459c993701f3bf4f649370f1f8af8846e67f7
+The release targets that revision, whose Cargo version explains the reported CLI version.
+This does not independently attest the released compiler's source-to-binary equivalence.
