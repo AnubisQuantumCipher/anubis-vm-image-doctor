@@ -113,3 +113,15 @@ PASS UTM drive presence separated from recovery
 PASS UTM removable drive blocked
 PASS UTM missing configured drive rejected
 PASS UTM unsafe configured path refused
+PASS Linux smoke ordered fresh guest and Python response
+PASS Linux smoke refused invalid or duplicate response
+PASS Linux smoke refused invalid or duplicate response
+PASS Linux smoke refused invalid or duplicate response
+PASS Linux smoke refused invalid or duplicate response
+PASS Linux smoke refused invalid or duplicate response
+PASS Linux smoke exact disposable copy
+PASS Linux smoke wrong digest refused
+PASS Linux smoke changed original refused
+PASS Linux smoke bounded console capture
+PASS Linux smoke console cap
+PASS Linux smoke guest deadline

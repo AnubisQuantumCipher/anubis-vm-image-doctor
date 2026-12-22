@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1-preview — isolated Linux smoke profile
+
+- Introduced opt-in raw Linux direct-kernel smoke with pinned inputs, disposable copy, network disabled and fresh challenge responses.
+- Separate bootloader, filesystem and application recovery states; no full-recovery promotion.
+- Bounded guest console, deadline and scratch storage, with source rehash and negative protocol tests.
+
+
 ## 0.3.0-preview — bundle transfer evidence
 
 - Added canonical digest-pinned whole-bundle inventories and explicit raw/QCOW2 backing dependencies.

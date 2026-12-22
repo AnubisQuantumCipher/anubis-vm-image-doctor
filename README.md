@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.0 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.1 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -208,3 +208,31 @@ Resource caps: 4,096 inventory entries, 24 path components, 64 root disks,
 These are enforced policy ceilings, not tested maximum-scale claims.
 See [QEMU QCOW2 format](https://www.qemu.org/docs/master/interop/qcow2.html)
 and [UTM configuration architecture](https://github.com/utmapp/UTM/blob/main/Documentation/Architecture.md).
+
+## Opt-in isolated Linux direct-kernel smoke
+
+On Linux x86-64 only, the experimental `linux-recovery-smoke` command accepts a
+trusted, pinned raw Linux cloud image and the caller's pinned matching kernel
+and initrd, with a known root partition UUID. It creates a separate verified
+copy, creates a fresh NoCloud seed, launches QEMU with no network or host file
+shares, and checks an ordered fresh guest response and Python SHA-256
+known-answer test. The original is rehashed after the guest stops. It does not
+execute arbitrary commands specified by the VM configuration.
+
+Run `python3 doctor.py linux-recovery-smoke --help` for required explicit paths,
+digests and scratch budget. The caller supplies trusted QEMU, genisoimage,
+firmware directory and BIOS. The cloud image must support the NoCloud data
+source and serial console. The runner uses 1,536 MiB guest RAM and two virtual
+CPUs, a 16 GiB image ceiling, a 2 GiB scratch reserve, a 4 MiB bounded console
+and a configurable 60–900 second guest execution deadline. These are policy
+bounds, not broad compatibility or maximum-scale test claims. Run only on
+known trusted images: emulation is not a complete security sandbox.
+
+Direct-kernel smoke intentionally **bypasses the VM's normal bootloader and
+firmware configuration**. The test modifies only its temporary guest disk.
+Its result cannot establish original bootloader behavior, filesystem integrity
+or recovery of arbitrary installed applications. A Python known-answer test
+does not establish that a user's projects survived. Entire-VM recovery remains
+incomplete unless separate trustworthy evidence supports all required checks.
+
+The recorded Debian 13 x86-64 smoke passed the fresh guest challenge and the Python SHA-256 known-answer test, exited zero, and preserved the public source hash. The preceding normal firmware/bootloader trial timed out after GRUB; no normal boot pass is claimed. See `evidence/linux-recovery-smoke.json`.
