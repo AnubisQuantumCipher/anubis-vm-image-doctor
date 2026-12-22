@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.5 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.6 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -55,7 +55,7 @@ QCOW2 receipts identify version, virtual capacity, cluster size, flags and depen
 
 - **Anubis:** five cores cover the verdict, GPT header geometry, partition
   ranges, and protective MBR geometry. Builds require **native proofs** and
-  the exact reviewed obligation lock. Neither build nor runtime needs Z3.
+  the exact reviewed obligation lock. Neither build nor runtime needs Z3. The 135 locked obligations arise from 37 written postconditions and generated path/safety conditions; some are simple or tautological. They are not 135 independent high-level theorems. The native loop/integration behavior, Python I/O and checksum handling, emulator, external checkers and complete system remain outside the component proofs.
 - **Python:** bounded read-only I/O, metadata decoding, streaming comparison,
   checksum and receipt handling, executable identity checks and limited
   optional filesystem checks. Native subprocess I/O is capped; the Python
@@ -70,8 +70,8 @@ QCOW2 receipts identify version, virtual capacity, cluster size, flags and depen
 
 ## Isolated recovery qualification
 
-`python3 recovery_smoke.py` is a separate test for the known small
-`TryPureDarwin/guest/base.img` on this Mac. It checks the known source hash,
+`python3 recovery_smoke.py --root /absolute/path/to/trusted/PureDarwin --expected-sha256 INDEPENDENT_DIGEST` is a separate test for the known small
+`TryPureDarwin/guest/base.img` fixture. It requires an independently supplied expected source hash (not a neighboring sidecar),
 copies to scratch, boots **only the copy**, and requires a fresh response
 after an observed console and a successfully transmitted challenge.
 The guest must report Darwin and arm64. Static or old output does not qualify.
@@ -383,3 +383,74 @@ The local test fixture is isolated, no networking, no personal firmware or
 data, and no host directories are shared.
 
 The real public Debian 13 signed boot passed; its guest reported SecureBoot enabled and SetupMode disabled, matched both selected guest files, and shut down normally. The unsigned fixture had no signature table; it emitted its execution marker and exited zero with Secure Boot off, but enrolled firmware reported Access Denied with no execution marker. The bounded timeout stopped the denied-boot firmware menu. Source and original firmware digests remained unchanged. See `evidence/secure-boot-smoke.json`.
+
+## Application-level SQLite recovery
+
+The opt-in Linux x86-64 `linux-sqlite-recovery-smoke` profile extends the
+trusted Secure Boot QEMU recovery flow with a separately digest-pinned
+declarative SQLite application manifest. The database must already exist
+in the verified source disk; the runner does not create, repair, migrate or
+modify the database in the restored guest. It validates the selected database
+byte count and SHA-256, refuses unresolved WAL/SHM/journal companions,
+deserializes the pinned rollback-journal-mode bytes into an in-memory SQLite
+connection, and checks `PRAGMA integrity_check(1)` plus bounded deterministic
+SELECT results. Guest query-only and trusted-schema-off settings are checked.
+The guest needs Python with SQLite deserialize support.
+
+The SQLite manifest uses schema 1, a `database` object with absolute guest
+`path`, `bytes`, `sha256`, and one to eight `checks` objects with:
+`table` (ordinary table identifier), `columns` (1–16 distinct identifier
+strings), `expected_rows` (0–128), and `expected_sha256` (digest of the compact
+ASCII JSON array of ordered result rows). The runner generates SQL from
+validated identifiers; no user SQL or arbitrary guest commands are executed.
+All selected columns are ordered with BINARY collation. Integers, text and
+NULL are supported; BLOB/float results and views are refused or blocked. The
+expectation must be established independently before recovery. Maximum database
+size 32 MiB, cell length 4096 characters, encoded result budget 64 KiB, and
+SQLite VM progress budget per check suite. These are limits, not tested maximum
+workloads. The trusted guest and isolated emulation assumptions remain.
+
+Use `python3 doctor.py linux-sqlite-recovery-smoke --help` for required paths
+and pins, including `--sqlite-manifest` and `--sqlite-manifest-sha256`.
+An explicit wrong query result fails Anubis's native assurance decision even
+if guest boot, file fingerprints, Secure Boot and Python checks pass. Recovery
+of arbitrary application behavior, live WAL-mode databases, network services,
+and complete VM recovery remains unverified.
+
+Reference: [Python SQLite interface](https://docs.python.org/3/library/sqlite3.html)
+and [SQLite integrity_check/query_only/trusted_schema](https://www.sqlite.org/pragma.html).
+
+## Review hardening and evidence interpretation
+
+REJECT means the specified **inspection profile** failed, never that a disk
+is unrecoverable or should be discarded. A mismatched protective MBR span
+can reflect truncation or padding. Some otherwise usable published images
+use layouts outside this strict profile; do not normalize or repair the
+original. For Windows, macOS, and other GPT layouts lacking EFI/ext marker
+pairs, use --profile gpt-geometry to evaluate partition geometry alone. A
+GPT GEOMETRY PASS does not imply filesystem or operating system integrity.
+
+A combined e2fsck error/operational status is incomplete, not a conclusive
+filesystem failure; FAT timeouts are explicitly distinguished from missing
+tools. Inspect the actual receipt states. The bundle-diff command compares
+a destination to the same digest-pinned manifest and identifies bounded
+samples/counts of missing, extra or changed files. Strict bundle identity
+intentionally treats extra Finder metadata such as .DS_Store as a difference;
+it never silently ignores or deletes files.
+
+The archived public real-image receipts were generated against the specific
+Linux native build identified in evidence/real-image-build-reference.json.
+The package gate recomputes that native build ID from its recorded executable
+hashes, locks the shared Anubis source hashes, checks recorded real-image
+receipt build IDs, and on Linux checks against the packaged native executables.
+Mac packages have a distinct native build ID and carry the historical Linux
+evidence explicitly as cross-platform reference, not as Mac execution.
+These receipts are self-produced test records; internal consistency and
+file hashes do not constitute independent third-party reproduction.
+
+The historical PureDarwin receipt retains the exact older runner source as
+a non-executable evidence file. The current runner requires an explicit
+independent digest; earlier boot evidence does not by itself test the changed
+input adapter. The regression suite tests the new independent pin.
+
+Real application evidence: a public Debian disk copy was prepared offline with a synthetic SQLite ledger. Both selected EFI/ext checks passed. The Secure Boot guest matched the pre-existing database bytes, integrity and query digest; the identical source and deliberately incorrect expected query digest caused a second recovery to fail despite a successful guest boot and matching selected files. Both original fixture and base source hashes were preserved. See evidence/sqlite-recovery-smoke.json.

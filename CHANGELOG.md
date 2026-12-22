@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.6-preview — application SQLite recovery
+
+- Trusted Secure Boot guest profile checks an already-existing pinned SQLite database, integrity and bounded deterministic query result digests.
+- Declarative identifiers and query-only in-memory checks; no user SQL, sidecars blocked, source unchanged.
+- Fresh ordered application response and explicit mismatched-expectation rejection; prior boot profiles unchanged.
+
+
 ## 0.3.5-preview — Secure Boot profile
 
 - Trusted pinned OVMF/SMM protected pflash and normal boot, ordered guest UEFI and SecureBoot/SetupMode observations.

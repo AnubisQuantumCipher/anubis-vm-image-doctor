@@ -47,9 +47,10 @@ def check_ext_file(path, tool, timeout=EXT_TIMEOUT):
         return "not_checked_tool"
     if result.returncode == 0:
         return "checked_clean"
-    if result.returncode & 4 and result.returncode>0:
+    # e2fsck statuses are bit flags; only an unambiguous uncorrected-error result is a completed failure.
+    if result.returncode == 4:
         return "checker_failed"
-    return "not_checked_tool"
+    return "not_checked_operational_error"
 
 def check_ext(fd, offset, size, reader, image_size, tool, budget=None):
     budget = budget or ExtBudget()

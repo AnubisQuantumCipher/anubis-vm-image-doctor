@@ -1,4 +1,5 @@
 """Bounded, isolated recovery smoke test for the known ARM64 PureDarwin image."""
+import argparse
 import hashlib
 import json
 import os
@@ -103,8 +104,18 @@ def observe(args, env, log, stages):
                     guest.wait()
     raise ValueError("no valid post-challenge Darwin/arm64 response")
 
+def check_source_pin(actual, expected):
+    if re.fullmatch(r"[0-9a-fA-F]{64}",expected) is None or actual!=expected.lower():
+        raise ValueError("source digest did not match the independently supplied reference")
+
 def main():
-    root=Path.home()/"TryPureDarwin"
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root",type=Path,required=True,help="explicit trusted public PureDarwin fixture root")
+    parser.add_argument("--expected-sha256",required=True,help="independently obtained pinned image SHA-256; never read a neighboring sidecar")
+    args=parser.parse_args()
+    root=args.root.expanduser()
+    if not root.is_absolute():
+        parser.error("--root must be absolute")
     source=root/"guest"/"base.img"
     fw=root/"runtime"
     qemu=fw/"qemu-system-aarch64"
@@ -124,9 +135,7 @@ def main():
         result["policy_core"]=artifact(CORE,2<<20)
         initial=artifact(source,MAX_IMAGE)
         result["source"]=initial
-        expected=source.with_suffix(".sha256").read_text().split()[0]
-        if initial["sha256"]!=expected:
-            raise ValueError("source digest did not match the known reference")
+        check_source_pin(initial["sha256"],args.expected_sha256)
         stages["source_pin_matched"]=True
         result["qemu"]=artifact(qemu,128<<20)
         result["firmware_code"]=artifact(code,128<<20)

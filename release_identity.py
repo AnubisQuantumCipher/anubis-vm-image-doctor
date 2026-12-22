@@ -9,4 +9,7 @@ for name in NAMES:
     check_binary(Path(name).read_bytes())
 native = {name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in NAMES}
 bid = hashlib.sha256(json.dumps(native,sort_keys=True).encode()).hexdigest()
-Path("release-identity.json").write_text(json.dumps({"build_id":bid,"native_sha256":native,"platform":host()},indent=2)+"\n")
+output=Path("release-identity.json")
+output.write_text(json.dumps({"build_id":bid,"native_sha256":native,"platform":host()},indent=2)+"\n")
+
+output.chmod(0o644)

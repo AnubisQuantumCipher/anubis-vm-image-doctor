@@ -1,0 +1,102 @@
+{
+  "expected_manifest": {
+    "checks": [
+      {
+        "columns": [
+          "id",
+          "name",
+          "amount"
+        ],
+        "expected_rows": 3,
+        "expected_sha256": "ce241339e9865a816f0652c9dc4624fed6bb1521a5a05017aee2e1aae7da0627",
+        "table": "ledger"
+      }
+    ],
+    "database": {
+      "bytes": 8192,
+      "path": "/var/lib/image-doctor-demo.sqlite",
+      "sha256": "2b08546913d3f730c5b09d7d610f8629b39d2842cf9b21caf10cab5c5344cfe9"
+    },
+    "schema": 1
+  },
+  "fixture_database_sha256": "2b08546913d3f730c5b09d7d610f8629b39d2842cf9b21caf10cab5c5344cfe9",
+  "fixture_filesystem_health": "both_requested_checks_clean",
+  "fixture_origin": "Public Debian raw disk cloned; a synthetic SQLite ledger created offline and inserted via debugfs into the separate root ext filesystem, before guest boot.",
+  "fixture_reference_readback_sha256": "2b08546913d3f730c5b09d7d610f8629b39d2842cf9b21caf10cab5c5344cfe9",
+  "native_policy_sha256": "f604cd1e4a214e087a9c6a461c45a64e58644e5788f1ac69c769532a4b1325f0",
+  "negative": {
+    "arbitrary_application_recovery": "not_tested",
+    "console_sha256": "7b7a349a8f37bd208914196f8d787180796793e26ee1ea4b5185589791a4fbf0",
+    "filesystem_health": "not_tested",
+    "firmware_inputs_unchanged": "passed",
+    "full_recovery_policy": "incomplete",
+    "guest_boot": "passed",
+    "guest_exit_code": 0,
+    "guest_firmware": "passed",
+    "guest_manifest_sha256": "28519d37f082eb12ff73b4f9a8da2d80df5e25b8a149d315e62cc9dc724c1d10",
+    "guest_secure_boot": "passed",
+    "network": "disabled",
+    "original_unchanged": "passed",
+    "ovmf_code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+    "ovmf_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+    "python_known_answer": "passed",
+    "scope": "linux_x86_64_sqlite_recovery_smoke",
+    "selected_guest_file_count": 2,
+    "selected_guest_files": "passed",
+    "source_sha256": "0f720ba29083ba1eedbbdbc9db1835ea20b2574d9df7e875ca74ef8353c35ff0",
+    "sqlite_application_recovery": "failed",
+    "sqlite_check_count": 1,
+    "sqlite_manifest_sha256": "3c74ab49788c68729cce0f5a88cbb25212851633447b33eebc81e1ac285c59aa",
+    "sqlite_recovery_smoke_policy": "failed"
+  },
+  "negative_manifest": {
+    "checks": [
+      {
+        "columns": [
+          "id",
+          "name",
+          "amount"
+        ],
+        "expected_rows": 3,
+        "expected_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "table": "ledger"
+      }
+    ],
+    "database": {
+      "bytes": 8192,
+      "path": "/var/lib/image-doctor-demo.sqlite",
+      "sha256": "2b08546913d3f730c5b09d7d610f8629b39d2842cf9b21caf10cab5c5344cfe9"
+    },
+    "schema": 1
+  },
+  "positive": {
+    "arbitrary_application_recovery": "not_tested",
+    "console_sha256": "5586dc6c7a2f790d9ebf3c1b7245dd9a22facd561931856aa65d77e446383ca7",
+    "filesystem_health": "not_tested",
+    "firmware_inputs_unchanged": "passed",
+    "full_recovery_policy": "incomplete",
+    "guest_boot": "passed",
+    "guest_exit_code": 0,
+    "guest_firmware": "passed",
+    "guest_manifest_sha256": "28519d37f082eb12ff73b4f9a8da2d80df5e25b8a149d315e62cc9dc724c1d10",
+    "guest_secure_boot": "passed",
+    "network": "disabled",
+    "original_unchanged": "passed",
+    "ovmf_code_sha256": "1a46295574430cfb7f825ee3e4dc64b052acbef08e310377ed7c64cb757a9dc1",
+    "ovmf_vars_sha256": "0d12f9839018a68f4b13c9819cbf607b8b62d566f9c9dd7966550d93335f06b2",
+    "python_known_answer": "passed",
+    "scope": "linux_x86_64_sqlite_recovery_smoke",
+    "selected_guest_file_count": 2,
+    "selected_guest_files": "passed",
+    "source_sha256": "0f720ba29083ba1eedbbdbc9db1835ea20b2574d9df7e875ca74ef8353c35ff0",
+    "sqlite_application_recovery": "passed",
+    "sqlite_check_count": 1,
+    "sqlite_manifest_sha256": "1584304ef3923ddc6b5c2de27102960cf0c11513c0f3066c8d088773eaa18225",
+    "sqlite_recovery_smoke_policy": "passed"
+  },
+  "public_base_image_unchanged": true,
+  "qemu_version": "10.0.13",
+  "runner_sha256": "eb509c0dfb0539c51b5cc4b47212a68f901692586a05da83267f47bca82dc61a",
+  "sqlite_guest_sha256": "0aa078a7736ced45147ddabebbf6fe1ba5cc5b5d234175e74d0dd352a6c1cc63",
+  "tested_platform": "Debian 13 x86-64"
+}

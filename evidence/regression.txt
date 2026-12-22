@@ -198,3 +198,40 @@ PASS Secure Boot stale missing duplicate or non-UEFI response refused
 PASS Secure Boot stale missing duplicate or non-UEFI response refused
 PASS Secure Boot exact enabled and enrolled flag observations
 PASS Secure Boot generated guest verifier parses
+PASS SQLite recovery declarative manifest accepted
+PASS SQLite recovery SQL identifier injection refused
+PASS SQLite recovery SQL identifier injection refused
+PASS SQLite recovery SQL identifier injection refused
+PASS SQLite recovery duplicate columns refused
+PASS SQLite recovery over-budget rows refused
+PASS SQLite recovery missing column rejected
+PASS SQLite recovery missing column rejected
+PASS SQLite recovery exact query result
+PASS SQLite recovery wrong expected query digest rejected
+PASS SQLite recovery wrong row count rejected
+PASS SQLite recovery view not accepted as table
+PASS SQLite recovery unsupported cell type refused
+PASS SQLite recovery pinned database bytes read
+PASS SQLite recovery uncheckpointed sidecar blocked
+PASS SQLite recovery wrong database hash refused
+PASS SQLite recovery symlink refused
+PASS SQLite recovery ordered fresh true query result
+PASS SQLite recovery explicit wrong result
+PASS SQLite recovery repeated response refused
+PASS SQLite recovery premature response refused
+PASS SQLite recovery stale nonce refused
+PASS SQLite guest template inserts literal paths once
+PASS SQLite generated guest verifier parses
+PASS review independent PureDarwin pin required
+PASS review altered PureDarwin hash refused
+PASS review e2fsck exit bit classification 0
+PASS review e2fsck exit bit classification 4
+PASS review e2fsck exit bit classification 12
+PASS review e2fsck exit bit classification 8
+PASS review FAT timeout distinct from missing tool
+PASS review default EFI-ext profile unchanged
+PASS review geometry-only profile supports non-ext GPT
+PASS review profile failure cautions on observed length
+PASS review exact bundle reports extra metadata
+PASS review generated identity mode normalized under umask 002
+PASS review receipt build substitution rejected

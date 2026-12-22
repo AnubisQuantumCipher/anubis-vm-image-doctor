@@ -137,6 +137,8 @@ def mbr_geometry(fd, sector, disk_size):
     last = disk_size // sector - 1
     reply = run_core(MBR_CORE, f"{last}\n{first}\n{span}\n{row[0]}\n").strip()
     if reply == "GEOMETRY":
+        if first == 1 and row[0] == 0 and span != min(last,0xffffffff):
+            raise Damage("protective MBR geometry: declared span differs from observed file length (possible truncation or padding)")
         raise Damage("protective MBR geometry or boot indicator is invalid")
     if reply != "OK":
         raise RuntimeError("unrecognized response from native protective MBR validator")
@@ -259,6 +261,8 @@ def receipt(image, *, status, notes, stat_result=None, gpt=None, pair=None, dige
     return {
         "schema_version": 1, "image_name": image.name, "verdict": status, "build_id": build_id,
         "profile": profile, "profile_decision": profile_decision,
+        "verdict_scope": "selected inspection profile only; not proof that the VM is usable or unusable",
+        "original_disposal_authorized": False,
         "logical_bytes": stat_result.st_size if stat_result is not None else None,
         "allocated_bytes": stat_result.st_blocks*512 if stat_result is not None else None,
         "checks": {
@@ -285,8 +289,8 @@ class ReceiptParser(argparse.ArgumentParser):
 def main():
     ap = ReceiptParser(description=__doc__)
     ap.add_argument("image", type=Path)
-    ap.add_argument("--profile", choices=("gpt","standalone-ext"), default="gpt",
-                    help="choose the full-disk or standalone filesystem acceptance policy")
+    ap.add_argument("--profile", choices=("gpt","gpt-geometry","standalone-ext"), default="gpt",
+                    help="gpt = EFI/ext layout; gpt-geometry = partition layout only; standalone-ext = raw ext filesystem")
     ap.add_argument("--json", action="store_true", help="emit one schema-versioned inspection receipt")
     ap.add_argument("--check-efi-fat", action="store_true", help="run native FAT checker read-only on a temporary copy of one EFI partition")
     ap.add_argument("--fsck-fat", type=Path, help="absolute path to a trusted native FAT checker")
@@ -400,6 +404,10 @@ def main():
                                           *statuses)
                 verdict = {"passed": "FILESYSTEM PASS", "incomplete": "NEEDS REVIEW",
                            "failed": "REJECT"}[profile_decision]
+            elif args.profile == "gpt-geometry":
+                profile_decision = decide(PASSED if gpt == 1 else FAILED if gpt == 2 else NOT_TESTED,
+                                          FAILED if digest == 2 else PASSED,*statuses)
+                verdict = {"passed":"GPT GEOMETRY PASS","incomplete":"NEEDS REVIEW","failed":"REJECT"}[profile_decision]
             else:
                 base = {"STRUCTURAL PASS":PASSED,"NEEDS REVIEW":NOT_TESTED,"REJECT":FAILED}[verdict]
                 profile_decision = decide(base,*statuses)
@@ -420,13 +428,13 @@ def main():
     if args.json:
         print(json.dumps(receipt(args.image, status=verdict, notes=report, stat_result=before,
                                  gpt=gpt, pair=ext, digest=digest, value=value, comparison=comparison, build_id=build_id, efi_fat=efi_fat,ext_health=ext_health,identity_check_requested=requested_identity, profile=args.profile, profile_decision=profile_decision, container=container,ext_partitions=ext_partitions)))
-        return {"FILESYSTEM PASS":0, "STRUCTURAL PASS":0, "NEEDS REVIEW":2, "REJECT":3}[verdict]
+        return {"FILESYSTEM PASS":0, "STRUCTURAL PASS":0, "GPT GEOMETRY PASS":0, "NEEDS REVIEW":2, "REJECT":3}[verdict]
     print(f"{verdict} — {args.image.name!r}")
     print(f"Logical bytes: {before.st_size:,} | Allocated bytes: {before.st_blocks * 512:,}")
     for line in report:
         print("-",line)
-    print("Recovery: NOT VERIFIED. This inspection does not test guest boot, application contents or restore.")
-    return {"FILESYSTEM PASS":0, "STRUCTURAL PASS":0, "NEEDS REVIEW":2, "REJECT":3}[verdict]
+    print("Recovery: NOT VERIFIED. This verdict applies only to the selected profile, not overall usability. Never discard the original based on this inspection.")
+    return {"FILESYSTEM PASS":0, "STRUCTURAL PASS":0, "GPT GEOMETRY PASS":0, "NEEDS REVIEW":2, "REJECT":3}[verdict]
 
 if __name__ == "__main__":
     if sys.argv[1:2] in (["bundle-manifest"], ["bundle-verify"]):
@@ -449,5 +457,11 @@ if __name__ == "__main__":
         sys.exit(cli(sys.argv[2:]))
     if sys.argv[1:2] == ["linux-secure-boot-recovery-smoke"]:
         from secureboot_recovery import cli
+        sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["linux-sqlite-recovery-smoke"]:
+        from app_recovery import cli
+        sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["bundle-diff"]:
+        from bundle_diff import cli
         sys.exit(cli(sys.argv[2:]))
     sys.exit(main())

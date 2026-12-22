@@ -41,11 +41,13 @@ def check_fat_file(scratch, tool=None):
         result = subprocess.run([str(binary),"-n",str(scratch)],
                                 stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
                                 stderr=subprocess.DEVNULL,check=False,timeout=FAT_TIMEOUT)
-    except (OSError, RuntimeError, subprocess.TimeoutExpired):
+    except subprocess.TimeoutExpired:
+        return "not_checked_timeout"
+    except (OSError, RuntimeError):
         return "not_checked_tool"
     if result.returncode == 0:
         return "checked_clean"
     if platform.system()=="Linux":
         # dosfstools: 1 recoverable errors/internal inconsistency, 2 usage failure.
-        return "checker_failed" if result.returncode == 1 else "not_checked_tool"
+        return "checker_failed" if result.returncode == 1 else "not_checked_operational_error"
     return "checker_failed" if result.returncode>0 else "not_checked_tool"

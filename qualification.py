@@ -66,8 +66,10 @@ def create(root, bundle):
             raise ValueError("seal only a new staging directory")
     data=inventory(root)
     (root/"release-inventory.json").write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
+    (root/"release-inventory.json").chmod(0o644)
     entries=[row["path"] for row in data["files"]]+["release-inventory.json"]
     (root/"SHA256SUMS").write_text("".join(f"{hashfile(root/name)}  {name}\n" for name in sorted(entries)))
+    (root/"SHA256SUMS").chmod(0o644)
     with zipfile.ZipFile(bundle,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as out:
         for name in sorted(entries+["SHA256SUMS"]):
             info=zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))

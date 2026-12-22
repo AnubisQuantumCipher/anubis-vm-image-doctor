@@ -1,0 +1,21 @@
+{
+  "core_sources": {
+    "assurance_policy.anb": "000d9cf1b14a24c6e6d2596f24be41904af1100ab35b552d18a9ede071c8ac7d",
+    "gpt_header.anb": "40d4ed9d479b434d2bc19fb183e52fa591caae4a923cbdfdc435d58db7dfb593",
+    "gpt_partitions.anb": "a4bfac1e0ecf46e611317b9ac94a4d2dfc675c790c9c4a3378d5e5155cf3939c",
+    "image_verdict.anb": "a087bc4c02b448643e020084318a61e81e4193b35f0341412d3c9b4afecd2f66",
+    "protective_mbr.anb": "ba7475ae6908977829450a2c08299a744ddcf7d01b90a7d2d71aa3399f023079"
+  },
+  "linux_native_identity": {
+    "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+    "native_sha256": {
+      "assurance-policy-core": "f604cd1e4a214e087a9c6a461c45a64e58644e5788f1ac69c769532a4b1325f0",
+      "gpt-header-core": "14e316958627553df2c5a81b85043bce6e4d417d4aca84f04867a856ed5825cf",
+      "gpt-partitions-core": "8e1d43595ffef9fa772f95d9350614c9c28995209cb9b020b6818c9aba3e9540",
+      "image-verdict-core": "279ac16ebc1e40a3f4aa802342459c629e03ddc042296dad4838e7b7a2806867",
+      "protective-mbr-core": "ae18dc389951cee14f21e9a8d198a7abf0e0ee15f80c830344753b9091884cf6"
+    },
+    "platform": "linux-x86_64"
+  },
+  "scope": "historical Linux real-image receipts; not Mac execution"
+}
