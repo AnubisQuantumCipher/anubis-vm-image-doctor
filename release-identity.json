@@ -6,5 +6,6 @@
     "gpt-partitions-core": "d4eb09991bd075da9725d9a631fbc16105a882207e9844cd76d05aa4da18a2d8",
     "protective-mbr-core": "6bf6c8cff3bb3c0a8d2cb068ab5703f09a958f3accd188f8265fd30798406dee",
     "assurance-policy-core": "80ebdc684a26f0818dc815ee5c14f065f18e2f7b7dbdf50d158123a3b7cd2d4f"
-  }
+  },
+  "platform": "macos-arm64"
 }

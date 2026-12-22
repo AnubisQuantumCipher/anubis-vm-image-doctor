@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 import re
 import sys
+from platform_profile import pins
 
 COMPONENTS = ("image_verdict", "gpt_header", "gpt_partitions", "protective_mbr", "assurance_policy")
-COMPILER = "97cb47782d03e7e1987d39c604a459c993701f3bf4f649370f1f8af8846e67f7"
+
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -40,7 +41,7 @@ def validate(stem, sources, evidence, lock):
 def main():
     sources, evidence = map(Path, sys.argv[1:])
     lock = json.loads((sources / "proof-lock.json").read_text())
-    if lock.get("compiler_sha256") != COMPILER or set(lock["components"]) != set(COMPONENTS):
+    if lock.get("compiler_sha256") != pins(sources)["compiler_sha256"] or set(lock["components"]) != set(COMPONENTS):
         raise SystemExit("wrong proof lock compiler or component set")
     total = 0
     for stem in COMPONENTS:

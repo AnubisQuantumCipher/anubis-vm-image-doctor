@@ -80,7 +80,7 @@ PASS proof lock refused duplicate
 PASS proof lock refused missing
 PASS proof lock refused unexpected
 PASS proof lock refused reassociated
-PASS independent FAT checker: clean control and damaged boot jump
+PASS independent FAT checker: clean control and damaged metadata
 PASS 96 deterministic native partition properties; seed 230681
 PASS recovery protocol premature stale wrong-architecture and truncated responses, fresh response and cap
 PASS rejected repeated and conflicting identity options

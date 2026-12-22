@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-preview — cross-platform inspection
+
+- Shared inspection implementation, platform-specific native core identity, Linux x86-64 FAT and ext checker adapters, and fail-closed host selection.
+- Native Debian x86-64 proof lock and regression qualification; Linux guest recovery remains explicitly untested.
+- First Light-style preview, archive integrity validation and a real installed-package readiness check.
+
 ## 0.1.0-preview — initial public release
 
 - Read-only raw disk and stand-alone ext inspection, bounded GPT and protective MBR decoding, distinct filesystem markers, streaming SHA-256 and byte comparison.

@@ -2,6 +2,7 @@
 from contextlib import ExitStack
 import hashlib
 import json
+from platform_profile import host,check_binary
 import os
 from pathlib import Path
 import re
@@ -30,8 +31,10 @@ def checked_file(path, limit):
 
 def identity():
     info = json.loads(checked_file(APP / "release-identity.json", 16384))
-    if not isinstance(info,dict) or set(info)!={"build_id","native_sha256"} or not isinstance(info["native_sha256"],dict):
+    if not isinstance(info,dict) or set(info)!={"build_id","native_sha256","platform"} or not isinstance(info["native_sha256"],dict):
         raise RuntimeError("invalid local release identity")
+    if info["platform"] != host():
+        raise RuntimeError("native package platform mismatch")
     native = info["native_sha256"]
     if not all(isinstance(value,str) and re.fullmatch("[0-9a-f]{64}",value) for value in native.values()):
         raise RuntimeError("invalid native digest in local release identity")
@@ -65,6 +68,10 @@ def run_core(core, wire):
     binary = checked_file(core, MAX_CORE)
     if info["native_sha256"].get(core.name) != hashlib.sha256(binary).hexdigest():
         raise RuntimeError(f"native component digest mismatch: {core.name}")
+    try:
+        check_binary(binary)
+    except ValueError as exc:
+        raise RuntimeError(str(exc)) from exc
     # Run the checked bytes from a private directory, not a reopened original path.
     with tempfile.TemporaryDirectory(prefix="image-doctor-core-") as root, tempfile.TemporaryFile() as stdin:
         path = Path(root) / core.name

@@ -275,7 +275,8 @@ def main():
     ap.add_argument("--profile", choices=("gpt","standalone-ext"), default="gpt",
                     help="choose the full-disk or standalone filesystem acceptance policy")
     ap.add_argument("--json", action="store_true", help="emit one schema-versioned inspection receipt")
-    ap.add_argument("--check-efi-fat", action="store_true", help="run macOS FAT checker read-only on a temporary copy of one EFI partition")
+    ap.add_argument("--check-efi-fat", action="store_true", help="run native FAT checker read-only on a temporary copy of one EFI partition")
+    ap.add_argument("--fsck-fat", type=Path, help="absolute path to a trusted native FAT checker")
     ap.add_argument("--check-ext", action="store_true", help="check a standalone or unique ext filesystem on a bounded temporary copy")
     ap.add_argument("--e2fsck", type=Path, help="absolute path to a trusted e2fsck executable")
     g = ap.add_mutually_exclusive_group()
@@ -325,7 +326,7 @@ def main():
             if args.check_efi_fat:
                 if gpt == 1 and len(candidates) == 1:
                     start, length = candidates[0]
-                    efi_fat = check_fat(fd,start,length,read,before.st_size)
+                    efi_fat = check_fat(fd,start,length,read,before.st_size,args.fsck_fat)
                 else:
                     efi_fat = "not_checked_no_unique_efi"
                 report.append(f"Independent EFI FAT check: {efi_fat} (does not check Linux filesystems).")

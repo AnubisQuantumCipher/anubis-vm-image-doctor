@@ -2,7 +2,8 @@
 import json
 from pathlib import Path
 import re
-from proof_gate import COMPILER, COMPONENTS, validate, digest
+from proof_gate import COMPONENTS, validate, digest
+from platform_profile import host, pins, check_binary
 
 BINARIES = {name.replace("_", "-") + "-core" for name in COMPONENTS}
 EXECUTABLE = BINARIES | {"VM Image Doctor.command", "Compare VM Copy.command", "build-native-only.sh"}
@@ -10,7 +11,7 @@ MANDATORY = EXECUTABLE | {
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "CHANGELOG.md", "doctor.py", "native_runtime.py", "fat_health.py", "ext_health.py",
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
-    "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
+    "platform_profile.py", "compiler-pins.json", "install.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
     "evidence/regression.txt", "evidence/recovery-platform.json",
 } | {f"{part}.anb" for part in COMPONENTS} | {
@@ -40,18 +41,28 @@ def required_layout(rows):
 
 def build_evidence(root, by_path):
     lock = json.loads((root/"proof-lock.json").read_text())
-    if lock.get("compiler_sha256") != COMPILER or set(lock["components"]) != set(COMPONENTS):
+    if lock.get("compiler_sha256") != pins(root)["compiler_sha256"] or set(lock["components"]) != set(COMPONENTS):
         raise ValueError("release compiler or native proof set mismatch")
     for stem in COMPONENTS:
         validate(stem, root, root/"evidence", lock)
+    for name in BINARIES:
+        check_binary((root/name).read_bytes())
     record = json.loads((root/"release-identity.json").read_text())
     native = {key: by_path[key]["sha256"] for key in BINARIES}
-    if record != {"build_id": digest(json.dumps(native,sort_keys=True).encode()), "native_sha256": native}:
+    if record != {"build_id": digest(json.dumps(native,sort_keys=True).encode()), "native_sha256": native, "platform":host()}:
         raise ValueError("release identity does not match native binaries")
 
 
 def recovery_evidence(root, by_path):
     data = json.loads((root/"evidence/recovery-platform.json").read_text())
+    if host()=="linux-x86_64":
+        if data != {"status":"not_tested", "platform":"linux-x86_64", "reason":"guest recovery not qualified on this platform"}:
+            raise ValueError("Linux recovery must be explicitly not tested until separately qualified")
+        platform_log=(root/"evidence/regression-platform.txt").read_text()
+        for expected in ("PASS exact host and native executable identity", "PASS actual Debian ext checker FILESYSTEM PASS checked_clean", "PASS actual Debian ext checker REJECT checker_failed"):
+            if expected not in platform_log:
+                raise ValueError("Linux-specific regression evidence missing")
+        return
     stages = ("source_pin_matched","copy_verified","console_ready","challenge_sent",
               "post_challenge_guest_reply","original_unchanged")
     if (data["status"] != "passed" or data["boot_smoke_policy"] != "passed"

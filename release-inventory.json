@@ -1,11 +1,11 @@
 {
   "files": [
     {
-      "bytes": 880,
+      "bytes": 1298,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "CHANGELOG.md",
-      "sha256": "8550d470f52139965241023bbe7b03f63dfb54ef225a0299e67adf0708821a35"
+      "sha256": "1eb063d1a18527b46b8db99b56e0c27c9ff25ac497aa0fe4857396353ce67ce5"
     },
     {
       "bytes": 537,
@@ -22,11 +22,11 @@
       "sha256": "080285dc8fc1106a7d9b32e773fa26ebbff7e4f18fbf1759283fc41cb9678494"
     },
     {
-      "bytes": 10242,
+      "bytes": 11868,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "README.md",
-      "sha256": "8ffe20a720424b30ddae56e79fcccaf7c0b736f11309f65b026dbae9acaa21c7"
+      "sha256": "aaa29ec2b2b72eff5bc76df49940ff40aa5ee7879a237a5c93d00515b0683251"
     },
     {
       "bytes": 896,
@@ -78,18 +78,25 @@
       "sha256": "e0f1405ef21b7d5482b7415a81f97d860cd4559871a8b86966cf7df69011134f"
     },
     {
-      "bytes": 2887,
+      "bytes": 3350,
       "mode": 493,
       "origin": "reviewed_source_or_docs",
       "path": "build-native-only.sh",
-      "sha256": "1c9b98285c1dbe1828da0290b364a7c85f7090036d38dd28212b79426c4e4549"
+      "sha256": "2e2ff301ea2859a10728e77a7301261b14e5c80fbe53e8c395f071cf5b001339"
     },
     {
-      "bytes": 21607,
+      "bytes": 539,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "compiler-pins.json",
+      "sha256": "92d59fea33b79eb6cd341fb30d8246f6fa34c32b738373f8e65b532a14e42329"
+    },
+    {
+      "bytes": 21721,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "doctor.py",
-      "sha256": "47f5eb6b9ba0046189fe026653d34886e45d34ebe7a63c44d26c02394071b20e"
+      "sha256": "a90eaed89a45efc5ae8afe6ee7fc499f3957400800b783ff434471f981f34ba5"
     },
     {
       "bytes": 274,
@@ -239,18 +246,18 @@
       "sha256": "7698008b3b4058a7049346a3ff8d43f578ddaf0b56da0ee336ba80fbfa303593"
     },
     {
-      "bytes": 208,
+      "bytes": 308,
       "mode": 420,
       "origin": "qualification_evidence",
       "path": "evidence/regression-platform.txt",
-      "sha256": "c5af99f37834dd95c96e39d5c36ebe368597a5b0a6f77ac70624f0b6c73d9110"
+      "sha256": "846536c73483b0bde7d44e4a8b98516a65a6b47d0b8577f4212f2d2606178213"
     },
     {
-      "bytes": 4302,
+      "bytes": 4301,
       "mode": 420,
       "origin": "qualification_evidence",
       "path": "evidence/regression.txt",
-      "sha256": "e243a1738a427708067249e00e5c34dced757ede5a2b920246c535c52cd7e85f"
+      "sha256": "f22a44907d0e90f41f0df0dedddd22d842c9399e23e7c685d0c0d79d37114a37"
     },
     {
       "bytes": 1678,
@@ -260,11 +267,11 @@
       "sha256": "23cbf3cad9f8b116524cc2c5e2602d364a500dd651b9965d13aac6805bd44302"
     },
     {
-      "bytes": 1250,
+      "bytes": 2132,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "fat_health.py",
-      "sha256": "f49339edc1235868228b7d847d21cbba73007d7862d76c3d10093aee494b1c24"
+      "sha256": "b541109140927ba3a5f5f2c9c4f37886de92cf0019cc07116ef8e022789adc0b"
     },
     {
       "bytes": 628056,
@@ -309,11 +316,25 @@
       "sha256": "a087bc4c02b448643e020084318a61e81e4193b35f0341412d3c9b4afecd2f66"
     },
     {
-      "bytes": 3404,
+      "bytes": 6505,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "install.py",
+      "sha256": "c8905ea100d7c9c2db078dfd1031317cf5247b685a438fde9f74813dac726b8b"
+    },
+    {
+      "bytes": 3674,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "native_runtime.py",
-      "sha256": "2c9c7664b71fcaf17f08d216fc4903fb27b806ebc83b1fc15401671d2a6590ed"
+      "sha256": "d3b2254b42724761fc5d878ce6d51153f93f9c9dcf8643b9b0322114f2a5158f"
+    },
+    {
+      "bytes": 992,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "platform_profile.py",
+      "sha256": "bda2c0d72e9182800a49854e3036264cf01db4d9ac4e2b904a5f035d716ac3bb"
     },
     {
       "bytes": 32575,
@@ -323,11 +344,11 @@
       "sha256": "c489c426410d62731f1e19d7128f38d6ebed82cc9076033f46c65033fcf968db"
     },
     {
-      "bytes": 2308,
+      "bytes": 2289,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "proof_gate.py",
-      "sha256": "ae0679902852ef1d00b37d8dd9770e4f7f913a8e85b31b9557564fe5ae44eab6"
+      "sha256": "bb609c21be97398231650d9b7c505cbb34a6a5595c352674f7ea5f7ac8379f12"
     },
     {
       "bytes": 608024,
@@ -358,25 +379,25 @@
       "sha256": "309d4ac912be43f6c546c0fd7d451810bd27c6c5ca672c926b8bd7bb8443d85c"
     },
     {
-      "bytes": 582,
+      "bytes": 611,
       "mode": 420,
       "origin": "build_output",
       "path": "release-identity.json",
-      "sha256": "c9a4d5898d4038e530164acacdfc6e029c7cbaa7477daefc4c361b839670a94c"
+      "sha256": "67cbfd125d8910f5f1b866d68938e524b83317074e157c1e02b242c221a2c25d"
     },
     {
-      "bytes": 516,
+      "bytes": 642,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "release_identity.py",
-      "sha256": "e330f3a4f00a5802552d759dd4d042b93906658e3f879f3e48b6ec88930079af"
+      "sha256": "21c84bb7270005586aee0ca83ffea2506343f7464a5d93708fd5bf216e211124"
     },
     {
-      "bytes": 4265,
+      "bytes": 5175,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "release_spec.py",
-      "sha256": "ce3abe44492c598776109ce2e1d3c6f2592adfa936cd9fe70ab7508945c08dbb"
+      "sha256": "b98a0f1e1f93fe7a60c7848891f392ab99225e3a755c5d408e0c0579903c2407"
     },
     {
       "bytes": 2495,
@@ -386,11 +407,18 @@
       "sha256": "e8ff89d006bf73c0a4878e0c6e79b722675ed17ca95a6a9eb157296a1b4f6afb"
     },
     {
-      "bytes": 21968,
+      "bytes": 22631,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "test_doctor.py",
-      "sha256": "71c5bb29168441e162bcacaf8005fd014e4bc49a8034e95102138e4264a3d38e"
+      "sha256": "970c6eabfe36563e0869f4e8c29efebda469db56900cbe3423f9bb62321628aa"
+    },
+    {
+      "bytes": 2406,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "test_platform.py",
+      "sha256": "da5c78514b8af894f0000d7d29ef4b5074e92c9e98bc270a7722c7db2063bf80"
     }
   ],
   "generated_metadata": [

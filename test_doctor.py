@@ -117,7 +117,7 @@ def geometry_cases(t):
 
     isolated = t/"missing-native"
     isolated.mkdir()
-    for name in (launcher.name, "doctor.py", "native_runtime.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core"):
+    for name in (launcher.name, "doctor.py", "native_runtime.py", "platform_profile.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core"):
         shutil.copy2(launcher.with_name(name), isolated)
     path = t/"native-required.img"
     path.write_bytes(synthetic())
@@ -185,7 +185,7 @@ def assurance_cases(t):
 
     isolated = t/"missing-partitions"
     isolated.mkdir()
-    for name in (launcher.name, "doctor.py", "native_runtime.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core", "gpt-header-core"):
+    for name in (launcher.name, "doctor.py", "native_runtime.py", "platform_profile.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core", "gpt-header-core"):
         shutil.copy2(launcher.with_name(name), isolated)
     result = subprocess.run([str(isolated/launcher.name), str(path), "--json"],
                             capture_output=True, text=True, timeout=5)
@@ -293,13 +293,23 @@ def independent_fat_cases(t):
         volume[start:start+3]=b"\xf0\xff\xff"
     p=t/"clean-fat.img"
     p.write_bytes(volume)
-    if check_fat_file(p)!="checked_clean":
-        raise AssertionError("independent macOS checker did not accept the FAT12 control")
-    volume[:3]=bytes(3)
+    tool=os.environ.get("IMAGE_DOCTOR_TEST_FAT_TOOL")
+    if sys.platform.startswith("linux"):
+        formatter=Path(tool).with_name("mkfs.fat") if tool else Path("/usr/sbin/mkfs.fat")
+        if not formatter.is_file():
+            raise AssertionError("native FAT fixture formatter is unavailable")
+        subprocess.run([str(formatter),"-F","12",str(p)],check=True,stdout=subprocess.DEVNULL,timeout=15)
+        volume=bytearray(p.read_bytes())
+    if check_fat_file(p,tool)!="checked_clean":
+        raise AssertionError("independent native FAT checker did not accept the FAT12 control")
+    if sys.platform.startswith("linux"):
+        volume[11:13]=bytes(2)  # invalid bytes-per-sector; actual independent checker refuses
+    else:
+        volume[:3]=bytes(3)
     p.write_bytes(volume)
-    if check_fat_file(p)!="checker_failed":
-        raise AssertionError("independent macOS checker accepted invalid FAT boot jump")
-    print("PASS independent FAT checker: clean control and damaged boot jump")
+    if check_fat_file(p,tool)!="checker_failed":
+        raise AssertionError("independent native FAT checker accepted invalid FAT metadata")
+    print("PASS independent FAT checker: clean control and damaged metadata")
 
 def review_hardening_cases(t):
     for sector in (512,4096):

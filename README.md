@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.1.0 Platform Preview** | Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.2.0 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -26,7 +26,7 @@ Five original **Anubis** modules enforce selected arithmetic and policy invarian
 
 ## Quick start
 
-Use the Apple silicon reference package or compile the source with the pinned toolchain below. Python 3 is required. For the packaged application, extract the ZIP to a trusted local directory, keep all files together, and run the launcher from Terminal. Do not bypass macOS security warnings for an untrusted download. Optional e2fsck is separate. No server, account, network or API key is required for ordinary inspection.
+Use the platform-specific reference package or compile the same source with the pinned toolchain below. Python 3.9+ is required. Linux x86-64 and macOS ARM64 use the same source and CLI; packages contain the correct native cores for their host. ARM64 Linux and Intel macOS are not yet qualified. For the packaged application, extract the ZIP to a trusted local directory, keep all files together, and run the launcher from Terminal. Do not bypass macOS security warnings for an untrusted download. Optional e2fsck is separate. No server, account, network or API key is required for ordinary inspection.
 
 ```sh
 ./'VM Image Doctor.command' IMAGE --json
@@ -42,6 +42,10 @@ hard links or the same file and checks both paths for observed changes.
 Different lengths are reported separately from the first mismatched byte.
 A structural pass is not recovery approval. Never discard an original solely
 because a hash, filesystem inspection, or structural check passed.
+
+## First Light installation
+
+Run `python3 install.py --archive PACKAGE.zip --sha256 EXPECTED_DIGEST` to preview the detected platform and install destination. Add `--apply` to perform a per-user installation after validating the exact archive digest and package inventory. The installer refuses existing destinations and runs a live known-answer image inspection before reporting `ready`; it does not install privileged software or edit shell configuration. For network installation omit `--archive` and specify the same release asset digest. Choose the verified platform asset from the release page; the installer selects the filename using the detected host. A missing optional filesystem checker is reported explicitly. Linux uses `dosfstools` (`fsck.fat -n`) and `e2fsprogs` (`e2fsck -f -n`) against bounded scratch copies; macOS uses its native FAT checker and optional e2fsck. No checker runs directly on the source image.
 
 ## What is verified
 
@@ -83,7 +87,7 @@ profile are explicitly reported as not checked.
 ## Compile, qualify, seal
 
 Run `build-native-only.sh /absolute/compiler /absolute/rust-bin /absolute/new-output`
-on Apple silicon with the pinned compiler and Rust 1.100.1 (see
+on a qualified host with the exact platform compiler and Rust version in `compiler-pins.json` (see
 `evidence/compiler-provenance.txt`). The fresh build produces the five native
 cores, identity metadata, exact proof records and the regression suite. It
 includes the qualification scripts but does not invent real-image results or
@@ -103,6 +107,8 @@ separately can authenticate exact bytes to that reference, not establish the
 publisher's identity independently. Independent bit-identical native rebuilds
 and source-to-binary equivalence are not established.
 
+The Linux compiler is built from the same pinned source using the pinned Rust nightly and no optional zk proving backend. The generated native Rust build may resolve dependencies via Cargo; an independently reproducible source-to-binary build is not established.
+
 The optional `audit_obligations.py` takes a separate Z3 executable only to
 cross-check compiler-emitted formulas; it is not a product dependency.
 
@@ -118,14 +124,14 @@ so full recovery stays incomplete. The generic state-transition component is
 tested but is not yet a complete restore workflow.
 
 Qualification now requires all advertised sources, cores, tools, documentation,
-proof records, tests, and the current ARM64 smoke receipt before it will seal.
+proof records, tests, and a platform-specific recovery status receipt before it will seal. On macOS ARM64, the pinned historical PureDarwin boot receipt is checked; Linux x86-64 requires actual clean/damaged ext tests and explicitly records guest recovery as not tested.
 It validates their presence, modes and evidence links; it cannot independently
 attest that a third party actually ran the tests or generated a receipt.
 
 Large filesystem images require a stable independent destination with
 enough storage and a qualified large-image checker. Do not raise the 1 GiB
 scratch cap or run a checker directly on the original as a workaround.
-No GUI, QCOW2 internals, project-specific restore, or DUAT integration is
+No GUI, QCOW2 internals, project-specific restore or backup-manager integration is
 included in this preview. The full application remains local and does not
 delete or publish backups.
 

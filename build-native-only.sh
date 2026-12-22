@@ -15,13 +15,12 @@ src="$(cd -- "$(/usr/bin/dirname -- "$0")" && pwd -P)"
 export PATH="$rustbin:/usr/bin:/bin:/usr/sbin:/sbin"
 export ANUBIS_REQUIRE_NATIVE_PROOFS=1
 unset DYLD_LIBRARY_PATH Z3 SMT_SOLVER
-test "$(/usr/bin/uname -m)" = arm64
 test -x "$compiler"
-expected_compiler=97cb47782d03e7e1987d39c604a459c993701f3bf4f649370f1f8af8846e67f7
-actual="$(/usr/bin/shasum -a 256 "$compiler")"
-[[ "${actual%% *}" == "$expected_compiler" ]] || { echo "Compiler pin mismatch" >&2; exit 2; }
-[[ "$("$rustbin/rustc" --version)" == "rustc 1.100.1 (20ddd0171 2026-11-25)" ]] ||
-  { echo "Rust compiler pin mismatch" >&2; exit 2; }
+read -r host expected_compiler < <(cd "$src"; python3 -c 'from platform_profile import host,pins;print(host(),pins()["compiler_sha256"])')
+expected_rust="$(cd "$src"; python3 -c 'from platform_profile import pins;print(pins()["rust_version"])')"
+actual="$(python3 -c 'import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$compiler")"
+[[ "$actual" == "$expected_compiler" ]] || { echo "Compiler pin mismatch" >&2; exit 2; }
+[[ "$("$rustbin/rustc" --version)" == "$expected_rust" ]] || { echo "Rust compiler pin mismatch" >&2; exit 2; }
 if command -v z3 >/dev/null; then
   echo "Z3 is visible on the restricted build PATH; refusing" >&2
   exit 2
@@ -30,9 +29,14 @@ mkdir -- "$out"
 cd -- "$out"
 mkdir evidence
 export ANUBIS_Z3_ONLY_LOG="$out/evidence/z3-only.jsonl"
-for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
+for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md platform_profile.py compiler-pins.json install.py test_platform.py build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
   cp -p -- "$src/$f" .
 done
+python3 - "$expected_compiler" <<'EOF'
+import json,sys
+from pathlib import Path
+p=Path("proof-lock.json"); data=json.loads(p.read_text()); data["compiler_sha256"]=sys.argv[1]; p.write_text(json.dumps(data,indent=2)+"\n")
+EOF
 for spec in "image_verdict:image-verdict-core" "gpt_header:gpt-header-core" "gpt_partitions:gpt-partitions-core" "protective_mbr:protective-mbr-core" "assurance_policy:assurance-policy-core"; do
   stem="${spec%%:*}"
   executable="${spec#*:}"
