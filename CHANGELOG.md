@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3-preview — normal BIOS recovery and selected file evidence
+
+- Explicit trusted pinned raw Linux normal BIOS/bootloader recovery command, disposable copy with network disabled.
+- Fresh guest, Python known-answer and digest-pinned selected guest file verification; no arbitrary shell commands.
+- Bounded guest manifest and fail-closed stale, duplicate or mismatched response handling.
+
+
 ## 0.3.2-preview — QCOW2 consistency and UTM boot resources
 
 - Trusted digest-pinned disposable bundle checking through QEMU, without repair or arbitrary backing probing.

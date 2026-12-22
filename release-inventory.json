@@ -1,11 +1,11 @@
 {
   "files": [
     {
-      "bytes": 3352,
+      "bytes": 3747,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "CHANGELOG.md",
-      "sha256": "3e80b7346e38ed70fc77821dd677140b7478942345e7562b27b3e57bccece692"
+      "sha256": "6dc9c08a8bfd2594c8b29a65ce1dfab64015b1be542772611b86e09749149b0d"
     },
     {
       "bytes": 537,
@@ -22,11 +22,11 @@
       "sha256": "080285dc8fc1106a7d9b32e773fa26ebbff7e4f18fbf1759283fc41cb9678494"
     },
     {
-      "bytes": 20737,
+      "bytes": 23095,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "README.md",
-      "sha256": "e4a98be4c1dab33ddb8ab37e425b2ea4108ca4491efc4a8e56f57f0df5d1accc"
+      "sha256": "de96e40fa7d299481745227bd6e543c6f4290cc90149ae2228920f87f78ff5a6"
     },
     {
       "bytes": 896,
@@ -78,11 +78,11 @@
       "sha256": "e0f1405ef21b7d5482b7415a81f97d860cd4559871a8b86966cf7df69011134f"
     },
     {
-      "bytes": 4194,
+      "bytes": 4378,
       "mode": 493,
       "origin": "reviewed_source_or_docs",
       "path": "build-native-only.sh",
-      "sha256": "dd50b6cd19d8676c8411aec5e001a3130bedf5260493d076d726317ec4339bdd"
+      "sha256": "469ea0f42d4a486635eace9812b2aadd6984667b856dbfd90a70950293a923e6"
     },
     {
       "bytes": 11882,
@@ -99,11 +99,11 @@
       "sha256": "92d59fea33b79eb6cd341fb30d8246f6fa34c32b738373f8e65b532a14e42329"
     },
     {
-      "bytes": 24221,
+      "bytes": 24354,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "doctor.py",
-      "sha256": "d05e3eb5099296b49c97f80fdf24e418d1e40ce43a0e48e1a64100f8f2716136"
+      "sha256": "7f2d39f274649f4320cef7733fdd689ae2ed84071899f400ac7df16d2707d62b"
     },
     {
       "bytes": 274,
@@ -239,6 +239,13 @@
       "sha256": "47b46c04098c55554cbf0f6c258909281a8a8a55dab4ea838e1d4d6809b72f3a"
     },
     {
+      "bytes": 2096,
+      "mode": 420,
+      "origin": "qualification_evidence",
+      "path": "evidence/normal-boot-smoke.json",
+      "sha256": "a1cd251a66afc78395fe20aa58404549138f032151a2de8c123cc94f6fc25c48"
+    },
+    {
       "bytes": 268,
       "mode": 420,
       "origin": "compiler_evidence",
@@ -288,11 +295,11 @@
       "sha256": "97f7669891cf1cd3bb306713e0c07521e3eb15957bb8660343534aa72c8c4c8f"
     },
     {
-      "bytes": 7288,
+      "bytes": 8457,
       "mode": 420,
       "origin": "qualification_evidence",
       "path": "evidence/regression.txt",
-      "sha256": "eb8487c12e1953f0726e1a21ed6381a90416831b23a667ed48bec07adcffc96e"
+      "sha256": "b269110e5a0f87d962862d4e4b5457207e2b7ee9176ad0c460848904ba755fcc"
     },
     {
       "bytes": 4305,
@@ -355,7 +362,7 @@
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "install.py",
-      "sha256": "0db368888bd4a7b53dbfe459367f491b0134dbcbc97ff7ce4e500e2c55a7cb0a"
+      "sha256": "0a1a4e329d38102996401c947cfda2ab72d8633f8f96152f548757711af3ebb6"
     },
     {
       "bytes": 8884,
@@ -370,6 +377,13 @@
       "origin": "reviewed_source_or_docs",
       "path": "native_runtime.py",
       "sha256": "d3b2254b42724761fc5d878ce6d51153f93f9c9dcf8643b9b0322114f2a5158f"
+    },
+    {
+      "bytes": 9890,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "normal_recovery.py",
+      "sha256": "fce1156bfb60f79aa91199ac1fe9dcba194753ce49225b88c7b63bf845031e1e"
     },
     {
       "bytes": 992,
@@ -449,11 +463,11 @@
       "sha256": "21c84bb7270005586aee0ca83ffea2506343f7464a5d93708fd5bf216e211124"
     },
     {
-      "bytes": 9556,
+      "bytes": 10806,
       "mode": 420,
       "origin": "reviewed_source_or_docs",
       "path": "release_spec.py",
-      "sha256": "40c79821316bec211c10fa09f2aae613a8611bbe4e86585b7b7697e849e7dade"
+      "sha256": "b916bf8989a7e1fcb018c9b55e61354478b1db6c5ea9a496fa59b8a8b1fba4c6"
     },
     {
       "bytes": 2495,
@@ -482,6 +496,13 @@
       "origin": "reviewed_source_or_docs",
       "path": "test_linux_recovery.py",
       "sha256": "9f2cafcd5698606473279cd0522a0a6f7f8f735509f4d216e34bf878e3744269"
+    },
+    {
+      "bytes": 3295,
+      "mode": 420,
+      "origin": "reviewed_source_or_docs",
+      "path": "test_normal_recovery.py",
+      "sha256": "fc6dfffb81d6d123618f4512f9eeaa837c4187aa97a9257eddbc73c1cfc07edf"
     },
     {
       "bytes": 2406,

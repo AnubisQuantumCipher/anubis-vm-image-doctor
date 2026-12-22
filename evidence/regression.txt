@@ -153,3 +153,25 @@ PASS UTM macOS declared boot identity and storage present
 PASS UTM QEMU missing TPM state refused
 PASS UTM QEMU EFI and nonempty TPM state present
 PASS UTM QEMU custom arguments blocked
+PASS normal recovery guest manifest validated
+PASS normal recovery unsafe guest path refused
+PASS normal recovery unsafe guest path refused
+PASS normal recovery unsafe guest path refused
+PASS normal recovery unsafe guest path refused
+PASS normal recovery unsafe guest path refused
+PASS normal recovery unsafe guest path refused
+PASS normal recovery duplicate guest path refused
+PASS normal recovery excessive file size refused
+PASS normal recovery invalid file digest refused
+PASS normal recovery guest manifest pinned
+PASS normal recovery wrong manifest digest refused
+PASS normal recovery ordered fresh file response
+PASS normal recovery explicit guest content mismatch
+PASS normal recovery stale, repeated or incomplete response refused
+PASS normal recovery stale, repeated or incomplete response refused
+PASS normal recovery stale, repeated or incomplete response refused
+PASS normal recovery stale, repeated or incomplete response refused
+PASS normal recovery guest verifier reads exact bytes
+PASS normal recovery guest verifier detects same-size corruption
+PASS normal recovery guest verifier refuses symlinks
+PASS normal recovery generated guest verifier parses

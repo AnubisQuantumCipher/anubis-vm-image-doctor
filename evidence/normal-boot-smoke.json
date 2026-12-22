@@ -1,0 +1,50 @@
+{
+  "arbitrary_application_recovery": "not_tested",
+  "console_sha256": "58118934bd2657bd076c4ceaf532d4f7fa88048a962b822acc75a79c4c75ade4",
+  "filesystem_health": "not_tested",
+  "full_recovery_policy": "incomplete",
+  "guest_boot": "passed",
+  "guest_exit_code": 0,
+  "guest_manifest_sha256": "28519d37f082eb12ff73b4f9a8da2d80df5e25b8a149d315e62cc9dc724c1d10",
+  "independent_offline_filesystem_checks": "both_requested_checks_clean",
+  "independent_separate_normal_boot_trial": {
+    "console_sha256": "49bed5fe0e97809d1138886a83e7af4eb5e7736cbbca54e69bb9f17608628bb1",
+    "fresh_guest_response": "passed",
+    "guest_exit": 0,
+    "network": "disabled",
+    "normal_firmware_boot": "passed",
+    "original_unchanged": true,
+    "post_boot_filesystems": "both_requested_checks_clean",
+    "pre_boot_filesystems": "both_requested_checks_clean",
+    "python_known_answer": "passed",
+    "source_sha256": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db"
+  },
+  "native_policy_sha256": "f604cd1e4a214e087a9c6a461c45a64e58644e5788f1ac69c769532a4b1325f0",
+  "network": "disabled",
+  "normal_boot_smoke_policy": "passed",
+  "original_unchanged": "passed",
+  "python_known_answer": "passed",
+  "qemu_version": "10.0.13",
+  "reference_guest_manifest": {
+    "files": [
+      {
+        "bytes": 286,
+        "path": "/usr/lib/os-release",
+        "sha256": "dc9c3051d3ba0ff2fd430e1698fa4e223e4a20625fbc200975cb5c3ed56dff79"
+      },
+      {
+        "bytes": 6832784,
+        "path": "/usr/bin/python3.13",
+        "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+      }
+    ],
+    "schema": 1
+  },
+  "reference_origin": "read-only debugfs extraction from the publisher-checksum-matched public Debian 13 raw root filesystem",
+  "runner_sha256": "fce1156bfb60f79aa91199ac1fe9dcba194753ce49225b88c7b63bf845031e1e",
+  "scope": "linux_x86_64_normal_bios_smoke",
+  "selected_guest_file_count": 2,
+  "selected_guest_files": "passed",
+  "source_sha256": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db",
+  "tested_platform": "Debian 13 x86-64"
+}

@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.2 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.3 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -281,3 +281,37 @@ or a recovery verdict. The supported field names follow
 [Apple Mac platform configuration](https://github.com/utmapp/UTM/blob/main/Configuration/UTMAppleConfigurationMacPlatform.swift),
 [QEMU configuration](https://github.com/utmapp/UTM/blob/main/Configuration/UTMQemuConfigurationQEMU.swift)
 and [UTM package filenames](https://github.com/utmapp/UTM/blob/main/Configuration/QEMUConstant.swift).
+
+## Opt-in normal BIOS recovery and selected guest-file verification
+
+The Linux x86-64 `linux-normal-recovery-smoke` command is a separate profile
+from direct-kernel recovery. It boots the exact verified disposable raw
+disk through QEMU's supplied BIOS and the disk's own bootloader, with
+no direct kernel or initrd arguments, no network devices and no host
+directory sharing. The public test profile requires an offline trusted
+Linux cloud-init capable guest. It adds a temporary NoCloud seed to
+the disposable run, without changing the original disk, and checks a
+fresh ordered guest boot response, Python SHA-256 known-answer test,
+and selected guest-file byte counts and SHA-256 values against an
+independently pinned manifest. The guest must shut down cleanly and the
+original source is rehashed.
+
+Run `python3 doctor.py linux-normal-recovery-smoke --help` for required
+explicit input, trusted tool digests, firmware and scratch paths. The
+manifest is a local JSON object with schema 1 and a files list of
+`{"path":"/absolute/guest/file","bytes":123,"sha256":"64-lowercase-hex-digits"}`
+records. Each path must refer to a regular non-symlink file within the guest;
+no arbitrary guest shell commands are accepted. Maximum 64 manifest entries,
+32 MiB per selected file, 64 MiB cumulative selected file bytes. The command
+checks the root disk and tool fingerprints, limits guest console and runtime,
+and requires explicitly trusted firmware and guest. It is not a security
+sandbox for unknown hostile images. Tool fingerprints do not authenticate all
+dynamic library or firmware dependencies.
+
+This profile covers normal **BIOS** boot and explicitly selected files; it
+does not qualify UEFI or saved-state recovery, arbitrary application behavior,
+or all guest filesystems. Independent filesystem health checks remain
+separate. The current release records an explicit smoke profile rather than
+marking complete recovery as proven.
+
+Public Debian 13 x86-64 evidence: the normal BIOS/GRUB trial and fresh Python test passed; an independent offline check found both requested filesystems clean before and after that separate disposable trial. The second normal-boot run verified two selected guest file digests, including the Python interpreter, then exited zero. The original public source hash matched in both trials. See `evidence/normal-boot-smoke.json`.
