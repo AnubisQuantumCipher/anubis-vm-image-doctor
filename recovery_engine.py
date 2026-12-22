@@ -33,6 +33,7 @@ class Profile:
     description: str
     firmware: str
     sqlite: bool = False
+    service: bool = False
 
 
 BIOS = Profile("linux-normal-recovery-smoke", "linux_x86_64_normal_bios_smoke",
@@ -44,7 +45,10 @@ SECURE = Profile("linux-secure-boot-recovery-smoke", "linux_x86_64_secure_boot_s
 SQLITE = Profile("linux-sqlite-recovery-smoke", "linux_x86_64_sqlite_recovery_smoke",
                  "sqlite_recovery_smoke_policy", "Secure Boot and bounded SQLite recovery",
                  "secure", True)
-PROFILES = (BIOS, UEFI, SECURE, SQLITE)
+SERVICE = Profile("linux-service-recovery-smoke", "linux_x86_64_service_recovery_smoke",
+                  "service_recovery_smoke_policy", "Secure Boot and bounded systemd HTTP service recovery",
+                  "secure", service=True)
+PROFILES = (BIOS, UEFI, SECURE, SQLITE, SERVICE)
 
 
 def render_guest(template, nonce, manifest):
@@ -103,6 +107,9 @@ def parser(profile):
     if profile.sqlite:
         p.add_argument("--sqlite-manifest", type=Path, required=True)
         p.add_argument("--sqlite-manifest-sha256", required=True)
+    if profile.service:
+        p.add_argument("--service-manifest",type=Path,required=True)
+        p.add_argument("--service-manifest-sha256",required=True)
     p.add_argument("--timeout-seconds", type=int, default=540)
     p.add_argument("--trusted-guest", action="store_true", required=True)
     return p
@@ -118,6 +125,8 @@ def initial_report(profile):
         report["secure_boot" if profile.firmware == "uefi" else "guest_secure_boot"] = "not_tested"
     if profile.sqlite:
         report["sqlite_application_recovery"] = "not_tested"
+    if profile.service:
+        report["service_application_recovery"] = "not_tested"
     return report
 
 
@@ -181,7 +190,7 @@ def verify_originals(staged, report, profile):
     need(not errors, "original input verification failed: "+"; ".join(errors))
 
 
-def execute_guest(a, profile, manifest, sqlite_profile, seed_builder, report):
+def execute_guest(a, profile, manifest, application_profile, seed_builder, report):
     q_sig = pinned_tool(a.qemu,a.qemu_sha256)
     seed_sig = pinned_tool(a.seed_tool,a.seed_tool_sha256)
     with tempfile.TemporaryDirectory(prefix="doctor-recovery-",dir=a.scratch_dir) as temp:
@@ -193,8 +202,8 @@ def execute_guest(a, profile, manifest, sqlite_profile, seed_builder, report):
             if profile.firmware != "bios":
                 prepare_firmware(a,work,staged)
             nonce = secrets.token_hex(24)
-            if profile.sqlite:
-                seed_builder(work,nonce,manifest,sqlite_profile,str(a.seed_tool))
+            if profile.sqlite or profile.service:
+                seed_builder(work,nonce,manifest,application_profile,str(a.seed_tool))
             else:
                 seed_builder(work,nonce,manifest,str(a.seed_tool))
             need(pinned_tool(a.seed_tool,a.seed_tool_sha256) == seed_sig,"seed tool changed")
@@ -210,11 +219,12 @@ def status(value):
     return {"passed":PASSED,"failed":FAILED}.get(value,BLOCKED)
 
 
-def observe(a, profile, manifest, sqlite_profile, console, code, nonce, report):
+def observe(a, profile, manifest, application_profile, console, code, nonce, report):
     from normal_recovery import file_response
     from uefi_recovery import firmware_response
     from secureboot_recovery import secure_response
     from app_recovery import sqlite_response
+    from service_recovery import service_response
 
     boot, app = responses(console,nonce)
     files = file_response(console,nonce)
@@ -232,7 +242,12 @@ def observe(a, profile, manifest, sqlite_profile, console, code, nonce, report):
         sqlite = sqlite_response(console,nonce)
         states.append(status(sqlite))
         report.update(sqlite_application_recovery=sqlite,sqlite_manifest_sha256=a.sqlite_manifest_sha256,
-                      sqlite_check_count=len(sqlite_profile["checks"]))
+                      sqlite_check_count=len(application_profile["checks"]))
+    if profile.service:
+        service=service_response(console,nonce)
+        states.append(status(service))
+        report.update(service_application_recovery=service,service_manifest_sha256=a.service_manifest_sha256,
+                      service_endpoint_count=len(application_profile["checks"]))
     states += [status(files),PASSED if code == 0 else FAILED]
     summary = decide(*states)
     report.update(guest_boot="passed" if boot else "not_observed",
@@ -247,15 +262,20 @@ def observe(a, profile, manifest, sqlite_profile, console, code, nonce, report):
 def cli(argv, profile, seed_builder):
     from normal_recovery import load_manifest
     from app_recovery import load_sqlite_manifest
+    from service_recovery import load_service_manifest
 
     a = parser(profile).parse_args(argv)
     report = initial_report(profile)
     try:
         validate_resources(a,profile)
         manifest = load_manifest(a.guest_manifest,a.guest_manifest_sha256)
-        sqlite_profile = load_sqlite_manifest(a.sqlite_manifest,a.sqlite_manifest_sha256) if profile.sqlite else None
-        console, code, nonce = execute_guest(a,profile,manifest,sqlite_profile,seed_builder,report)
-        result = observe(a,profile,manifest,sqlite_profile,console,code,nonce,report)
+        application_profile = None
+        if profile.sqlite:
+            application_profile = load_sqlite_manifest(a.sqlite_manifest,a.sqlite_manifest_sha256)
+        elif profile.service:
+            application_profile = load_service_manifest(a.service_manifest,a.service_manifest_sha256)
+        console, code, nonce = execute_guest(a,profile,manifest,application_profile,seed_builder,report)
+        result = observe(a,profile,manifest,application_profile,console,code,nonce,report)
     except (OSError,ValueError,RuntimeError,KeyError,TypeError,RecursionError,subprocess.SubprocessError) as exc:
         report.update(error=str(exc))
         report[profile.policy] = "incomplete"

@@ -255,6 +255,11 @@ PASS shared recovery secure enforcement linux-sqlite-recovery-smoke
 PASS shared recovery profile only linux-sqlite-recovery-smoke
 PASS shared recovery nonzero exit refused linux-sqlite-recovery-smoke
 PASS shared recovery missing guest response refused linux-sqlite-recovery-smoke
+PASS shared recovery isolation secure service
+PASS shared recovery secure enforcement linux-service-recovery-smoke
+PASS shared recovery profile only linux-service-recovery-smoke
+PASS shared recovery nonzero exit refused linux-service-recovery-smoke
+PASS shared recovery missing guest response refused linux-service-recovery-smoke
 PASS shared recovery literal path preserved
 PASS shared recovery literal path preserved
 PASS shared recovery literal path preserved
@@ -298,3 +303,54 @@ PASS installer preflight refuses mixed native architecture
 PASS unsupported operating system and CPU refused
 PASS unsupported operating system and CPU refused
 PASS unsupported operating system and CPU refused
+PASS service manifest validated
+PASS service arbitrary unit selector refused
+PASS service arbitrary unit selector refused
+PASS service arbitrary unit selector refused
+PASS service arbitrary unit selector refused
+PASS service invalid port refused
+PASS service invalid port refused
+PASS service invalid port refused
+PASS service invalid port refused
+PASS service external or unsafe path refused
+PASS service external or unsafe path refused
+PASS service external or unsafe path refused
+PASS service external or unsafe path refused
+PASS service external or unsafe path refused
+PASS service external or unsafe path refused
+PASS service resource or digest limit enforced
+PASS service resource or digest limit enforced
+PASS service resource or digest limit enforced
+PASS service duplicate endpoint refused
+PASS service manifest independently pinned
+PASS service wrong manifest digest refused
+PASS service exact body digest
+PASS service same-length wrong data rejected
+PASS service redirect refused
+PASS service truncated body rejected
+PASS service ambiguous or over-budget response blocked
+PASS service ambiguous or over-budget response blocked
+PASS service ambiguous or over-budget response blocked
+PASS service ambiguous or over-budget response blocked
+PASS service ambiguous or over-budget response blocked
+PASS service ambiguous or over-budget response blocked
+PASS service connection timeout blocked
+PASS service running unit and PID observed
+PASS service probe never starts or restarts unit
+PASS service inactive or missing unit refused
+PASS service inactive or missing unit refused
+PASS service unit output budget
+PASS service loopback listener owned by MainPID
+PASS service probe refuses unrelated listener
+PASS service wildcard listener refused
+PASS service restarted PID cannot pass
+PASS service bounded stable live observation
+PASS service ordered fresh response
+PASS service distinct negative reply
+PASS service blocked not passed
+PASS service stale duplicate premature or insecure reply refused
+PASS service stale duplicate premature or insecure reply refused
+PASS service stale duplicate premature or insecure reply refused
+PASS service stale duplicate premature or insecure reply refused
+PASS service template inserts literal paths once
+PASS service generated guest code parses

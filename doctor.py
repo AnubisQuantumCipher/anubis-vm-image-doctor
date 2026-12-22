@@ -461,6 +461,9 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["linux-sqlite-recovery-smoke"]:
         from app_recovery import cli
         sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["linux-service-recovery-smoke"]:
+        from service_recovery import cli
+        sys.exit(cli(sys.argv[2:]))
     if sys.argv[1:2] == ["bundle-diff"]:
         from bundle_diff import cli
         sys.exit(cli(sys.argv[2:]))

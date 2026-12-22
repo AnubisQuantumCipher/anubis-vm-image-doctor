@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.9-preview
+
+- Add declarative Secure Boot systemd/loopback HTTP service recovery. Require
+  a running service, stable main PID and owned loopback listener alongside
+  exact bounded response body hashes and the existing boot/file checks.
+- Qualify a real persisted service reading a restored SQLite ledger; an
+  incorrect expected response digest must fail. Preserve original sources.
+- Retain all historical receipts via exact archived prior implementation
+  files, and preserve the native Anubis proof lock.
+
+
 ## 0.3.8-preview
 
 - Qualify native Linux ARM64 inspection and per-user installation on a Debian

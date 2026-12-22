@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.8 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.9 Platform Preview** | Linux x86-64, Linux ARM64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -486,3 +486,44 @@ recovery execution (the latter remains restricted to Linux x86-64). The
 evidence records the tested Debian version and the public disk fixture.
 Other ARM64 distributions, including Omarchy, require their own install
 validation; generic platform selection does not establish distribution support.
+
+
+### Systemd loopback service recovery
+
+The opt-in `linux-service-recovery-smoke` profile extends the same pinned
+Secure Boot Linux x86-64 recovery workflow to a pre-existing service. Supply
+all the regular Secure Boot profile arguments, plus `--service-manifest FILE`
+and `--service-manifest-sha256 DIGEST`. The manifest schema is:
+
+```json
+{
+  "schema": 1,
+  "unit": "example.service",
+  "port": 18672,
+  "checks": [
+    {"path": "/health", "bytes": 18, "sha256": "<independent 64-hex SHA-256>"}
+  ]
+}
+```
+
+The required SHA-256 values and lengths must be obtained from a trusted
+reference, not from the candidate under test. Include the service executable,
+unit and critical data files in the separately pinned guest-file manifest.
+The guest probe observes a running systemd service, requires its stable main
+PID to own the exact IPv4 loopback TCP listener, and compares the exact
+HTTP 200 response bodies of one to four declared endpoints. The probe never
+starts, restarts or changes the service; the service must already be enabled
+in the restored VM. It can only perform GET on 127.0.0.1, ports 1024–65535;
+external hosts, redirects, ambiguous lengths, unsupported encodings and
+unbounded bodies are refused. Maximum response body is 64 KiB and the entire
+probe has a 25-second deadline. Network hardware remains disabled in the VM.
+
+A real fixture is a systemd-managed, unprivileged local JSON service persisted
+in a disposable copy of the public Debian disk, reading the offline-created
+SQLite ledger. Both service source and unit are pinned alongside its database
+and selected guest files. The positive test checks health and exact ledger
+data; the wrong expected ledger hash must fail even if the service starts
+and the restored disk matches. This is evidence of those specified service
+operations, not a general proof that any application, all its data, or an
+entire recovery environment is healthy. Linux ARM64 and macOS inspect disks
+and run portable protocol tests but do not execute this guest profile.

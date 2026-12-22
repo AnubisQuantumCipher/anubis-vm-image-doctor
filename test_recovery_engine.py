@@ -31,6 +31,8 @@ def evidence_gate_controls():
                "sqlite_guest.py", "assurance.py", "qcow_check.py", "bundle.py",
                "native_runtime.py", "release_identity.py", "doctor.py")
     by_path = {n:{"sha256":hashlib.sha256(Path(n).read_bytes()).hexdigest()} for n in sources}
+    archived={"doctor.py":"evidence/doctor-v038.txt","recovery_engine.py":"evidence/recovery_engine-v038.txt"}
+    by_path.update({n:{"sha256":hashlib.sha256(Path(n).read_bytes()).hexdigest()} for n in archived.values()})
     history = Path("evidence")
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -44,7 +46,7 @@ def evidence_gate_controls():
         app = json.loads((ev/docs[3]).read_text())
         runs.update({"sqlite-positive":app["positive"],"sqlite-negative":app["negative"]})
         native = json.loads((ev/docs[4]).read_text())["linux_native_identity"]["native_sha256"]
-        fixture = {"sources":{n:v["sha256"] for n,v in by_path.items()},
+        fixture = {"sources":{n:by_path[archived.get(n,n)]["sha256"] for n in sources},
                    "tested_platform":"Debian 13 x86-64","native_policy_sha256":native["assurance-policy-core"],
                    "runs":runs,"exit_codes":dict.fromkeys(runs,0)}
         fixture["exit_codes"]["sqlite-negative"] = 3
@@ -72,7 +74,7 @@ def evidence_gate_controls():
 def main():
     a=SimpleNamespace(qemu=Path("/tool/qemu"),firmware_dir=Path("/firmware"),bios=Path("/firmware/bios"),
           expected_sha256="a"*64,guest_manifest_sha256="b"*64,ovmf_code_sha256="c"*64,
-          ovmf_vars_sha256="d"*64,sqlite_manifest_sha256="e"*64)
+          ovmf_vars_sha256="d"*64,sqlite_manifest_sha256="e"*64,service_manifest_sha256="f"*64)
     nonce="a"*48
     boot=f"IMAGE-DOCTOR-BOOT {nonce} Linux x86_64\n"
     fw=f"IMAGE-DOCTOR-FIRMWARE {nonce} UEFI\n"
@@ -80,17 +82,18 @@ def main():
     app=f"IMAGE-DOCTOR-APP {nonce} PASS\n"
     files=f"IMAGE-DOCTOR-FILES {nonce} PASS\n"
     sqlite=f"IMAGE-DOCTOR-SQLITE {nonce} PASSED\n"
+    service=f"IMAGE-DOCTOR-SERVICE {nonce} PASSED\n"
     for profile in engine.PROFILES:
         cmd=engine.command_line(a,profile)
         check(cmd[cmd.index("-nic")+1]=="none" and cmd[cmd.index("-monitor")+1]=="none" and
               "file=disk.raw,format=raw,if=virtio" in cmd and
               "file=seed.iso,format=raw,media=cdrom,readonly=on" in cmd,
-              "shared recovery isolation "+profile.firmware+(" sqlite" if profile.sqlite else ""))
+              "shared recovery isolation "+profile.firmware+(" sqlite" if profile.sqlite else " service" if profile.service else ""))
         check(("driver=cfi.pflash01,property=secure,value=on" in cmd)==(profile.firmware=="secure"),
               "shared recovery secure enforcement "+profile.command)
         console=(boot+(fw if profile.firmware!="bios" else "")+
                  (secure if profile.firmware=="secure" else "")+app+files+
-                 (sqlite if profile.sqlite else "")).encode()
+                 (sqlite if profile.sqlite else "")+(service if profile.service else "")).encode()
         report=engine.initial_report(profile)
         check(engine.observe(a,profile,[{}],{"checks":[{}]},console,0,nonce,report)==0
               and report[profile.policy]=="passed" and report["full_recovery_policy"]=="incomplete",

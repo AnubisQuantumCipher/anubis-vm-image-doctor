@@ -13,6 +13,8 @@ MANDATORY = EXECUTABLE | {
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
     "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "secureboot_recovery.py", "test_secureboot_recovery.py", "app_recovery.py", "sqlite_guest.py", "test_app_recovery.py", "bundle_diff.py", "test_review_fixes.py", "secure_boot_control.c", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "recovery_engine.py", "test_recovery_engine.py", "test_platform_selection.py", "evidence/recovery-engine-validation.json", "evidence/linux-arm64-qualification.json",
+    "service_guest.py", "service_recovery.py", "service_fixture.py", "service_fixture.service", "test_service_recovery.py",
+    "evidence/service-recovery-smoke.json", "evidence/doctor-v038.txt", "evidence/recovery_engine-v038.txt", "evidence/install-v038.txt",
     "evidence/normal_recovery-v036.txt", "evidence/uefi_recovery-v036.txt",
     "evidence/secureboot_recovery-v036.txt", "evidence/app_recovery-v036.txt",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
@@ -102,7 +104,8 @@ def validate_shared_recovery(root, by_path):
                     "sqlite_guest.py", "assurance.py", "qcow_check.py", "bundle.py",
                     "native_runtime.py", "release_identity.py", "doctor.py")
     linux = json.loads((root/"evidence/real-image-build-reference.json").read_text())["linux_native_identity"]
-    if (record.get("sources") != {n:by_path[n]["sha256"] for n in source_names}
+    archived={"doctor.py":"evidence/doctor-v038.txt","recovery_engine.py":"evidence/recovery_engine-v038.txt"}
+    if (record.get("sources") != {n:by_path[archived.get(n,n)]["sha256"] for n in source_names}
             or record.get("native_policy_sha256") != linux["native_sha256"]["assurance-policy-core"]
             or record.get("tested_platform") != "Debian 13 x86-64"):
         raise ValueError("shared recovery execution provenance mismatch")
@@ -157,10 +160,11 @@ def validate_arm64_qualification(root, by_path):
                "doctor.py", "native_runtime.py", "release_identity.py", "compiler-pins.json",
                "proof_gate.py", "test_doctor.py")
     expected_compiler = pins_all["linux-arm64"]
+    archived={"doctor.py":"evidence/doctor-v038.txt","install.py":"evidence/install-v038.txt"}
     if (data.get("platform") != "linux-arm64" or data.get("machine") != "aarch64"
             or data.get("distribution") != "Debian GNU/Linux 13 (trixie)"
             or data.get("compiler") != expected_compiler
-            or data.get("sources") != {n:by_path[n]["sha256"] for n in sources}
+            or data.get("sources") != {n:by_path[archived.get(n,n)]["sha256"] for n in sources}
             or identity.get("platform") != "linux-arm64"
             or set(identity["native_sha256"]) != BINARIES
             or any(not re.fullmatch(r"[0-9a-f]{64}",v) for v in identity["native_sha256"].values())
@@ -193,6 +197,61 @@ def validate_arm64_qualification(root, by_path):
             or any(x["checks"]["boot"] != "not_tested" or x["checks"]["restore"] != "not_tested" for x in (good,match,bad))
             or data["exit_codes"] != {"inspection":0,"copy_match":0,"copy_mismatch":3}):
         raise ValueError("missing or inconsistent ARM64 public-image inspection controls")
+
+
+def validate_service_recovery(root,by_path):
+    record=json.loads((root/"evidence/service-recovery-smoke.json").read_text())
+    sources=("doctor.py","recovery_engine.py","service_recovery.py","service_guest.py",
+             "service_fixture.py","service_fixture.service","normal_recovery.py",
+             "uefi_recovery.py","secureboot_recovery.py","linux_recovery.py",
+             "assurance.py","native_runtime.py","bundle.py","qcow_check.py")
+    linux=json.loads((root/"evidence/real-image-build-reference.json").read_text())["linux_native_identity"]
+    if (record.get("sources")!={n:by_path[n]["sha256"] for n in sources}
+            or record.get("native_policy_sha256")!=linux["native_sha256"]["assurance-policy-core"]
+            or record.get("tested_platform")!="Debian 13 x86-64"
+            or record.get("source_unchanged") is not True
+            or record.get("fixture_filesystem_health")!="both_requested_checks_clean"
+            or record.get("exit_codes")!={"positive":0,"negative":3}):
+        raise ValueError("service recovery provenance or fixture evidence mismatch")
+    pos,neg=record["positive"],record["negative"]
+    for r,status in ((pos,"passed"),(neg,"failed")):
+        if (r.get("scope")!="linux_x86_64_service_recovery_smoke" or r.get("service_recovery_smoke_policy")!=status
+                or r.get("service_application_recovery")!=status or r.get("service_endpoint_count")!=2
+                or r.get("network")!="disabled" or r.get("guest_exit_code")!=0
+                or r.get("full_recovery_policy")!="incomplete" or r.get("selected_guest_file_count")!=5
+                or any(r.get(k)!="passed" for k in ("guest_boot","python_known_answer","selected_guest_files",
+                   "guest_secure_boot","guest_firmware","original_unchanged","firmware_inputs_unchanged"))):
+            raise ValueError("service recovery guest evidence mismatch")
+    if (pos.get("source_sha256")!=neg.get("source_sha256")
+            or pos.get("guest_manifest_sha256")!=neg.get("guest_manifest_sha256")
+            or pos.get("service_manifest_sha256")==neg.get("service_manifest_sha256")
+            or pos.get("source_sha256")!=record.get("source_sha256")):
+        raise ValueError("service recovery positive and negative fixture mismatch")
+    health=record["fixture_inspection"]
+    if (health.get("build_id")!=linux["build_id"] or health.get("sha256")!=record["source_sha256"]
+            or health.get("verdict")!="STRUCTURAL PASS" or health["checks"]["copy_identity"]!="matched"
+            or health["checks"]["filesystem_health"]!="both_requested_checks_clean"
+            or health.get("original_disposal_authorized") is not False):
+        raise ValueError("service fixture inspection receipt mismatch")
+    manifests=record["manifests"]
+    positive_manifest=manifests["positive"]
+    negative_manifest=manifests["negative"]
+    expected_negative=json.loads(json.dumps(positive_manifest))
+    expected_negative["checks"][1]["sha256"]="0"*64
+    if (len(positive_manifest["checks"])!=2 or negative_manifest!=expected_negative
+            or positive_manifest["checks"][1]["sha256"]=="0"*64):
+        raise ValueError("service negative control must differ only in the expected ledger digest")
+    for name,r in (("positive",pos),("negative",neg)):
+        if digest((json.dumps(manifests[name],sort_keys=True)+"\n").encode())!=r["service_manifest_sha256"]:
+            raise ValueError("service manifest fingerprint mismatch")
+    guest=record["guest_manifest"]
+    if digest((json.dumps(guest,sort_keys=True)+"\n").encode())!=pos["guest_manifest_sha256"]:
+        raise ValueError("service guest manifest fingerprint mismatch")
+    files={r["path"]:r["sha256"] for r in guest["files"]}
+    if (files.get("/usr/local/lib/image-doctor-service-fixture.py")!=by_path["service_fixture.py"]["sha256"]
+            or files.get("/etc/systemd/system/image-doctor-demo.service")!=by_path["service_fixture.service"]["sha256"]
+            or files.get("/var/lib/image-doctor-demo.sqlite")!=record.get("database_sha256")):
+        raise ValueError("service fixture pins missing or substituted")
 
 
 def validate_release(root, rows):
@@ -286,6 +345,7 @@ def validate_release(root, rows):
         raise ValueError("missing or inconsistent SQLite application recovery evidence")
     validate_shared_recovery(root, by_path)
     validate_arm64_qualification(root, by_path)
+    validate_service_recovery(root,by_path)
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -314,5 +374,7 @@ def validate_release(root, rows):
             or "PASS shared recovery verifies all originals on error" not in regression
             or "PASS shared recovery wrong platform refused" not in regression
             or "PASS unsupported operating system and CPU refused" not in regression
-            or "PASS installer preflight refuses mixed native architecture" not in regression):
+            or "PASS installer preflight refuses mixed native architecture" not in regression
+            or "PASS service probe refuses unrelated listener" not in regression
+            or "PASS service distinct negative reply" not in regression):
         raise ValueError("assurance regression evidence missing")
