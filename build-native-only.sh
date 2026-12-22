@@ -29,7 +29,7 @@ mkdir -- "$out"
 cd -- "$out"
 mkdir evidence
 export ANUBIS_Z3_ONLY_LOG="$out/evidence/z3-only.jsonl"
-for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md platform_profile.py compiler-pins.json install.py test_platform.py build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
+for f in README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md platform_profile.py compiler-pins.json install.py qcow2_header.py test_reporting.py test_platform.py build-native-only.sh "VM Image Doctor.command" "Compare VM Copy.command" doctor.py native_runtime.py fat_health.py ext_health.py recovery_smoke.py audit_obligations.py qualification.py test_doctor.py proof_gate.py proof-lock.json release_identity.py image_verdict.anb gpt_header.anb gpt_partitions.anb protective_mbr.anb assurance_policy.anb assurance.py release_spec.py test_assurance.py; do
   cp -p -- "$src/$f" .
 done
 python3 - "$expected_compiler" <<'EOF'
@@ -55,5 +55,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -O test_doctor.py > evidence/regression.txt 2>
   { cat evidence/regression.txt >&2; exit 1; }
 PYTHONDONTWRITEBYTECODE=1 python3 -O test_assurance.py >> evidence/regression.txt 2>&1 ||
   { cat evidence/regression.txt >&2; exit 1; }
+PYTHONDONTWRITEBYTECODE=1 python3 -O test_reporting.py >> evidence/regression.txt 2>&1 || { cat evidence/regression.txt >&2; exit 1; }
 cat evidence/native-proof-summary.txt
 printf 'Native build and regression suite passed. Output: %s\n' "$out"

@@ -117,7 +117,7 @@ def geometry_cases(t):
 
     isolated = t/"missing-native"
     isolated.mkdir()
-    for name in (launcher.name, "doctor.py", "native_runtime.py", "platform_profile.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core"):
+    for name in (launcher.name, "doctor.py", "native_runtime.py", "platform_profile.py", "qcow2_header.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core"):
         shutil.copy2(launcher.with_name(name), isolated)
     path = t/"native-required.img"
     path.write_bytes(synthetic())
@@ -185,7 +185,7 @@ def assurance_cases(t):
 
     isolated = t/"missing-partitions"
     isolated.mkdir()
-    for name in (launcher.name, "doctor.py", "native_runtime.py", "platform_profile.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core", "gpt-header-core"):
+    for name in (launcher.name, "doctor.py", "native_runtime.py", "platform_profile.py", "qcow2_header.py", "assurance.py", "assurance-policy-core", "fat_health.py", "ext_health.py", "release-identity.json", "image-verdict-core", "protective-mbr-core", "gpt-header-core"):
         shutil.copy2(launcher.with_name(name), isolated)
     result = subprocess.run([str(isolated/launcher.name), str(path), "--json"],
                             capture_output=True, text=True, timeout=5)

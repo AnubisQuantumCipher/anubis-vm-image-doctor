@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.2.0 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.2.1 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -14,7 +14,7 @@ Image Doctor answers three separate questions: does a disk have the expected par
 | Primary and backup independent GPT arrays, CRCs, partition ranges and distinct EFI/ext markers | Implemented |
 | SHA-256 and byte-for-byte copy comparison (including first different byte) | Implemented |
 | FAT and ext-family recognition; optional independent health checks | Limited to documented scratch budgets |
-| QCOW2 | Container recognition only |
+| QCOW2 | Bounded header observations; internal structure not validated |
 | Isolated ARM64 PureDarwin boot challenge | Tested against pinned reference image |
 | Full recovery, application contents, arbitrary guest boot, large-filesystem health | Unverified / not included |
 
@@ -47,6 +47,10 @@ because a hash, filesystem inspection, or structural check passed.
 
 Run `python3 install.py --archive PACKAGE.zip --sha256 EXPECTED_DIGEST` to preview the detected platform and install destination. Add `--apply` to perform a per-user installation after validating the exact archive digest and package inventory. The installer refuses existing destinations and runs a live known-answer image inspection before reporting `ready`; it does not install privileged software or edit shell configuration. For network installation omit `--archive` and specify the same release asset digest. Choose the verified platform asset from the release page; the installer selects the filename using the detected host. A missing optional filesystem checker is reported explicitly. Linux uses `dosfstools` (`fsck.fat -n`) and `e2fsprogs` (`e2fsck -f -n`) against bounded scratch copies; macOS uses its native FAT checker and optional e2fsck. No checker runs directly on the source image.
 
+## Real-world image checks
+
+QCOW2 receipts identify version, virtual capacity, cluster size, flags and dependency presence from at most 104 header bytes. They never follow backing files or external data references and never imply that refcounts, allocation tables or guest data are verified. QCOW2 continues to require review even when the container download hash matches. Ext checks visit at most eight recognized volumes in sequence, with a default 1 GiB per-volume and 2 GiB total scratch-copy budget, and report each checked or blocked volume. A failed or skipped mandatory check prevents full acceptance. GPT receipts now distinguish failed, incomplete, one requested check category clean, both requested check categories clean, and not tested. It does not assert that every filesystem or application is healthy.
+
 ## What is verified
 
 - **Anubis:** five cores cover the verdict, GPT header geometry, partition
@@ -57,7 +61,7 @@ Run `python3 install.py --archive PACKAGE.zip --sha256 EXPECTED_DIGEST` to previ
   optional filesystem checks. Native subprocess I/O is capped; the Python
   adapter and its host are still trusted.
 - **EFI FAT and ext-family checks:** each optional checker runs non-repair mode
-  against a private temporary copy, maximum 1 GiB, with a free-space reserve.
+  against a private temporary copy, default maximum 1 GiB (larger opt-in ext budget), with a free-space reserve.
   ext uses a separately installed trusted `e2fsck` with `-f -n`; it is optional and
   not bundled. Distinct receipt states mean not requested, requested but
   blocked, unavailable/budget-limited, check reported errors, or clean.
@@ -128,10 +132,8 @@ proof records, tests, and a platform-specific recovery status receipt before it 
 It validates their presence, modes and evidence links; it cannot independently
 attest that a third party actually ran the tests or generated a receipt.
 
-Large filesystem images require a stable independent destination with
-enough storage and a qualified large-image checker. Do not raise the 1 GiB
-scratch cap or run a checker directly on the original as a workaround.
-No GUI, QCOW2 internals, project-specific restore or backup-manager integration is
+Larger ext checks are opt-in: `--ext-copy-budget-gib 4 --ext-timeout-seconds 300` permits up to 4 GiB of logical scratch copies in this inspection. Choose `--ext-scratch-dir /absolute/path/to/scratch` to use an external volume. Every copy must fit the available space plus a 2 GiB reserve, with repeated reserve checks and a finite deadline for copy plus checker. The explicit maximum is 16 TiB, not a claim of maximum-scale qualification. Original files are never passed to the external checker. A blocked, failed or timed-out check cannot qualify as clean.
+No GUI, QCOW2 mapping/refcount verification, project-specific restore or backup-manager integration is
 included in this preview. The full application remains local and does not
 delete or publish backups.
 
@@ -145,9 +147,8 @@ delete or publish backups.
    on the stable copy. Keep the VM's disk map and required boot/config files
    with the copy. A raw ext root alone is not an independently bootable disk.
 3. Qualify the large-filesystem checker separately. Run it on an isolated copy
-   under explicit time, CPU, memory and storage budgets. Record blocked,
-   unavailable and failed separately. Do not change the current small limit
-   just to get a green result.
+   under explicit time and storage budgets and qualified checker resource limits. Record blocked,
+   unavailable and failed separately. Use only a budget backed by real available scratch storage; never report a skipped check as a pass.
 4. Boot a disposable restored set with networking disabled. Run project-specific
    checks against known-good baselines: query restored data, build a known
    software fixture, and run known-answer tests. Record each tool

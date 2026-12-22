@@ -15,8 +15,9 @@ import sys
 import uuid
 import zlib
 from native_runtime import identity, run_core
+from qcow2_header import observe as observe_qcow2
 from fat_health import check_fat
-from ext_health import check_ext
+from ext_health import check_ext_candidates, ExtBudget
 from assurance import NOT_TESTED, PASSED, FAILED, BLOCKED, checker_status, decide
 
 CORE = Path(__file__).resolve().with_name("image-verdict-core")
@@ -240,7 +241,21 @@ def compare_images(target, target_info, source, source_info):
             return 2, offset + first
     return 1, None
 
-def receipt(image, *, status, notes, stat_result=None, gpt=None, pair=None, digest=0, value=None, comparison=None, build_id=None, efi_fat="not_requested", ext_health="not_requested", identity_check_requested=None, profile="gpt", profile_decision="not_assessed"):
+def filesystem_summary(profile, efi_fat, ext_health):
+    if profile == "standalone-ext":
+        return {"checked_clean":"standalone_ext_clean", "checker_failed":"standalone_ext_failed"}.get(ext_health,"standalone_ext_unverified")
+    requested = [v for v in (efi_fat, ext_health) if v != "not_requested"]
+    if not requested:
+        return "not_tested"
+    if "checker_failed" in requested:
+        return "selected_filesystem_checks_failed"
+    if any(v != "checked_clean" for v in requested):
+        return "selected_filesystem_checks_incomplete"
+    if len(requested)==1:
+        return "one_requested_check_clean"
+    return "both_requested_checks_clean"
+
+def receipt(image, *, status, notes, stat_result=None, gpt=None, pair=None, digest=0, value=None, comparison=None, build_id=None, efi_fat="not_requested", ext_health="not_requested", identity_check_requested=None, profile="gpt", profile_decision="not_assessed", container=None, ext_partitions=None):
     return {
         "schema_version": 1, "image_name": image.name, "verdict": status, "build_id": build_id,
         "profile": profile, "profile_decision": profile_decision,
@@ -250,14 +265,12 @@ def receipt(image, *, status, notes, stat_result=None, gpt=None, pair=None, dige
             "gpt": {None:"not_checked", 0:"not_recognized", 1:"consistent", 2:"rejected"}[gpt],
             "distinct_efi_ext_markers": ("found" if pair else "not_found") if gpt == 1 else "not_checked",
             "copy_identity": {0:"not_compared", 1:"matched", 2:"mismatch"}[digest],
-            "filesystem_health": ("standalone_ext_clean" if ext_health == "checked_clean" else
-                                  "standalone_ext_failed" if ext_health == "checker_failed" else
-                                  "standalone_ext_unverified") if profile == "standalone-ext" else "not_tested",
+            "filesystem_health": filesystem_summary(profile,efi_fat,ext_health),
             "boot": "not_tested", "restore": "not_tested",
             "application_contents": "not_tested", "efi_fat_check": efi_fat,
             "ext_check": ext_health, "identity_check_requested": identity_check_requested,
         },
-        "sha256": value, "comparison": comparison, "notes": notes,
+        "sha256": value, "comparison": comparison, "container":container, "ext_partition_checks":ext_partitions, "notes": notes,
     }
 
 class InputError(Exception):
@@ -277,8 +290,11 @@ def main():
     ap.add_argument("--json", action="store_true", help="emit one schema-versioned inspection receipt")
     ap.add_argument("--check-efi-fat", action="store_true", help="run native FAT checker read-only on a temporary copy of one EFI partition")
     ap.add_argument("--fsck-fat", type=Path, help="absolute path to a trusted native FAT checker")
-    ap.add_argument("--check-ext", action="store_true", help="check a standalone or unique ext filesystem on a bounded temporary copy")
+    ap.add_argument("--check-ext", action="store_true", help="check selected ext filesystems sequentially on bounded temporary copies")
     ap.add_argument("--e2fsck", type=Path, help="absolute path to a trusted e2fsck executable")
+    ap.add_argument("--ext-copy-budget-gib", type=int, help="explicit maximum logical GiB per volume and total copied (default 1 per volume/2 total; max 16384)")
+    ap.add_argument("--ext-timeout-seconds", type=int, default=60, help="per-volume copy and checker deadline, max 86400 seconds")
+    ap.add_argument("--ext-scratch-dir", type=Path, help="existing absolute directory for disposable scratch copies")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--expected-sha256", action="append", help="compare the image with a known full SHA-256")
     g.add_argument("--compare-to", action="append", type=Path, metavar="ORIGINAL", help="compare with the original directly, without hashing")
@@ -313,7 +329,13 @@ def main():
     args.compare_to = (args.compare_to or [None])[0]
     compare_digest = args.expected_sha256 is not None
     comparison = None
+    ext_partitions = None
     try:
+        if args.ext_copy_budget_gib is None:
+            ext_budget=ExtBudget(seconds=args.ext_timeout_seconds,scratch_dir=args.ext_scratch_dir)
+        else:
+            logical=args.ext_copy_budget_gib<<30
+            ext_budget=ExtBudget(per_volume=logical,total=logical,seconds=args.ext_timeout_seconds,scratch_dir=args.ext_scratch_dir)
         args.image = args.image.expanduser()
         build_id = identity()["build_id"]
         with ExitStack() as opened:
@@ -323,6 +345,9 @@ def main():
                 source, source_info = opened.enter_context(opened_image(source_path))
             candidates, ext_candidates = [], []
             gpt, efi, ext, report = inspect(fd, before.st_size,candidates,ext_candidates)
+            container = observe_qcow2(fd,before.st_size,read)
+            if container is not None:
+                report.append(f"QCOW2 header: {container['header_status']}; internal structure not checked.")
             if args.check_efi_fat:
                 if gpt == 1 and len(candidates) == 1:
                     start, length = candidates[0]
@@ -331,11 +356,13 @@ def main():
                     efi_fat = "not_checked_no_unique_efi"
                 report.append(f"Independent EFI FAT check: {efi_fat} (does not check Linux filesystems).")
             if args.check_ext:
-                if len(ext_candidates) == 1 and gpt != 2:
-                    start,length=ext_candidates[0]
+                if ext_candidates and gpt != 2:
                     tool=args.e2fsck or shutil.which("e2fsck") or (
                         "/opt/homebrew/opt/e2fsprogs/sbin/e2fsck" if os.path.exists("/opt/homebrew/opt/e2fsprogs/sbin/e2fsck") else None)
-                    ext_health=check_ext(fd,start,length,read,before.st_size,tool)
+                    ext_health, rows, overflow=check_ext_candidates(fd,ext_candidates,read,before.st_size,tool,ext_budget)
+                    ext_partitions={"candidates":len(ext_candidates),"checks_truncated":overflow,"budget":{"per_volume_bytes":ext_budget.per_volume,"total_copy_bytes":ext_budget.total,"per_volume_timeout_seconds":ext_budget.seconds},"volumes":rows}
+                    for row in rows:
+                        report.append(f"Ext volume at {row['offset_bytes']:,}: {row['status']}.")
                 else:
                     ext_health="not_checked_no_unique_ext"
                 report.append(f"Independent ext check: {ext_health} (does not verify application contents).")
@@ -392,7 +419,7 @@ def main():
         return 2
     if args.json:
         print(json.dumps(receipt(args.image, status=verdict, notes=report, stat_result=before,
-                                 gpt=gpt, pair=ext, digest=digest, value=value, comparison=comparison, build_id=build_id, efi_fat=efi_fat,ext_health=ext_health,identity_check_requested=requested_identity, profile=args.profile, profile_decision=profile_decision)))
+                                 gpt=gpt, pair=ext, digest=digest, value=value, comparison=comparison, build_id=build_id, efi_fat=efi_fat,ext_health=ext_health,identity_check_requested=requested_identity, profile=args.profile, profile_decision=profile_decision, container=container,ext_partitions=ext_partitions)))
         return {"FILESYSTEM PASS":0, "STRUCTURAL PASS":0, "NEEDS REVIEW":2, "REJECT":3}[verdict]
     print(f"{verdict} — {args.image.name!r}")
     print(f"Logical bytes: {before.st_size:,} | Allocated bytes: {before.st_blocks * 512:,}")

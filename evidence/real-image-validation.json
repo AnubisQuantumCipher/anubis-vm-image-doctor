@@ -1,0 +1,513 @@
+{
+  "expanded_budget_originals_unchanged": true,
+  "expanded_budget_receipts": {
+    "debian": {
+      "allocated_bytes": 956747776,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "checked_clean",
+        "ext_check": "checked_clean",
+        "filesystem_health": "both_requested_checks_clean",
+        "gpt": "consistent",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": null,
+      "ext_partition_checks": {
+        "budget": {
+          "per_volume_bytes": 4294967296,
+          "per_volume_timeout_seconds": 300,
+          "total_copy_bytes": 4294967296
+        },
+        "candidates": 1,
+        "checks_truncated": false,
+        "volumes": [
+          {
+            "length_bytes": 3085959168,
+            "offset_bytes": 134217728,
+            "status": "checked_clean"
+          }
+        ]
+      },
+      "image_name": "disk.raw",
+      "logical_bytes": 3221225472,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 14: LBA 2048\u20138191",
+        "Partition 15: LBA 8192\u2013262143 [EFI-system FAT]",
+        "Partition 1: LBA 262144\u20136289407 [ext-family]",
+        "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+        "Ext volume at 134,217,728: checked_clean.",
+        "Independent ext check: checked_clean (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "passed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "STRUCTURAL PASS"
+    },
+    "ubuntu-converted": {
+      "allocated_bytes": 1843060736,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "checked_clean",
+        "ext_check": "checked_clean",
+        "filesystem_health": "both_requested_checks_clean",
+        "gpt": "consistent",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": null,
+      "ext_partition_checks": {
+        "budget": {
+          "per_volume_bytes": 4294967296,
+          "per_volume_timeout_seconds": 300,
+          "total_copy_bytes": 4294967296
+        },
+        "candidates": 2,
+        "checks_truncated": false,
+        "volumes": [
+          {
+            "length_bytes": 957350400,
+            "offset_bytes": 116391936,
+            "status": "checked_clean"
+          },
+          {
+            "length_bytes": 2683289088,
+            "offset_bytes": 1074790400,
+            "status": "checked_clean"
+          }
+        ]
+      },
+      "image_name": "ubuntu-converted-raw.img",
+      "logical_bytes": 3758096384,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 14: LBA 2048\u201310239",
+        "Partition 15: LBA 10240\u2013227327 [EFI-system FAT]",
+        "Partition 16: LBA 227328\u20132097152 [ext-family]",
+        "Partition 1: LBA 2099200\u20137339998 [ext-family]",
+        "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+        "Ext volume at 116,391,936: checked_clean.",
+        "Ext volume at 1,074,790,400: checked_clean.",
+        "Independent ext check: checked_clean (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "passed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "STRUCTURAL PASS"
+    }
+  },
+  "expanded_budget_scratch_removed": true,
+  "independent_tools": {
+    "alpine_gpt": "backup not at end of disk; normalized clone subsequently passed",
+    "alpine_normalization": "sgdisk -e on disposable copy only",
+    "debian_gpt": "consistent",
+    "qemu_img_version": "10.0.13",
+    "qemu_ubuntu_check_errors": 0,
+    "qemu_ubuntu_cluster_bytes": 65536,
+    "qemu_ubuntu_virtual_bytes": 3758096384,
+    "sgdisk_version": "1.0.10",
+    "ubuntu_conversion": "qemu-img convert official QCOW2 to separate raw image"
+  },
+  "inspection_receipts": {
+    "alpine": {
+      "allocated_bytes": 1073745920,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "not_checked",
+        "efi_fat_check": "not_checked_no_unique_efi",
+        "ext_check": "not_checked_no_unique_ext",
+        "filesystem_health": "selected_filesystem_checks_incomplete",
+        "gpt": "rejected",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": null,
+      "ext_partition_checks": null,
+      "image_name": "disk.raw",
+      "logical_bytes": 1073741824,
+      "notes": [
+        "GPT structure rejected: protective MBR geometry or boot indicator is invalid.",
+        "Independent EFI FAT check: not_checked_no_unique_efi (does not check Linux filesystems).",
+        "Independent ext check: not_checked_no_unique_ext (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "failed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "REJECT"
+    },
+    "alpine-normalized": {
+      "allocated_bytes": 104681472,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "checked_clean",
+        "ext_check": "checked_clean",
+        "filesystem_health": "both_requested_checks_clean",
+        "gpt": "consistent",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": null,
+      "ext_partition_checks": {
+        "candidates": 1,
+        "checks_truncated": false,
+        "volumes": [
+          {
+            "length_bytes": 276807168,
+            "offset_bytes": 125829120,
+            "status": "checked_clean"
+          }
+        ]
+      },
+      "image_name": "alpine-normalized-test-copy.raw",
+      "logical_bytes": 1073741824,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 1: LBA 2048\u2013243711 [EFI-system FAT]",
+        "Partition 2: LBA 243712\u2013245759",
+        "Partition 3: LBA 245760\u2013786398 [ext-family]",
+        "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+        "Ext volume at 125,829,120: checked_clean.",
+        "Independent ext check: checked_clean (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "passed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "STRUCTURAL PASS"
+    },
+    "debian": {
+      "allocated_bytes": 956747776,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "checked_clean",
+        "ext_check": "not_checked_budget",
+        "filesystem_health": "selected_filesystem_checks_incomplete",
+        "gpt": "consistent",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": null,
+      "ext_partition_checks": {
+        "candidates": 1,
+        "checks_truncated": false,
+        "volumes": [
+          {
+            "length_bytes": 3085959168,
+            "offset_bytes": 134217728,
+            "status": "not_checked_budget"
+          }
+        ]
+      },
+      "image_name": "disk.raw",
+      "logical_bytes": 3221225472,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 14: LBA 2048\u20138191",
+        "Partition 15: LBA 8192\u2013262143 [EFI-system FAT]",
+        "Partition 1: LBA 262144\u20136289407 [ext-family]",
+        "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+        "Ext volume at 134,217,728: not_checked_budget.",
+        "Independent ext check: not_checked_budget (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "incomplete",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "NEEDS REVIEW"
+    },
+    "ubuntu": {
+      "allocated_bytes": 607875072,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "not_checked",
+        "efi_fat_check": "not_checked_no_unique_efi",
+        "ext_check": "not_checked_no_unique_ext",
+        "filesystem_health": "selected_filesystem_checks_incomplete",
+        "gpt": "not_recognized",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": {
+        "backing_file_present": false,
+        "cluster_bytes": 65536,
+        "corrupt_flag": false,
+        "dirty": false,
+        "external_data_file_present": false,
+        "format": "qcow2",
+        "header_status": "observed",
+        "incompatible_features": 0,
+        "internal_structure": "not_checked",
+        "version": 3,
+        "virtual_bytes": 3758096384
+      },
+      "ext_partition_checks": null,
+      "image_name": "ubuntu-24.04-server-cloudimg-amd64.img",
+      "logical_bytes": 607870464,
+      "notes": [
+        "QCOW2 container: raw partitions aren't visible directly; not inspected.",
+        "QCOW2 header: observed; internal structure not checked.",
+        "Independent EFI FAT check: not_checked_no_unique_efi (does not check Linux filesystems).",
+        "Independent ext check: not_checked_no_unique_ext (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "incomplete",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "NEEDS REVIEW"
+    },
+    "ubuntu-converted": {
+      "allocated_bytes": 1843056640,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "checked_clean",
+        "ext_check": "not_checked_budget",
+        "filesystem_health": "selected_filesystem_checks_incomplete",
+        "gpt": "consistent",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "container": null,
+      "ext_partition_checks": {
+        "candidates": 2,
+        "checks_truncated": false,
+        "volumes": [
+          {
+            "length_bytes": 957350400,
+            "offset_bytes": 116391936,
+            "status": "checked_clean"
+          },
+          {
+            "length_bytes": 2683289088,
+            "offset_bytes": 1074790400,
+            "status": "not_checked_budget"
+          }
+        ]
+      },
+      "image_name": "ubuntu-converted-raw.img",
+      "logical_bytes": 3758096384,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 14: LBA 2048\u201310239",
+        "Partition 15: LBA 10240\u2013227327 [EFI-system FAT]",
+        "Partition 16: LBA 227328\u20132097152 [ext-family]",
+        "Partition 1: LBA 2099200\u20137339998 [ext-family]",
+        "Independent EFI FAT check: checked_clean (does not check Linux filesystems).",
+        "Ext volume at 116,391,936: checked_clean.",
+        "Ext volume at 1,074,790,400: not_checked_budget.",
+        "Independent ext check: not_checked_budget (does not verify application contents).",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "incomplete",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "NEEDS REVIEW"
+    }
+  },
+  "limitations": [
+    "matching publisher checksum is not filesystem health",
+    "QCOW2 internal check performed separately by qemu-img, not Image Doctor",
+    "large ext filesystems remain explicitly blocked",
+    "no guest boot or restoration claimed"
+  ],
+  "original_sha256": {
+    "alpine": "657c1db12454eecc8dc9cdb94b6cb66d6feb9e300c011f04a5633962d1613c3f",
+    "debian": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db",
+    "ubuntu": "ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2"
+  },
+  "originals_unchanged": true,
+  "publisher_checksums_matched": true,
+  "publisher_signatures_independently_verified": false,
+  "publisher_sources": {
+    "alpine": {
+      "sha512": "1d6f679da43ff3b773ab77714fb3a886959d0632eb926ae88aba8b11935d8163a6cd290668c90377bb48460c623b8e015e85a7018ea3b817be42b724680e2c57",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/cloud/alpine-3.25.1-x86_64-tiny-r0.raw.tar.gz"
+    },
+    "debian": {
+      "sha512": "fa99a94c20404b39599616709aecb30b5fdc44097d140d81f1d69073b9d17dbf5ecc7118fbf546c5e9237e5f0a1626cd96ef8a4efbb07757393e8b35d0f6197e",
+      "url": "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.tar.xz"
+    },
+    "ubuntu": {
+      "sha256": "ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2",
+      "url": "https://cloud-images.ubuntu.com/releases/server/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    }
+  },
+  "schema_version": 1,
+  "scope": "public VM images; read-only original inspection and disposable derived copies only; guest boot and application recovery not tested",
+  "tested_platform": "Debian 13.7 x86-64",
+  "v020_baseline_controls": {
+    "debian-byte-match": {
+      "allocated_bytes": 954245120,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "matched",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "not_requested",
+        "ext_check": "not_requested",
+        "filesystem_health": "not_tested",
+        "gpt": "consistent",
+        "identity_check_requested": "byte_for_byte",
+        "restore": "not_tested"
+      },
+      "comparison": {
+        "first_different_byte": null,
+        "method": "byte_for_byte",
+        "original_bytes": 3221225472,
+        "original_name": "disk.raw",
+        "reason": "match"
+      },
+      "image_name": "debian-test-copy.raw",
+      "logical_bytes": 3221225472,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 14: LBA 2048\u20138191",
+        "Partition 15: LBA 8192\u2013262143 [EFI-system FAT]",
+        "Partition 1: LBA 262144\u20136289407 [ext-family]",
+        "Copy matches original byte for byte."
+      ],
+      "profile": "gpt",
+      "profile_decision": "passed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "STRUCTURAL PASS"
+    },
+    "debian-byte-mismatch": {
+      "allocated_bytes": 954257408,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "mismatch",
+        "distinct_efi_ext_markers": "found",
+        "efi_fat_check": "not_requested",
+        "ext_check": "not_requested",
+        "filesystem_health": "not_tested",
+        "gpt": "consistent",
+        "identity_check_requested": "byte_for_byte",
+        "restore": "not_tested"
+      },
+      "comparison": {
+        "first_different_byte": 167772161,
+        "method": "byte_for_byte",
+        "original_bytes": 3221225472,
+        "original_name": "disk.raw",
+        "reason": "different_byte"
+      },
+      "image_name": "debian-test-copy.raw",
+      "logical_bytes": 3221225472,
+      "notes": [
+        "Primary and backup GPT agree; header and array CRCs match (512-byte sectors).",
+        "Partition 14: LBA 2048\u20138191",
+        "Partition 15: LBA 8192\u2013262143 [EFI-system FAT]",
+        "Partition 1: LBA 262144\u20136289407 [ext-family]",
+        "Copy differs at byte offset 167,772,161 (zero-based)."
+      ],
+      "profile": "gpt",
+      "profile_decision": "failed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "REJECT"
+    },
+    "debian-gpt-corruption": {
+      "allocated_bytes": 954257408,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "not_checked",
+        "efi_fat_check": "not_requested",
+        "ext_check": "not_requested",
+        "filesystem_health": "not_tested",
+        "gpt": "rejected",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "image_name": "debian-test-copy.raw",
+      "logical_bytes": 3221225472,
+      "notes": [
+        "GPT structure rejected: GPT header CRC mismatch at LBA 1.",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "failed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "REJECT"
+    },
+    "debian-truncated": {
+      "allocated_bytes": 954257408,
+      "build_id": "ee99815fa5ab5d7b4c63840c9151745bb0a15a9d112e6e018bdf788c6b70d09d",
+      "checks": {
+        "application_contents": "not_tested",
+        "boot": "not_tested",
+        "copy_identity": "not_compared",
+        "distinct_efi_ext_markers": "not_checked",
+        "efi_fat_check": "not_requested",
+        "ext_check": "not_requested",
+        "filesystem_health": "not_tested",
+        "gpt": "rejected",
+        "identity_check_requested": null,
+        "restore": "not_tested"
+      },
+      "comparison": null,
+      "image_name": "debian-test-copy.raw",
+      "logical_bytes": 3221224960,
+      "notes": [
+        "GPT structure rejected: protective MBR geometry or boot indicator is invalid.",
+        "Byte-for-byte identity not checked. Use --compare-to or --expected-sha256."
+      ],
+      "profile": "gpt",
+      "profile_decision": "failed",
+      "schema_version": 1,
+      "sha256": null,
+      "verdict": "REJECT"
+    }
+  }
+}

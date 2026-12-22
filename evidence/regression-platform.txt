@@ -3,3 +3,7 @@ PASS ext-damaged.img.json: REJECT, checker_failed, 25165824 bytes
 PASS ext-no-tool.json: NEEDS REVIEW, not_checked_tool, 25165824 bytes
 PASS exact host and native executable identity
 NOT TESTED: real Linux ext fixtures on this platform
+PASS exact host and native executable identity
+NOT TESTED: real Linux ext fixtures on this platform
+PASS exact host and native executable identity
+NOT TESTED: real Linux ext fixtures on this platform

@@ -88,3 +88,8 @@ PASS blocked requested checks remain requested
 PASS all 25 native assurance combinations
 PASS native recovery stage gates
 PASS rejected README-only, all mandatory omissions, unexpected files and wrong modes
+PASS all 36 selected-filesystem summary combinations
+PASS bounded QCOW2 header observations, missing/unknown fields, dependencies and flags
+PASS multi-volume budget, failure precedence and bounded count
+PASS explicit larger scratch budget and rejected unbounded requests
+PASS scratch reserve and copy deadline prevent reads

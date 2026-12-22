@@ -11,9 +11,9 @@ MANDATORY = EXECUTABLE | {
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "CHANGELOG.md", "doctor.py", "native_runtime.py", "fat_health.py", "ext_health.py",
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
-    "platform_profile.py", "compiler-pins.json", "install.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
+    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
-    "evidence/regression.txt", "evidence/recovery-platform.json",
+    "evidence/regression.txt", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
 } | {f"{part}.anb" for part in COMPONENTS} | {
     f"evidence/{part}-{suffix}" for part in COMPONENTS
     for suffix in ("solver.json", "environment.json", "build.txt")
@@ -83,7 +83,20 @@ def validate_release(root, rows):
     by_path = {row["path"]:row for row in rows}
     build_evidence(root, by_path)
     recovery_evidence(root, by_path)
+    real=json.loads((root/"evidence/real-image-validation.json").read_text())
+    if (real["tested_platform"]!="Debian 13.7 x86-64" or real["originals_unchanged"] is not True
+            or real["publisher_checksums_matched"] is not True
+            or {name:row["verdict"] for name,row in real["inspection_receipts"].items()}!={"debian":"NEEDS REVIEW","alpine":"REJECT","alpine-normalized":"STRUCTURAL PASS","ubuntu":"NEEDS REVIEW","ubuntu-converted":"NEEDS REVIEW"}):
+        raise ValueError("missing or inconsistent real-image validation receipt")
+    expanded=real["expanded_budget_receipts"]
+    if set(expanded)!={"debian","ubuntu-converted"} or any(row["verdict"]!="STRUCTURAL PASS" or row["checks"]["ext_check"]!="checked_clean" for row in expanded.values()):
+        raise ValueError("expanded budget real-image test did not pass")
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
-            or "PASS native recovery stage gates" not in regression):
+            or "PASS native recovery stage gates" not in regression
+            or "PASS all 36 selected-filesystem summary combinations" not in regression
+            or "PASS bounded QCOW2 header observations" not in regression
+            or "PASS multi-volume budget" not in regression
+            or "PASS explicit larger scratch budget" not in regression
+            or "PASS scratch reserve and copy deadline" not in regression):
         raise ValueError("assurance regression evidence missing")

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1-preview — real-image hardening
+
+- Explicit larger ext scratch budgets, selectable scratch directory and finite copy/check deadline; free-space reserve remains enforced.
+- Bounded sequential checking of multiple ext-family partitions, with per-volume results and fail-closed aggregate.
+- Corrected selected-filesystem result summary (clean, incomplete, failed, or not tested); structural verdict policy stays unchanged.
+- Bounded QCOW2 header observations with no external dependency traversal; internal structures remain unverified.
+- Regression tests for reporting, QCOW2 header bounds, and public real-image evidence.
+
 ## 0.2.0-preview — cross-platform inspection
 
 - Shared inspection implementation, platform-specific native core identity, Linux x86-64 FAT and ext checker adapters, and fail-closed host selection.
