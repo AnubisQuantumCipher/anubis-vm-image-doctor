@@ -447,4 +447,7 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["linux-uefi-recovery-smoke"]:
         from uefi_recovery import cli
         sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["linux-secure-boot-recovery-smoke"]:
+        from secureboot_recovery import cli
+        sys.exit(cli(sys.argv[2:]))
     sys.exit(main())

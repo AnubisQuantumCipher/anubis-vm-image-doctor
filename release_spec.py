@@ -11,9 +11,9 @@ MANDATORY = EXECUTABLE | {
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "CHANGELOG.md", "doctor.py", "native_runtime.py", "fat_health.py", "ext_health.py",
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
-    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
+    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "normal_recovery.py", "test_normal_recovery.py", "uefi_recovery.py", "test_uefi_recovery.py", "secureboot_recovery.py", "test_secureboot_recovery.py", "secure_boot_control.c", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
-    "evidence/regression.txt", "evidence/bundle-validation.json", "evidence/linux-recovery-smoke.json", "evidence/qcow-check-validation.json", "evidence/normal-boot-smoke.json", "evidence/uefi-boot-smoke.json", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
+    "evidence/regression.txt", "evidence/bundle-validation.json", "evidence/linux-recovery-smoke.json", "evidence/qcow-check-validation.json", "evidence/normal-boot-smoke.json", "evidence/uefi-boot-smoke.json", "evidence/secure-boot-smoke.json", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
 } | {f"{part}.anb" for part in COMPONENTS} | {
     f"evidence/{part}-{suffix}" for part in COMPONENTS
     for suffix in ("solver.json", "environment.json", "build.txt")
@@ -135,6 +135,22 @@ def validate_release(root, rows):
             or uefi.get("full_recovery_policy")!="incomplete" or uefi.get("secure_boot")!="not_tested"
             or (host()=="linux-x86_64" and uefi.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])):
         raise ValueError("missing or inconsistent UEFI boot recovery evidence")
+    secure=json.loads((root/"evidence/secure-boot-smoke.json").read_text())
+    control=secure.get("unsigned_control",{})
+    if (secure.get("runner_sha256")!=by_path["secureboot_recovery.py"]["sha256"]
+            or secure.get("secure_boot_smoke_policy")!="passed" or secure.get("guest_secure_boot")!="passed"
+            or secure.get("guest_firmware")!="passed" or secure.get("guest_boot")!="passed"
+            or secure.get("python_known_answer")!="passed" or secure.get("selected_guest_files")!="passed"
+            or secure.get("selected_guest_file_count")!=2 or secure.get("network")!="disabled"
+            or secure.get("original_unchanged")!="passed" or secure.get("firmware_inputs_unchanged")!="passed"
+            or secure.get("guest_exit_code")!=0 or secure.get("full_recovery_policy")!="incomplete"
+            or control.get("source_sha256")!=by_path["secure_boot_control.c"]["sha256"]
+            or control.get("unsigned_signature_table_absent") is not True
+            or control.get("secure_off_executed") is not True or control.get("secure_off_exit_code")!=0
+            or control.get("secure_on_explicit_denial") is not True or control.get("secure_on_executed") is not False
+            or control.get("source_and_firmware_unchanged") is not True
+            or (host()=="linux-x86_64" and secure.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])):
+        raise ValueError("missing or inconsistent Secure Boot recovery/control evidence")
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -152,5 +168,7 @@ def validate_release(root, rows):
             or "PASS normal recovery ordered fresh file response" not in regression
             or "PASS normal recovery explicit guest content mismatch" not in regression
             or "PASS UEFI fresh firmware attestation" not in regression
-            or "PASS UEFI rejects BIOS fallback" not in regression):
+            or "PASS UEFI rejects BIOS fallback" not in regression
+            or "PASS Secure Boot fresh enabled firmware response" not in regression
+            or "PASS Secure Boot disabled refused" not in regression):
         raise ValueError("assurance regression evidence missing")

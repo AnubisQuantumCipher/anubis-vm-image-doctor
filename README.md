@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.4 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.5 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -344,3 +344,42 @@ is not promoted by a smoke pass. The existing BIOS and direct-kernel
 profiles remain separate and unchanged.
 
 The public Debian 13 UEFI trial passed the fresh guest UEFI response, Python known-answer and both selected guest file checks; both pinned firmware originals and the source disk were unchanged, and the guest exited zero. Independent read-only inspection identified BOOTX64.EFI and GRUBX64.EFI. A wrong firmware-variable digest was refused before guest launch. See `evidence/uefi-boot-smoke.json`.
+
+## Opt-in Secure Boot recovery
+
+On trusted Linux x86-64 raw cloud-init images, the
+`linux-secure-boot-recovery-smoke` profile uses pinned split OVMF Secure Boot
+code and enrolled variable store, the Q35 machine with SMM, protected pflash,
+and the disk's own normal bootloader. It does not supply a separate kernel.
+Only the disposable variable-store and disk copies may be written. The source
+image and both firmware originals are checked again after guest execution.
+
+Guest success requires a fresh ordered UEFI observation, exact efivarfs
+`SecureBoot=1` and `SetupMode=0` payloads, Python known-answer success,
+selected guest-file digests and normal shutdown. Disabled, missing, stale,
+duplicate or contradictory Secure Boot observations cannot pass.
+Use `python3 doctor.py linux-secure-boot-recovery-smoke --help` for required
+pinned inputs; use an appropriate trusted enrolled Secure Boot firmware pair,
+not arbitrary keys. The same manifest, resource bounds and trusted-guest
+constraints as the UEFI recovery profile apply.
+
+This is a smoke qualification of a specific emulated signed boot chain, not
+remote attestation, verification of arbitrary guest integrity, proof of
+every firmware implementation, or proof that a user's original machine's
+key enrollment and revocation policy were restored. It uses the
+[UEFI Secure Boot variables](https://uefi.org/specs/UEFI/2.10/03_Boot_Manager.html)
+and [QEMU protected UEFI variable storage](https://www.qemu.org/docs/master/devel/uefi-vars)
+model. Secure Boot does not replace filesystem or application-specific checks.
+
+The package contains the source of the harmless unsigned EFI control
+(`secure_boot_control.c`). It writes a fixed marker to the emulated COM1
+serial port then requests shutdown. The control is not part of the runtime
+and never runs on your host. Qualified evidence requires the *same* unsigned
+fixture to execute in the non-Secure-Boot comparison and be explicitly
+refused under the Secure Boot firmware, rather than inferring rejection from
+a timeout alone. It may be rebuilt with GNU-EFI, GCC/binutils and the
+`.text .sdata .data .rodata .dynamic .dynsym .rel .rela .reloc` PE sections.
+The local test fixture is isolated, no networking, no personal firmware or
+data, and no host directories are shared.
+
+The real public Debian 13 signed boot passed; its guest reported SecureBoot enabled and SetupMode disabled, matched both selected guest files, and shut down normally. The unsigned fixture had no signature table; it emitted its execution marker and exited zero with Secure Boot off, but enrolled firmware reported Access Denied with no execution marker. The bounded timeout stopped the denied-boot firmware menu. Source and original firmware digests remained unchanged. See `evidence/secure-boot-smoke.json`.

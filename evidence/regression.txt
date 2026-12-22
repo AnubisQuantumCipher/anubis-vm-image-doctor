@@ -187,3 +187,14 @@ PASS UEFI refuses stale duplicate incomplete or unordered response
 PASS UEFI fixed paired flash geometry
 PASS UEFI guest observes firmware instead of assuming it
 PASS UEFI generated guest verifier parses
+PASS Secure Boot fresh enabled firmware response
+PASS Secure Boot disabled refused
+PASS Secure Boot unreadable state refused
+PASS Secure Boot stale missing duplicate or non-UEFI response refused
+PASS Secure Boot stale missing duplicate or non-UEFI response refused
+PASS Secure Boot stale missing duplicate or non-UEFI response refused
+PASS Secure Boot stale missing duplicate or non-UEFI response refused
+PASS Secure Boot stale missing duplicate or non-UEFI response refused
+PASS Secure Boot stale missing duplicate or non-UEFI response refused
+PASS Secure Boot exact enabled and enrolled flag observations
+PASS Secure Boot generated guest verifier parses

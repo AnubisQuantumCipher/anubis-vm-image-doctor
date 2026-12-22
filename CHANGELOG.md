@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5-preview — Secure Boot profile
+
+- Trusted pinned OVMF/SMM protected pflash and normal boot, ordered guest UEFI and SecureBoot/SetupMode observations.
+- Harmless unsigned fixture source and explicit rejection comparison evidence.
+- Preserve source and firmware input hashes; no full-recovery or remote-attestation claim.
+
+
 ## 0.3.4-preview — UEFI recovery
 
 - Pinned disposable split OVMF code and variable-store inputs; Q35 normal firmware boot without a direct kernel.
