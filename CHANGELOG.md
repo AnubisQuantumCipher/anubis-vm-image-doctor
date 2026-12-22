@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2-preview — QCOW2 consistency and UTM boot resources
+
+- Trusted digest-pinned disposable bundle checking through QEMU, without repair or arbitrary backing probing.
+- Verified real clean two-layer Ubuntu QCOW2 chain; deliberately damaged data refcount rejected despite a matching manifest, absent backing refused.
+- UTM Apple and QEMU configured boot-resource presence, separate from recovery; unsupported custom arguments blocked.
+- Retained native Anubis decision and exact proof locks.
+
+
 ## 0.3.1-preview — isolated Linux smoke profile
 
 - Introduced opt-in raw Linux direct-kernel smoke with pinned inputs, disposable copy, network disabled and fresh challenge responses.

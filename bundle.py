@@ -104,13 +104,15 @@ def read_exact(fd, offset, length, size):
     return data
 
 
-def qcow_reference(fd, size):
+def qcow_reference(fd, size, strict=False):
     """Conservative v2/v3 metadata subset; no automatic QEMU format probing."""
     h = read_exact(fd, 0, min(size, 104), size)
     need(len(h) >= 72 and h[:4] == b"QFI\xfb", "invalid QCOW2 header")
     version, backing, length, bits, virtual, crypt = struct.unpack_from(">IQIIQI", h, 4)
     need(version in (2, 3) and 9 <= bits <= 21 and virtual > 0 and not crypt,
          "unsupported QCOW2 geometry or encryption")
+    if strict:
+        need(virtual <= MAX_BYTES,"QCOW2 virtual capacity exceeds checking profile")
     cluster = 1 << bits
     end = min(cluster, size)
     start = 72
@@ -125,6 +127,7 @@ def qcow_reference(fd, size):
          "invalid backing reference")
     limit = backing if backing else end
     fmt = None
+    seen_tags = set()
     terminated = False
     for _ in range(256):
         need(start + 8 <= limit, "QCOW2 extensions lack terminator")
@@ -134,6 +137,10 @@ def qcow_reference(fd, size):
             need(n == 0, "invalid extension terminator")
             terminated = True
             break
+        if strict:
+            need(tag in (0xe2792aca, 0x6803f857) and tag not in seen_tags,
+                 "QCOW2 extension not qualified for external checking")
+            seen_tags.add(tag)
         padded = (n + 7) & ~7
         need(padded <= limit-start, "invalid extension bounds")
         need(tag != 0x44415441, "external data dependency refused")
@@ -163,7 +170,7 @@ def digest_member(root, name, expected):
         return {"path": name, "bytes": size, "sha256": h.hexdigest()}
 
 
-def dependencies(root, rows, disks):
+def dependencies(root, rows, disks, strict=False):
     checked = {}
     def visit(name, fmt, chain):
         need(len(chain) < MAX_CHAIN and name not in chain, "backing cycle or chain limit")
@@ -177,7 +184,7 @@ def dependencies(root, rows, disks):
             magic = read_exact(fd, 0, min(4, size), size)
             need(fmt in ("raw", "qcow2") and (magic == b"QFI\xfb") == (fmt == "qcow2"),
                  "declared disk format mismatch")
-            ref = qcow_reference(fd, size) if fmt == "qcow2" else None
+            ref = qcow_reference(fd, size, strict) if fmt == "qcow2" else None
             need(signature(os.fstat(fd)) == rows[name], "disk changed during inspection")
         target = None
         if ref:

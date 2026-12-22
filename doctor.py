@@ -438,4 +438,7 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["linux-recovery-smoke"]:
         from linux_recovery import cli
         sys.exit(cli(sys.argv[2:]))
+    if sys.argv[1:2] == ["qcow-check"]:
+        from qcow_check import cli
+        sys.exit(cli(sys.argv[2:]))
     sys.exit(main())

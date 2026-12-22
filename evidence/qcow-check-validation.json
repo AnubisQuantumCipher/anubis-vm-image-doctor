@@ -1,0 +1,72 @@
+{
+  "bundle_source_sha256": "a395be834992d184b5c2c239df10dcfb59c114b3677d3978571e716188db38c9",
+  "checker_source_sha256": "a006fc7c33d7697f6486d263a19a0acd5a60dee3bb97a034f7a49af955b375a0",
+  "clean": {
+    "application_recovery": "not_tested",
+    "checks": [
+      {
+        "exit_code": 0,
+        "output_sha256": "69aa936cf7b26d16a1c0c621965a8d3d3b17b48ea168708c54d93746719d8abb",
+        "path": "base.qcow2",
+        "status": "passed"
+      },
+      {
+        "exit_code": 0,
+        "output_sha256": "32b53d36b737f715d119cd2f8dd32b9bc1bacf291d977cb81c997916b94de8e7",
+        "path": "overlay.qcow2",
+        "status": "passed"
+      }
+    ],
+    "container_integrity": "passed",
+    "filesystem_health": "not_tested",
+    "full_recovery_policy": "incomplete",
+    "guest_boot": "not_tested",
+    "manifest_identity": "matched",
+    "manifest_sha256": "2fa19ddf0a5855d1ccec841f24855d8aa25c94a82fb3882d044a08faac0ee84a",
+    "qemu_img_sha256": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+    "scope": "trusted_local_qcow2_consistency",
+    "source_unchanged": "passed",
+    "staged_copy_unchanged": "passed"
+  },
+  "corrupt": {
+    "application_recovery": "not_tested",
+    "checks": [
+      {
+        "exit_code": 2,
+        "output_sha256": "29a6143abf7140fc1a9d052013772bed73211474229e1ced68532ecfdc89c66d",
+        "path": "test.qcow2",
+        "status": "failed"
+      }
+    ],
+    "container_integrity": "failed",
+    "filesystem_health": "not_tested",
+    "full_recovery_policy": "incomplete",
+    "guest_boot": "not_tested",
+    "manifest_identity": "matched",
+    "manifest_sha256": "138701d54ed02dcd5a54a43d4640ec016a59d973abf8ff3814cb48faaf21e4ef",
+    "qemu_img_sha256": "77a92b0ca43516403064a4d0939f91c38b9ab2447b32e8f66709dcf29432d626",
+    "scope": "trusted_local_qcow2_consistency",
+    "source_unchanged": "passed",
+    "staged_copy_unchanged": "passed"
+  },
+  "fixtures": {
+    "clean": "publisher-checksum-matched public Ubuntu 24.04 cloud image and QEMU-created overlay",
+    "corrupt": "disposable QEMU-created 16 MiB image, one allocated data cluster refcount set to zero",
+    "missing": "disposable Ubuntu overlay copy with backing member removed"
+  },
+  "missing": {
+    "application_recovery": "not_tested",
+    "checks": [],
+    "container_integrity": "incomplete",
+    "filesystem_health": "not_tested",
+    "full_recovery_policy": "incomplete",
+    "guest_boot": "not_tested",
+    "manifest_identity": "not_tested",
+    "scope": "trusted_local_qcow2_consistency",
+    "source_unchanged": "not_tested",
+    "staged_copy_unchanged": "not_tested"
+  },
+  "native_policy_sha256": "f604cd1e4a214e087a9c6a461c45a64e58644e5788f1ac69c769532a4b1325f0",
+  "qemu_version": "10.0.13",
+  "tested_platform": "Debian 13.7 x86-64"
+}

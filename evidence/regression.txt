@@ -125,3 +125,31 @@ PASS Linux smoke changed original refused
 PASS Linux smoke bounded console capture
 PASS Linux smoke console cap
 PASS Linux smoke guest deadline
+PASS QCOW checker clean exit and exact report
+PASS QCOW checker corruption or leaked clusters 2
+PASS QCOW checker corruption or leaked clusters 3
+PASS QCOW checker incomplete exit 1
+PASS QCOW checker incomplete exit 63
+PASS QCOW checker incomplete exit 9
+PASS QCOW checker incomplete exit -9
+PASS QCOW checker malformed or contradictory report
+PASS QCOW checker malformed or contradictory report
+PASS QCOW checker malformed or contradictory report
+PASS QCOW checker malformed or contradictory report
+PASS QCOW checker malformed or contradictory report
+PASS QCOW checker malformed or contradictory report
+PASS QCOW exact staged inventory and hashes
+PASS QCOW changed source detected
+PASS QCOW scratch budget refused
+PASS QCOW strict external checker unknown extension refused
+PASS QCOW checker explicit fingerprint
+PASS QCOW checker wrong tool fingerprint refused
+PASS UTM Apple missing EFI state fails preflight
+PASS UTM Apple EFI member presence not recovery
+PASS UTM declared missing initrd refused
+PASS UTM Apple direct kernel and initrd present
+PASS UTM macOS missing auxiliary storage refused
+PASS UTM macOS declared boot identity and storage present
+PASS UTM QEMU missing TPM state refused
+PASS UTM QEMU EFI and nonempty TPM state present
+PASS UTM QEMU custom arguments blocked

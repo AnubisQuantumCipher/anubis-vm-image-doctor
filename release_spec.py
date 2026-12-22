@@ -11,9 +11,9 @@ MANDATORY = EXECUTABLE | {
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md", "CHANGELOG.md", "doctor.py", "native_runtime.py", "fat_health.py", "ext_health.py",
     "recovery_smoke.py", "audit_obligations.py", "qualification.py",
     "proof_gate.py", "proof-lock.json", "release_identity.py", "release-identity.json",
-    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
+    "platform_profile.py", "compiler-pins.json", "install.py", "qcow2_header.py", "bundle.py", "utm_preflight.py", "test_bundle.py", "linux_recovery.py", "test_linux_recovery.py", "qcow_check.py", "test_qcow_check.py", "test_utm_boot.py", "test_reporting.py", "test_platform.py", "test_doctor.py", "assurance.py", "release_spec.py", "test_assurance.py",
     "evidence/compiler-provenance.txt", "evidence/native-proof-summary.txt",
-    "evidence/regression.txt", "evidence/bundle-validation.json", "evidence/linux-recovery-smoke.json", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
+    "evidence/regression.txt", "evidence/bundle-validation.json", "evidence/linux-recovery-smoke.json", "evidence/qcow-check-validation.json", "evidence/recovery-platform.json", "evidence/real-image-validation.json",
 } | {f"{part}.anb" for part in COMPONENTS} | {
     f"evidence/{part}-{suffix}" for part in COMPONENTS
     for suffix in ("solver.json", "environment.json", "build.txt")
@@ -104,6 +104,16 @@ def validate_release(root, rows):
             or any(smoke.get(k)!="not_tested" for k in ("guest_bootloader","application_recovery","filesystem_health"))
             or (host()=="linux-x86_64" and smoke.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])):
         raise ValueError("missing or inconsistent direct-kernel smoke evidence")
+    qcow=json.loads((root/"evidence/qcow-check-validation.json").read_text())
+    if (qcow.get("checker_source_sha256")!=by_path["qcow_check.py"]["sha256"]
+            or qcow.get("bundle_source_sha256")!=by_path["bundle.py"]["sha256"]
+            or (host()=="linux-x86_64" and qcow.get("native_policy_sha256")!=by_path["assurance-policy-core"]["sha256"])
+            or qcow["clean"]["container_integrity"]!="passed" or len(qcow["clean"]["checks"])!=2
+            or qcow["corrupt"]["container_integrity"]!="failed" or qcow["corrupt"]["manifest_identity"]!="matched"
+            or qcow["missing"]["container_integrity"]!="incomplete" or qcow["missing"]["checks"]
+            or any(qcow[k]["source_unchanged"]!="passed" or qcow[k]["staged_copy_unchanged"]!="passed" for k in ("clean","corrupt"))
+            or any(qcow[k]["full_recovery_policy"]!="incomplete" for k in ("clean","corrupt","missing"))):
+        raise ValueError("missing or inconsistent QCOW2 real validation evidence")
     regression = (root/"evidence/regression.txt").read_text()
     if ("PASS all 25 native assurance combinations" not in regression
             or "PASS native recovery stage gates" not in regression
@@ -115,5 +125,7 @@ def validate_release(root, rows):
             or "PASS bundle pinned copy passed but recovery incomplete" not in regression
             or "PASS UTM missing configured drive rejected" not in regression
             or "PASS Linux smoke ordered fresh guest and Python response" not in regression
-            or "PASS Linux smoke guest deadline" not in regression):
+            or "PASS Linux smoke guest deadline" not in regression
+            or "PASS QCOW strict external checker unknown extension refused" not in regression
+            or "PASS UTM QEMU custom arguments blocked" not in regression):
         raise ValueError("assurance regression evidence missing")

@@ -2,7 +2,7 @@
 
 **Read-only virtual machine disk inspection, copy integrity verification and recovery evidence.**
 
-Experimental **0.3.1 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
+Experimental **0.3.2 Platform Preview** | Linux x86-64 and Apple silicon macOS (ARM64) | MIT application source
 
 Image Doctor answers three separate questions: does a disk have the expected partition structure, did a transferred copy arrive byte-for-byte intact, and which recovery checks actually ran? For virtual machine migrations, backups and engineering workspaces, these questions must not be collapsed into one green checkmark.
 
@@ -14,7 +14,7 @@ Image Doctor answers three separate questions: does a disk have the expected par
 | Primary and backup independent GPT arrays, CRCs, partition ranges and distinct EFI/ext markers | Implemented |
 | SHA-256 and byte-for-byte copy comparison (including first different byte) | Implemented |
 | FAT and ext-family recognition; optional independent health checks | Limited to documented scratch budgets |
-| QCOW2 | Bounded header observations; internal structure not validated |
+| QCOW2 | Bounded header observations; optional trusted-bundle QEMU consistency check |
 | Isolated ARM64 PureDarwin boot challenge | Tested against pinned reference image |
 | Full recovery, application contents, arbitrary guest boot, large-filesystem health | Unverified / not included |
 
@@ -236,3 +236,48 @@ does not establish that a user's projects survived. Entire-VM recovery remains
 incomplete unless separate trustworthy evidence supports all required checks.
 
 The recorded Debian 13 x86-64 smoke passed the fresh guest challenge and the Python SHA-256 known-answer test, exited zero, and preserved the public source hash. The preceding normal firmware/bootloader trial timed out after GRUB; no normal boot pass is claimed. See `evidence/linux-recovery-smoke.json`.
+
+## Trusted-bundle QCOW2 internal consistency
+
+For a known trusted offline bundle with a digest-pinned inventory, the opt-in
+`qcow-check` command verifies the declared local backing chain again using a
+stricter header-extension profile, stages every member into a private disposable
+directory outside the source, verifies each byte, then invokes an explicitly
+fingerprint-pinned QEMU image checker on each declared QCOW2 layer. No repair,
+force-share or automatic format detection is used. It checks the staged and
+source hashes again afterward, refuses external, unknown or unsupported
+references, and uses Anubis assurance decisions to distinguish clean,
+inconsistent and blocked outcomes. A matching manifest is not sufficient for
+a consistency pass.
+
+```sh
+python3 doctor.py qcow-check /path/bundle --manifest /path/manifest.json \
+  --expected-manifest-sha256 MANIFEST_DIGEST --qemu-img /absolute/path/qemu-img \
+  --qemu-img-sha256 TRUSTED_TOOL_DIGEST --scratch-dir /path/separate/scratch \
+  --trusted-bundle
+```
+
+QEMU is an optional externally trusted dependency; use a known installed tool,
+not an arbitrary executable. The digest identifies the executable, not all of
+its dynamically loaded libraries. This is **not a sandbox for hostile images**.
+Default scratch copy budget 4 GiB, explicitly configurable from 1–16 GiB,
+2 GiB free-space reserve, maximum 64 QCOW2 layers, cumulative external checker
+deadline 5–900 seconds (default 120) and 4 MiB bounded console per invocation.
+The manifest, declared chain and source/copy identity must agree before a clean
+verdict. A structural/consistency check is not guest filesystem or recovery
+verification. See [QEMU image checker documentation](https://www.qemu.org/docs/master/tools/qemu-img.html),
+and the real Debian evidence in `evidence/qcow-check-validation.json`: both
+layers of a public Ubuntu chain passed, a deliberately zeroed data refcount
+failed despite matching its manifest, and a missing backing image was refused
+before invoking the checker.
+
+UTM v4 preflight now checks configured Apple Linux kernel/initrd or UEFI
+variable storage, embedded Apple macOS hardware/machine identities and auxiliary
+storage, plus QEMU EFI/TPM state presence. Unsupported custom QEMU arguments
+block the combined preflight. It never reads host bookmarks or discloses the
+embedded identity bytes; presence is not firmware validity, snapshot validity,
+or a recovery verdict. The supported field names follow
+[UTM Apple boot configuration](https://github.com/utmapp/UTM/blob/main/Configuration/UTMAppleConfigurationBoot.swift),
+[Apple Mac platform configuration](https://github.com/utmapp/UTM/blob/main/Configuration/UTMAppleConfigurationMacPlatform.swift),
+[QEMU configuration](https://github.com/utmapp/UTM/blob/main/Configuration/UTMQemuConfigurationQEMU.swift)
+and [UTM package filenames](https://github.com/utmapp/UTM/blob/main/Configuration/QEMUConstant.swift).

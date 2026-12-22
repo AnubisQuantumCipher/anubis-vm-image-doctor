@@ -73,7 +73,7 @@ def readiness(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,help="local qualified package; otherwise download exact platform asset")
-    p.add_argument("--version",default="v0.3.1-preview")
+    p.add_argument("--version",default="v0.3.2-preview")
     p.add_argument("--sha256",required=True,help="trusted exact archive fingerprint from release")
     p.add_argument("--prefix",type=Path,default=Path.home()/".local/share/anubis-vm-image-doctor")
     p.add_argument("--apply",action="store_true",help="install; default previews without changing files")
